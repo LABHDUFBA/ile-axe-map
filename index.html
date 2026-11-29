@@ -7,20 +7,16 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="description" content="Atlas aberto de terreiros de candomblé e espaços religiosos afro-brasileiros do Brasil.">
-  <title>Ilê Axé Map — Terreiros de Candomblé e Umbanda do Brasil</title>
+  <title>Ilê Axé Map — Terreiros e espaços religiosos afro-brasileiros do Brasil</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script>
-    const DATASET_VERSION = 'v4.8';
-    const DATASET_DATE = '2026-11-06';
-  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     /* === Paleta === */
     :root, [data-theme="light"] {
@@ -137,7 +133,8 @@
       background: var(--bg-elevated); color: var(--text);
       font: 400 13px/1 var(--font-body); transition: border-color .15s;
     }
-    .rail__search input:focus { outline: none; border-color: var(--accent); }
+    .rail__search input:focus { border-color: var(--accent); }
+    .rail__search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     .rail__search input::placeholder { color: var(--text-faint); }
 
     /* === Filter panel === */
@@ -219,6 +216,10 @@
       transition: transform .35s cubic-bezier(.22,1,.36,1);
     }
     .detail.open { transform: translateX(0); }
+    /* Fechado por transform continua focável pelo teclado: esconder também da árvore de
+       acessibilidade. O aria-hidden já existe; a visibility impede o Tab de entrar. */
+    .detail[aria-hidden="true"], .info-panel:not(.open) { visibility: hidden; }
+    @media (max-width: 900px) { .rail.collapsed { visibility: hidden; } }
     .detail__head { flex: none; padding: 20px 48px 16px 20px; border-bottom: 1px solid var(--border); }
     .detail__nacao { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); }
     .detail__title { font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.15; margin-top: 6px; }
@@ -366,14 +367,14 @@
       <span>Filtros e lista</span><span class="rail__handle-icon" aria-hidden="true">⌃</span>
     </button>
     <div class="rail__search">
-      <input type="text" id="search" placeholder="Buscar terreiro, município, estado…" aria-label="Buscar">
+      <input type="text" id="search" placeholder="Buscar terreiro, município, estado ou tradição…" aria-label="Buscar por nome, município, UF ou tradição">
     </div>
     <div class="filters" id="filters"></div>
-    <div class="rail__viewport-label" id="viewport-label"><span>Todos os terreiros</span></div>
+    <div class="rail__viewport-label" id="viewport-label" aria-live="polite"><span>Todos os registros</span></div>
     <div class="rail__list" id="rail-list"></div>
   </aside>
 
-  <aside class="detail" id="detail" role="dialog" aria-modal="true" aria-live="polite" aria-label="Detalhes" aria-hidden="true">
+  <aside class="detail" id="detail" role="dialog" aria-labelledby="detail-title" aria-hidden="true">
     <button class="detail__close" id="detail-close" type="button" aria-label="Fechar">×</button>
     <div class="detail__head">
       <div class="detail__nacao" id="detail-nacao"></div>
@@ -468,7 +469,8 @@
     const fonteColors = { 'CEAO/UFBA': '#0072B2', 'CNPJ/Receita Federal': '#D55E00', 'Mapeando Axé': '#8C564B', 'Google Places': '#E69F00', 'OSM': '#56B4E9', 'SEFAZ/Salvador': '#CC79A7', 'CEAP/Mapa do Axé': '#009E73', 'Atlas do Axé (AM)': '#00796B', 'AXÉS/LHS-UnB (DF)': '#5E60CE', 'Contribuição da casa': '#A8460F', 'Terreiros do Brasil': '#6F4E7C', 'Outro': '#999999' };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let themeOverride = 'light';
+    // null = seguir prefers-color-scheme; o botão de tema grava a escolha explícita.
+    let themeOverride = null;
     function applyTheme() {
       if (themeOverride) document.documentElement.setAttribute('data-theme', themeOverride);
       else document.documentElement.removeAttribute('data-theme');
@@ -481,7 +483,7 @@
     };
 
     const BRASIL_BOUNDS = L.latLngBounds([[-33.9, -62.0], [4.5, -34.0]]); // Brasil continental
-    const initialPadding = window.innerWidth <= 768
+    const initialPadding = window.innerWidth <= 600
       ? { top: 60, right: 40, bottom: 200, left: 20 }
       : { top: 60, right: 60, bottom: 60, left: 340 };
     // padding extra: o painel lateral cobre o lado esquerdo; o maxBounds (abaixo) impede sair do Brasil
@@ -602,9 +604,11 @@
     function getFonteLabel(p) {
       // GeoJSON unificado: fonte principal da entidade, com prioridade de confiabilidade
       if (Array.isArray(p.fontes) && p.fontes.length) {
-        const rank = ['contribuicao_casa','ceao','google_places','google','ceap','osm','receita_federal_cnpj','mapeando_axe_csv','sefaz'];
-        for (const f of rank) if (p.fontes.includes(f)) return fonteMap[f] || f;
-        return fonteMap[p.fontes[0]] || p.fontes[0];
+        const rank = ['contribuicao_casa','ceao','google_places','google','ceap','osm','receita_federal_cnpj','mapeando_axe_csv','sefaz','atlas_axe','axes_unb'];
+        for (const f of rank) if (p.fontes.includes(f)) return fonteMap[f] || 'Outro';
+        // Chave desconhecida antes devolvia a string crua, que não existe em fonteOrder: o
+        // registro nascia sem checkbox de fonte e ficava invisível para sempre, sem aviso.
+        return fonteMap[p.fontes[0]] || 'Outro';
       }
       return fonteMap[p.fonte] || 'Outro';
     }
@@ -772,9 +776,13 @@
       const visibleFeatures = getVisibleFeatures();
       if (markerCluster) {
         markerCluster.clearLayers();
+        const novos = [];
         visibleFeatures.forEach(function(feature) {
           const p = feature.properties;
           const coordinates = feature.geometry.coordinates;
+          // Coordenada inválida (array vazio, null) faria o circleMarker lançar exceção e
+          // derrubar o resto do desenho depois de clearLayers(): mapa vazio e contagem velha.
+          if (!Number.isFinite(coordinates[0]) || !Number.isFinite(coordinates[1])) return;
           const marker = L.circleMarker([coordinates[1], coordinates[0]], { radius: 8, color: '#567F49', weight: 2.5, fillColor: nationColor(p._tradicao), fillOpacity: .75, keyboard: true });
           marker._terreiroFeature = feature;
           marker.on('click', function() { onPointClick(feature, marker); });
@@ -787,8 +795,9 @@
             el.setAttribute('aria-label', 'Abrir detalhes de ' + getName(p));
             el.addEventListener('keydown', function(event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onPointClick(feature, marker); } });
           });
-          markerCluster.addLayer(marker);
+          novos.push(marker);
         });
+        if (novos.length) markerCluster.addLayers(novos);
       }
       const totalReg = features.length;
       const vis = visibleFeatures.length;
@@ -809,8 +818,9 @@
       }
       // A prosa da ficha Sobre cita os mesmos dois números do badge. Escritos à mão, ficaram
       // desatualizados na primeira inclusão de registro; passam a sair do mesmo cálculo.
+      // O Sobre fala do padrão do atlas, não do filtro atual: o número é calculado uma vez,
+      // no carregamento. Antes ele acompanhava os filtros e afirmava "por padrão aparecem 1".
       if ($('sobre-total')) $('sobre-total').textContent = totalReg.toLocaleString('pt-BR') + ' registros';
-      if ($('sobre-visiveis')) $('sobre-visiveis').textContent = vis.toLocaleString('pt-BR');
     }
 
     function onPointClick(feature, marker) {
@@ -859,9 +869,9 @@
       var ns = nacoesOf(p);
       var trad = p._tradicao || classify(p);
       if (!ns.length) out.push('Nação');
-      if (!trad || trad === 'Não especificada') out.push('Vertente religiosa');
+      if (!trad || trad === 'Não especificada') out.push('Tradição');
       if (!String(p.ano_fundacao || '').trim()) out.push('Ano de fundação');
-      if (!String(p.regente || '').trim()) out.push('Orixá regente');
+      if (!String(p.regente || '').trim()) out.push('Orixá / entidade regente');
       if (!String(p.municipio || '').trim()) out.push('Município');
       if (!String(p.foto_thumb || '').trim()) out.push('Foto da fachada');
       return out;
@@ -926,7 +936,7 @@
         ['Raiz / linhagem', (p.raiz && String(p.raiz).trim().toLowerCase() !== String(p.nacao || '').trim().toLowerCase()) ? p.raiz : ''],
         ['Linhas', (p.linhas && p.linhas.length) ? p.linhas.join(' · ') : ''],
         ['Fundação', p.ano_fundacao || ''],
-        ['Orixá regente', p.regente || ''],
+        ['Orixá / entidade regente', p.regente || ''],
         ['Município', p.municipio || ''],
         // Endereço só aparece quando veio de contribuição da casa (que é quem autoriza).
         // Ponto de referência nunca é publicado: fica fora da ficha por decisão da política.
@@ -938,7 +948,7 @@
         if (!par[1]) return;
         html += '<div class="info-row"><div class="info-row__label">' + par[0] + '</div><div class="info-row__value">' + escapeHtml(String(par[1])) + '</div></div>';
       });
-      if (p.fonte) html += '<div class="info-row"><div class="info-row__label">Fonte</div><div class="info-row__value">' + escapeHtml(getFonteLabel(p)) + '</div></div>';
+      if (p.fonte || (p.fontes && p.fontes.length)) html += '<div class="info-row"><div class="info-row__label">Fonte</div><div class="info-row__value">' + escapeHtml(getFonteLabel(p)) + '</div></div>';
       if (p.instagram) {
         // escapeHtml protege o atributo, não o esquema: um "javascript:" sobrevive ao escape e
         // executa no clique. Só vira link se for realmente um endereço do Instagram; o resto
@@ -951,7 +961,7 @@
           html += '<div class="info-row"><div class="info-row__label">Instagram</div><div class="info-row__value">' + escapeHtml(igArroba) + '</div></div>';
         }
       }
-      if (p.contribuicao && p.contribuicao.recebida_em) {
+      if (p.contribuicao && /^\d{4}-\d{2}-\d{2}/.test(String(p.contribuicao.recebida_em || ''))) {
         var d = String(p.contribuicao.recebida_em).split('-');
         var rel = String(p.contribuicao.relacao || '');
         var verbo = (p.contribuicao.tipo === 'inclusao') ? 'Registro incluído' : 'Ficha completada';
@@ -979,7 +989,6 @@
         html += '<a class="detail__link" href="' + formLink(p, 'corrigir') + '">Corrigir alguma informação ↗</a>';
       }
       html += '<a class="detail__link" href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng + '" target="_blank" rel="noopener">Ver no OpenStreetMap ↗</a>';
-      if (p.ceao_id) html += '<a class="detail__link detail__link--warm" href="https://terreiros.ceao.ufba.br/detalhe/' + p.ceao_id + '" target="_blank" rel="noopener">Ver no CEAO/UFBA ↗</a>';
       html += '<a class="detail__link detail__link--warm" href="contribuir.html?registro=' + encodeURIComponent(String(p.entity_id || '')) + '&acao=retirar">Solicitar retirada deste registro ↗</a>';
       $('detail-body').innerHTML = html;
       $('detail').classList.add('open'); $('detail').setAttribute('aria-hidden', 'false'); $('detail-close').focus();
@@ -989,7 +998,10 @@
 
     function closeDetail() {
       $('detail').classList.remove('open'); $('detail').setAttribute('aria-hidden', 'true'); selectedFeature = null;
-      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      // A lista é recriada por innerHTML a cada mudança de filtro: o botão que abriu a ficha
+      // pode não existir mais, e o foco cairia no body. Nesse caso, voltar à busca.
+      if (lastTrigger && document.contains(lastTrigger) && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      else if ($('search')) $('search').focus();
       lastTrigger = null;
     }
 
@@ -1005,6 +1017,19 @@
     function fold(s) {
       return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
+    // Nome do estado por extenso, para "Bahia" achar o que está marcado como "BA".
+    // Tabela explícita: Intl.DisplayNames lê código de região ISO e devolve país — 'BA' virava
+    // "Bósnia e Herzegovina", 'PE' virava "Peru", 'MA' virava "Marrocos".
+    const UF_NOMES = {
+      AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
+      DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
+      MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará',
+      PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro',
+      RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
+      SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'
+    };
+    function nomeUF(uf) { return UF_NOMES[String(uf || '').toUpperCase()] || ''; }
+
     function getVisibleFeatures() {
       // Busca sem acento: quem digita "Ogun Alagbede" ou "Juncara" tem de achar
       // "Ògún Alágbède" e "Junçara". Comparar as duas pontas dobradas (NFD sem diacríticos)
@@ -1014,7 +1039,10 @@
         if (hideApprox && isAproximado(f.properties)) return false;
         if (q) {
           const p = f.properties;
-          const haystack = fold((getName(p) || '') + ' ' + (p.nome_anterior || '') + ' ' + (p.nacao || '') + ' ' + (p.municipio || '') + ' ' + (p.endereco || '') + ' ' + (p.uf || ''));
+          // O placeholder promete estado e tradição: incluir os rótulos e o nome do estado
+          // por extenso. Sem isso, "Bahia" não achava nada (só existia "BA").
+          const haystack = fold([getName(p), p.nome_anterior, p.nacao, (p._nacoes || []).join(' '),
+                                 rotuloTrad(p), p.municipio, p.endereco, p.uf, nomeUF(p.uf)].join(' '));
           if (!haystack.includes(q)) return false;
         }
         return activeTrad.has(f.properties._tradicao) && passaNacao(f.properties) && activeFonte.has(getFonteLabel(f.properties));
@@ -1029,9 +1057,13 @@
         const bounds = map.getBounds();
         inViewport = filtered.filter(f => bounds.contains([f.geometry.coordinates[1], f.geometry.coordinates[0]]));
         vl.innerHTML = '<span>' + inViewport.length + ' nesta área</span><span style="font-weight:400;opacity:.6">' + filtered.length + ' total</span>';
+        if (inViewport.length > 200) vl.innerHTML += '<span style="font-weight:400;opacity:.6"> · mostrando 200</span>';
       } else {
         inViewport = filtered.slice(0, 200);
-        vl.innerHTML = '<span>' + filtered.length + ' terreiros</span><span style="font-weight:400;opacity:.6">aproxime p/ filtrar área</span>';
+        // Lista cortada sem aviso fazia quem rola procurando a própria casa concluir que ela
+        // não está no mapa. Dizer quantos são e o que fazer.
+        vl.innerHTML = '<span>' + filtered.length + ' registros</span><span style="font-weight:400;opacity:.6">' +
+          (filtered.length > 200 ? 'mostrando 200 — busque ou aproxime' : 'aproxime p/ filtrar área') + '</span>';
       }
       listSubset = inViewport;
       // Quando a busca acha algo fora da área visível, a lista fica vazia e a mensagem dizia
@@ -1098,7 +1130,13 @@
 
     // === Events ===
     $('detail-close').addEventListener('click', closeDetail);
-    $('search').addEventListener('input', function(e) { searchQuery = e.target.value.trim(); updateMarkers(); updateList(); });
+    // Cada tecla esvaziava o cluster e recriava 5.681 marcadores: digitação travada em celular.
+    let buscaTimer = null;
+    $('search').addEventListener('input', function(e) {
+      const valor = e.target.value.trim();
+      if (buscaTimer) clearTimeout(buscaTimer);
+      buscaTimer = setTimeout(function() { buscaTimer = null; searchQuery = valor; updateMarkers(); updateList(); }, 180);
+    });
     $('theme-btn').addEventListener('click', function() {
       const isDark = (themeOverride === 'dark') || (!themeOverride && window.matchMedia('(prefers-color-scheme: dark)').matches);
       themeOverride = isDark ? 'light' : 'dark';
@@ -1106,7 +1144,15 @@
     });
     $('info-btn').addEventListener('click', function() { const open = $('info-panel').classList.toggle('open'); this.setAttribute('aria-expanded', String(open)); });
     $('info-close').addEventListener('click', function() { $('info-panel').classList.remove('open'); $('info-btn').setAttribute('aria-expanded', 'false'); $('info-btn').focus(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeDetail(); $('info-panel').classList.remove('open'); $('info-btn').setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Escape') return;
+      const sobreAberto = $('info-panel').classList.contains('open');
+      closeDetail();
+      $('info-panel').classList.remove('open');
+      $('info-btn').setAttribute('aria-expanded', 'false');
+      // Esc fechava o Sobre e deixava o foco no lugar de onde nada abre: devolver ao botão.
+      if (sobreAberto) $('info-btn').focus();
+    });
     $('detail').addEventListener('keydown', function(e) {
       if (e.key !== 'Tab' || !$('detail').classList.contains('open')) return;
       const focusable = $('detail').querySelectorAll('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])');
@@ -1135,10 +1181,13 @@
         $('dataset-total').textContent = data.features.length.toLocaleString('pt-BR') + ' registros';
         features = data.features
           .filter(f => f.geometry && f.geometry.type === 'Point' && Array.isArray(f.geometry.coordinates))
-          .map(f => ({ ...f, properties: { ...(f.properties || {}), _tradicao: classify(f.properties || {}), _nacoes: nacoesOf(f.properties || {}) } }));
+          .map(f => ({ ...f, properties: { ...(f.properties || {}), _tradicao: String(classify(f.properties || {})).toString(), _nacoes: nacoesOf(f.properties || {}) } }));
         const nAprox = features.filter(f => isAproximado(f.properties)).length;
         $('dataset-georef').textContent = (features.length - nAprox).toLocaleString('pt-BR') + ' precisas · ' +
           nAprox.toLocaleString('pt-BR') + ' aproximadas (ocultas por padrão)';
+        // O Sobre e o selo precisam falar do mesmo conjunto: os dois passam a sair daqui.
+        if ($('dataset-total')) $('dataset-total').textContent = features.length.toLocaleString('pt-BR') + ' registros';
+        if ($('sobre-visiveis')) $('sobre-visiveis').textContent = features.filter(function(f) { return !isAproximado(f.properties); }).length.toLocaleString('pt-BR');
         if (!document.querySelector('#filters .filter-group')) buildFilters();
         addMapLayers();
         updateMarkers();

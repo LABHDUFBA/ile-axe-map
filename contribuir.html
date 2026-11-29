@@ -260,7 +260,7 @@
         <p class="hero__subtitle">Completar, corrigir, incluir ou retirar um registro do Ilê Axé Map</p>
         <div class="document-meta">
           <p>Quem conhece a casa é a própria casa. Preencha só o que souber — campo em branco não atrapalha.
-          Publicamos em até 30 dias; <strong>pedidos de retirada saem em até 7 dias, sem exigir justificativa</strong>.
+          Analisamos e respondemos em até 30 dias; <strong>pedidos de retirada saem em até 7 dias, sem exigir justificativa</strong>.
           O que acontece com cada informação está na <a href="politica-de-contribuicoes.html">política de contribuições</a>;
           o que pode ser enviado, campo a campo, está em <a href="colaborar.html">como enviar</a>.</p>
         </div>
@@ -362,9 +362,9 @@
         <fieldset>
           <legend>Tradição</legend>
           <div class="field">
-            <span class="label">Vertente religiosa</span>
-            <span class="hint">Pode marcar mais de uma, se a casa se reconhece em mais de uma.</span>
-            <div class="choices">
+            <span class="label" id="tradicao-label">Tradição</span>
+            <span class="hint" id="tradicao-hint">Pode marcar mais de uma, se a casa se reconhece em mais de uma.</span>
+            <div class="choices" role="group" aria-labelledby="tradicao-label" aria-describedby="tradicao-hint">
               <label class="choice"><input type="checkbox" name="tradicao" value="Candomblé"> Candomblé</label>
               <label class="choice"><input type="checkbox" name="tradicao" value="Umbanda"> Umbanda</label>
               <label class="choice"><input type="checkbox" name="tradicao" value="Jurema"> Jurema</label>
@@ -429,13 +429,13 @@
           <div>
             <div class="field">
               <label for="endereco">Endereço</label>
-              <span class="hint">Rua, número, bairro e CEP. Serve para localizar o ponto. <strong>Vai para o mapa só se você autorizar</strong> — e, se preferir, sem o número: escreva então só a rua e o bairro, ou marque a opção "Sim, mas não publiquem o número" abaixo.</span>
-              <input type="text" id="endereco" name="endereco" autocomplete="street-address">
+              <span class="hint" id="endereco-hint">Rua, número, bairro e CEP. Serve para localizar o ponto. <strong>Vai para o mapa só se você autorizar</strong> — e, se preferir, sem o número: escreva então só a rua e o bairro, ou marque a opção "Sim, mas não publiquem o número" abaixo.</span>
+              <input type="text" id="endereco" name="endereco" autocomplete="street-address" aria-describedby="endereco-hint">
             </div>
             <div class="field">
               <label for="maps">Link do Google Maps</label>
-              <span class="hint">No celular: abra o mapa, toque em “Compartilhar” e cole o link aqui. É a forma mais segura de acertar o ponto.</span>
-              <input type="url" id="maps" name="maps" inputmode="url">
+              <span class="hint" id="maps-hint">No celular: abra o mapa, toque em “Compartilhar” e cole o link aqui. É a forma mais segura de acertar o ponto.</span>
+              <input type="url" id="maps" name="maps" inputmode="url" aria-describedby="maps-hint">
             </div>
           </div>
           <div class="field">
@@ -449,7 +449,8 @@
           <legend>Mais informações</legend>
           <div class="field">
             <label for="social">Instagram ou outro perfil da casa</label>
-            <input type="url" id="social" name="social" inputmode="url" placeholder="https://instagram.com/…">
+            <span class="hint" id="social-hint">Só o perfil da casa — perfil pessoal de terceiro não é publicado. Pode colar o link ou escrever só o @.</span>
+            <input type="text" id="social" name="social" inputmode="text" autocomplete="off" placeholder="https://instagram.com/… ou @nomedacasa" aria-describedby="social-hint">
           </div>
           <div class="field">
             <label for="mensagem">O que precisa ser corrigido ou informado</label>
@@ -499,6 +500,6 @@
     </div>
   </main>
 
-  <script src="data/contribuir.js?v=2ac2157d29"></script>
+  <script src="data/contribuir.js?v=154849433d"></script>
 </body>
 </html>

@@ -44,7 +44,9 @@
     fetch('data/v5/indice_busca.json' + (V_INDICE ? '?v=' + V_INDICE : ''))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (!d || !d.e) return;
+        // Antes saía em silêncio e o status ficava parado em "Carregando a lista…" para
+        // sempre: o .catch, que ensina a escrever o nome à mão, só cobria falha de rede.
+        if (!d || !d.e) throw new Error('indice');
         var m = d.m || [];
         registros = d.e.map(function (e) {
           return {
@@ -56,7 +58,7 @@
           };
         });
         if (preId) {
-          var achado = registros.filter(function (r) { return r.id === preId; })[0];
+          var achado = registros.filter(function (r) { return String(r.id) === String(preId); })[0];
           if (achado) escolher(achado, true);
         }
         // Se a seleção já veio do link da ficha, o campo está resolvido: não reabrir a lista
@@ -257,14 +259,17 @@
   // ---- estado inicial a partir da URL --------------------------------------
   var qs = new URLSearchParams(location.search);
   preId = qs.get('registro') || qs.get('id');
+  // `acao` ia direto para dentro de um seletor CSS: uma aspa no parâmetro fazia querySelector
+  // lançar erro, o script parava ali e o listener de submit nunca era registrado.
+  var ACOES_VALIDAS = ['completar', 'corrigir', 'retirar'];
+  var acaoUrl = qs.get('acao');
+  if (ACOES_VALIDAS.indexOf(acaoUrl) !== -1) {
+    var alvoAcao = document.querySelector('input[name="acao"][value="' + acaoUrl + '"]');
+    if (alvoAcao) alvoAcao.checked = true;
+  }
   if (preId) {
     marcarTipo('no_mapa');
     carregar();   // resolve o nome a partir do id; o campo mostra o nome assim que a lista chega
-    var acao = qs.get('acao');
-    if (acao) {
-      var alvo = document.querySelector('input[name="acao"][value="' + acao + '"]');
-      if (alvo) alvo.checked = true;
-    }
   }
 
   function marcarTipo(v) {
