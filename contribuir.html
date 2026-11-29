@@ -329,6 +329,7 @@
           <div class="priv">
             <strong>Estes campos não são publicados.</strong> Servem para confirmar a contribuição e responder a você.
             Não aparecem no mapa, não entram no repositório público e são apagados em até 12 meses.
+            O envio passa pelo serviço <strong>Formspree</strong> e chega à caixa de e-mail da equipe (<strong>Gmail</strong>, ileaxemap@gmail.com), onde fica até a ficha ser registrada. Detalhes na <a href="politica-de-contribuicoes.html">política de contribuições</a>.
           </div>
           <div class="grid2">
             <div class="field">
@@ -428,7 +429,7 @@
           <div>
             <div class="field">
               <label for="endereco">Endereço</label>
-              <span class="hint">Rua, número, bairro e CEP. Se preferir não publicar o número, escreva só a rua e o bairro.</span>
+              <span class="hint">Rua, número, bairro e CEP. Serve para localizar o ponto. <strong>Vai para o mapa só se você autorizar</strong> — e, se preferir, sem o número: escreva então só a rua e o bairro, ou marque a opção "Sim, mas não publiquem o número" abaixo.</span>
               <input type="text" id="endereco" name="endereco" autocomplete="street-address">
             </div>
             <div class="field">
@@ -439,7 +440,7 @@
           </div>
           <div class="field">
             <label for="referencia">Ponto de referência</label>
-            <span class="hint">Algo que ajude a chegar: “em frente ao campo”, “ao lado da escola”.</span>
+            <span class="hint">Algo que ajude a conferir o ponto: “em frente ao campo”, “ao lado da escola”. <strong>Não é publicado</strong> — fica só para a equipe conferir a coordenada.</span>
             <input type="text" id="referencia" name="referencia">
           </div>
         </fieldset>
@@ -457,7 +458,7 @@
           </div>
           <div class="field">
             <span class="label">Foto da fachada</span>
-            <span class="hint">De preferência sem pessoas. Fotos enviadas pelas casas têm prioridade.</span>
+            <span class="hint">Sem pessoas identificáveis. Envie para <strong>ileaxemap@gmail.com</strong> citando o nome da casa. A fachada permite reconhecer o local: envie só se a casa quiser ser encontrada. Fotos enviadas pelas casas têm prioridade.</span>
             <div class="choices" role="radiogroup" aria-label="Foto da fachada">
               <label class="choice"><input type="radio" name="foto" value="envio por e-mail"> Vou enviar por e-mail</label>
               <label class="choice"><input type="radio" name="foto" value="não tenho"> Não tenho</label>
@@ -468,11 +469,11 @@
         <fieldset>
           <legend>Autorização</legend>
           <div class="field">
-            <span class="label required">Autorizo o uso destas informações no mapa, exceto os campos marcados como não publicados</span>
+            <span class="label required">Autorizo o uso destas informações no mapa — exceto meu nome e meu contato, que nunca são publicados</span>
             <div class="choices" role="radiogroup" aria-label="Autorização de uso">
               <label class="choice"><input type="radio" name="autorizo" value="sim" required> Sim</label>
               <label class="choice"><input type="radio" name="autorizo" value="sem número do endereço"> Sim, mas não publiquem o número</label>
-              <label class="choice"><input type="radio" name="autorizo" value="não"> Não autorizo</label>
+              <label class="choice"><input type="radio" name="autorizo" value="não"> Não autorizo — guardem como pendente e não publiquem nada</label>
             </div>
           </div>
           <div class="field">

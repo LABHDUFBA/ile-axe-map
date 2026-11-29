@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nota técnico-metodológica do Ilê Axé Map, atlas digital de terreiros de candomblé e espaços religiosos afro-brasileiros da Bahia.">
+  <meta name="description" content="Nota técnico-metodológica do Ilê Axé Map, atlas digital de terreiros de candomblé e espaços religiosos afro-brasileiros no Brasil.">
   <meta name="color-scheme" content="light">
   <title>Metodologia | Ilê Axé Map</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -171,7 +171,10 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-  </style>
+  
+  /* URL longa em parágrafo não pode empurrar a página no celular */
+  .doc-wrap a, .document a { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -235,7 +238,7 @@
 <h2 id="2-sintese-quantitativa-da-versao-21">2. Síntese quantitativa da versão 5.0</h2>
 <p>Os números abaixo foram apurados a partir dos artefatos efetivamente preservados no repositório e da contagem dos registros contidos nos arquivos — e não apenas dos metadados declarativos de versões anteriores.</p>
 <h3 id="21-composicao-por-fonte">2.1. Composição por fonte</h3>
-<div aria-label="Tabela com rolagem horizontal" class="table-wrap" role="region" tabindex="0"><table>
+<div aria-label="Tabela com rolagem horizontal" class="table-wrap" role="region" tabindex="0"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Fonte</th>
@@ -280,7 +283,7 @@
 <td><strong>8.238 entidades na camada v5</strong></td>
 </tr>
 </tbody>
-</table></div>
+</table></div></div>
 <p>Esses totais não devem ser interpretados automaticamente como entidades únicas entre fontes, pois correspondências interfontes ainda exigem revisão com proveniência muitos-para-muitos. As <strong>8.238 entidades</strong> publicadas resultam da deduplicação descrita na Seção 4.</p>
 <p><strong>Nota da v4.2 (novembro de 2026).</strong> Auditoria geométrica detectou <strong>174 registros</strong> cujas coordenadas caem no mar ou em baías (paridade de cruzamentos contra a linha de costa do OpenStreetMap, com cobertura do litoral nacional; banda de confiança de 250 m). Esses registros foram preservados e retirados da exibição padrão até revisão — nenhum registro foi apagado. A v4.2 também remove dos dados públicos os campos de endereço e CEP, mantendo-os apenas em artefatos internos.</p>
 <p><strong>Nota da v4.3 (novembro de 2026).</strong> A base inteira foi auditada contra centróides municipais do IBGE. Para os casos prioritários, a Geocoding API do Google foi usada sob critério conservador: só foram aceitos <strong>7 resultados</strong> com <code>partial_match=false</code>, classificação <code>place_of_worship</code> e precisão <code>ROOFTOP</code> ou <code>GEOMETRIC_CENTER</code>, além de distância de até 60 km do município declarado. Outros <strong>369 registros</strong> foram preservados com <code>geo_status=geocode_nao_resolvido</code> e ficam ocultos por padrão; não são apagados nem convertidos em centróides.</p>
@@ -350,6 +353,8 @@
 <h3 id="43-proveniencia-apos-a-fusao">4.3. Proveniência após a fusão</h3>
 <p>Na versão 2.2, cada registro recebe <code>fonte</code> e uma lista <code>fontes</code> com a procedência conhecida. Como a versão anterior não preservou todos os vínculos entre registros fundidos, a cadeia histórica de sobreposições não pôde ser reconstruída integralmente.</p>
 <p>Para evitar novas perdas, a v2.2 prioriza a representação integral do CEAO e não declara os 1.959 registros como entidades únicas entre fontes. Uma futura deduplicação muitos-para-muitos deverá manter identificadores, decisões de correspondência e todos os registros de origem.</p>
+<h3 id="44-deduplicacao-na-v5">4.4. Deduplicação na v5 (2026)</h3>
+<p>A v5 não refaz a deduplicação da base histórica: os 8.036 registros da v4.8 entram como estão, com o histórico de fusões descrito em 4.1 a 4.3. O que a v5 acrescenta é uma <strong>deduplicação interna das fontes novas</strong>, aplicada antes da integração, e um conjunto de <strong>mesclas explícitas</strong> conferidas à mão. O critério automático (<code>dedupe_interno</code>, em <code>scripts/build_v5.py</code>) funde dois registros da mesma fonte quando coincidem três coisas: nome normalizado idêntico, mesmo município e distância menor que <strong>2 km</strong>. Nome genérico em bairros distintos não é fundido, e cada fusão fica registrada com nome mantido, nome fundido e distância em metros. As mesclas explícitas tratam os casos que a heurística não resolve — em geral duplicatas da mesma fonte com coordenadas divergentes, em que ampliar o raio fundiria casas diferentes; cada linha foi conferida contra nome, município e fonte. Tudo está em <code>data/v5/auditoria_v5.json</code>, seção <code>contribuicoes</code> e <code>fontes</code>, e a deduplicação <strong>entre</strong> fontes distintas segue como pendência metodológica declarada na Seção 9.2.</p>
 <hr/>
 <h2 id="5-controle-de-qualidade-e-falsos-positivos">5. Controle de qualidade e falsos positivos</h2>
 <h3 id="51-por-que-filtrar">5.1. Por que filtrar</h3>
@@ -379,7 +384,7 @@
 <h3 id="61-origem-das-coordenadas">6.1. Origem das coordenadas</h3>
 <p>As coordenadas publicadas foram herdadas das fontes OSM, Google Places e CEAO/UFBA. Na versão 2.2, 226 dos 234 registros SEMUR foram geocodificados a partir da extração vetorial do PDF cartográfico. A camada cartográfica contém, portanto remanescentes. A camada cartográfica contém, portanto, <strong>1.951 feições pontuais</strong>.</p>
 <p>O projeto não atribui a todas as coordenadas o mesmo grau de precisão. Dependendo da fonte, um ponto pode representar a entrada do imóvel, o centro de uma edificação, uma posição fornecida por plataforma colaborativa ou uma localização aproximada. A presença de coordenadas não deve ser interpretada automaticamente como confirmação da posição exata da comunidade.</p>
-<h3 id="62-recorte-operacional-da-bahia">6.2. Recorte operacional da Bahia</h3>
+<h3 id="62-recorte-operacional-da-bahia">6.2. Recorte operacional da Bahia (histórico da v2.2 — não se aplica à v5)</h3>
 <p>Para a checagem inicial foi utilizado um retângulo geográfico aproximado com os seguintes limites:</p>
 <pre><code class="language-text">longitude: -46,7 a -37,3
 latitude:  -18,4 a  -8,5
@@ -388,9 +393,11 @@ latitude:  -18,4 a  -8,5
 <p>Uma etapa anterior continha 30 pontos do Google Places fora desse recorte. Eles foram removidos da base consolidada e da camada publicada no commit <code>5b6b5bb</code>, permanecendo recuperáveis no histórico do repositório para fins de auditoria. Na versão corrente, não há feições externas ao recorte operacional.</p>
 <h3 id="63-interpretacao-espacial">6.3. Interpretação espacial</h3>
 <p>A distribuição de pontos expressa simultaneamente a geografia das comunidades e a geografia das fontes. Concentrações urbanas podem resultar de maior presença digital, cobertura institucional mais intensa, facilidade de georreferenciamento ou campanhas localizadas de mapeamento. Áreas com poucos registros não devem ser interpretadas como áreas com poucos terreiros sem evidência adicional.</p>
+<p><strong>Limite do dado, não do site.</strong> Na camada de 27/11/2026, <strong>2.087 dos 8.238 registros (25,3%) não têm município</strong> e <strong>345 não têm UF</strong>. A ausência vem da fonte — cadastros com endereço incompleto, registros cujo município não foi validado contra o IBGE, ocorrências que só traziam coordenada — e não é corrigida por inferência: o campo fica vazio e a interface mostra o que existe. Isso importa para qualquer leitura agregada: os totais por município somam menos que o total da base, e a distribuição espacial é mais confiável que a distribuição administrativa.</p>
 <p>O mapa é adequado para exploração, localização de registros e formulação de hipóteses. Não é, isoladamente, uma base amostral válida para estimar prevalência, densidade, crescimento ou ausência territorial.</p>
 <h3 id="correcao-mossoro">6.4. Correção de novembro de 2026: colapso de coordenadas na fonte CNPJ</h3>
 <p>Setecentos registros da fonte CNPJ estavam gravados numa única coordenada — -5,1756 / -37,3358, o centro de Mossoró (RN) — e marcados como <code>geocode_cnpj_v46_validado</code>, estado que a interface exibe por padrão. O efeito visível era um bloco de setecentos marcadores empilhados num ponto, sem nome.</p>
+<p><strong>Vocabulário desta nota.</strong> "Oculto por padrão" e "não publicado" são coisas diferentes, e a diferença importa. Oculto por padrão significa que o registro <strong>não aparece na interface</strong> — não é desenhado no mapa nem listado —, mas <strong>continua no arquivo público</strong> <code>data/v5/terreiros_nacional_v5.geojson</code>, que é carregado inteiro pelo navegador e pode ser baixado por qualquer pessoa. Não publicado significa que o dado <strong>não está em nenhum arquivo público</strong>. Hoje os <strong>2.554 registros ocultos</strong> — 1.549 em <code>centroide_suspeito</code>, 920 em <code>geocode_nao_resolvido</code>, 55 em <code>uf_divergente</code>, 14 em precisão aproximada declarada pela fonte e o restante em centróides municipais — estão ocultos, e não anonimizados: quem baixa o GeoJSON os vê. A redução de precisão a pedido de uma casa é feita gravando no arquivo a coordenada já degradada, não escondendo a original.</p>
 <p><strong>Causa.</strong> A onda de regeocodificação v46 (<code>scripts/regeocode_cnpj_v46.py</code>) usava o <code>entity_id</code> como chave de junção. Para os registros cujo nome estava vazio, o identificador foi gerado a partir do nome e colide: são <strong>onze <code>entity_id</code> para setecentos registros</strong>. Uma única resposta do geocodificador foi, então, escrita setecentas vezes, e o status foi promovido de aproximado para validado.</p>
 <p><strong>Correção aplicada.</strong> Os setecentos registros voltaram ao estado anterior à v46 (coordenada, município, UF e <code>geo_status</code>), tomado da camada v4_5 e pareado por ordem dentro de cada <code>entity_id</code>. O resultado: <strong>664</strong> voltaram a <code>centroide_suspeito</code> e <strong>36</strong> a <code>uf_divergente</code> — todos ocultos por padrão. Cada registro reparado carrega o campo <code>reparo: colapso_mossoro_v46</code>, e a operação está registrada em <code>data/v5/auditoria_v5.json</code>; o reparo é reproduzido por <code>scripts/build_v5.py</code> a cada execução, e não foi editado à mão no GeoJSON.</p>
 <p><strong>Efeito nos totais.</strong> A camada tinha, então, <strong>8.215 registros</strong>; os que aparecem por padrão passaram de 6.370 para <strong>5.670</strong>. Nenhum outro registro foi alterado — verificado comparando ordem e coordenadas dos 7.515 restantes antes e depois do reparo.</p>
@@ -417,9 +424,9 @@ latitude:  -18,4 a  -8,5
 <h3 id="81-canal-de-solicitacao">8.1. Canal de solicitação: alteração, inclusão e exclusão</h3>
 <p>O Ilê Axé Map mantém um <strong>canal público de solicitação</strong> para comunidades, lideranças, membros e qualquer pessoa afetada pelos dados. O canal aceita três modalidades, com tratamentos deliberadamente assimétricos:</p>
 <ul>
-<li><strong>Exclusão de um terreiro do mapa.</strong> A exclusão <strong>não exige justificativa</strong> e pode ser solicitada por qualquer pessoa afetada ou por representante. O compromisso de tratamento é de até <strong>7 dias</strong>. A identidade do solicitante só é verificada diante de sinal claro de má-fé; a solicitação de boa-fé é atendida sem contraprova. A exclusão oculta o registro da camada publicada, que permanece preservado no repositório para auditoria interna, sem dados pessoais do solicitante.</li>
+<li><strong>Exclusão de um terreiro do mapa.</strong> A exclusão <strong>não exige justificativa</strong> e pode ser solicitada por qualquer pessoa afetada ou por representante. O compromisso de tratamento é de até <strong>7 dias</strong>. A identidade do solicitante só é verificada diante de sinal claro de má-fé; a solicitação de boa-fé é atendida sem contraprova. A exclusão <strong>retira</strong> o registro do mapa e da camada publicada nas versões seguintes, e é <strong>reversível</strong>: se a própria casa contestar a retirada, o registro volta. Uma cópia do registro retirado fica em artefato interno <strong>fora do repositório</strong> (<code>~/.hermes/cofre/ileaxe-privado/</code>), porque o repositório é público. Limite declarado: versões anteriores do arquivo continuam acessíveis no histórico do Git e nos depósitos de preservação já publicados; quando a retirada é por risco à segurança, a equipe reescreve o histórico e publica uma versão corrigida do depósito (ver §2 da Política de contribuições).</li>
 <li><strong>Alteração ou correção de informações.</strong> A correção informada (nome, endereço, tradição, coordenada) é aplicada após verificação simples de consistência, com prazo de até <strong>30 dias</strong>.</li>
-<li><strong>Inclusão de um terreiro.</strong> A inclusão passa pelos critérios metodológicos descritos nesta nota (evidência religiosa, geocodificação com classe de precisão forte, ausência de duplicata), com prazo de até <strong>30 dias</strong>. Inclusões aprovadas entram na base com fonte própria de <em>solicitação comunitária</em>.</li>
+<li><strong>Inclusão de um terreiro.</strong> A inclusão passa por três critérios — <strong>evidência religiosa declarada, ausência de duplicata no mesmo município e existência de localização conferível</strong> —, com prazo de até <strong>30 dias</strong>. A localização <strong>não</strong> precisa ser exata: quando não há endereço conferível, ou quando a própria casa pede precisão reduzida, o registro entra com localização aproximada (centróide do município ou precisão de via) e fica <strong>oculto por padrão</strong> até que a casa envie um ponto melhor. Foi assim que entraram as casas da leva de 27/11/2026. Inclusões aprovadas entram na base com fonte própria de <em>solicitação comunitária</em>.</li>
 </ul>
 <p>O canal opera por <strong>formulário eletrônico estruturado</strong> (link visível na interface do mapa e nesta documentação) e, como alternativa, por e-mail para <strong>ileaxemap@gmail.com</strong>, com assunto no padrão <code>[Ilê Axé Map] EXCLUSÃO/ALTERAÇÃO/INCLUSÃO — nome do terreiro</code>. O formulário não exige login nem e-mail: sem e-mail, a alteração é aplicada e publicada, mas não há confirmação individual. As respostas são armazenadas em planilha <strong>privada</strong>, jamais publicada, e toda decisão aplicada é registrada em artefato de auditoria interno, sem dados pessoais.</p>
 <p>A assimetria entre os fluxos é uma escolha ética: o ônus da precisão é do projeto, não das comunidades. A fricção mínima na exclusão reconhece que o custo de um erro de exposição é muito maior do que o custo de ocultar um registro válido.</p>
@@ -428,7 +435,7 @@ latitude:  -18,4 a  -8,5
 <h2 id="9-reprodutibilidade-e-artefatos-publicos">9. Reprodutibilidade e artefatos públicos</h2>
 <p>A geração da base v2.2 a partir dos artefatos preservados é reproduzível por <code>scripts/build_v2.py</code> e coberta por testes automatizados. A reprodução das coletas históricas continua parcial, pois não estão integralmente disponíveis os scripts que produziram a coleta Google Places, a extração original CEAO e o OCR SEMUR.</p>
 <h3 id="91-principais-artefatos">9.1. Principais artefatos</h3>
-<div aria-label="Tabela com rolagem horizontal" class="table-wrap" role="region" tabindex="0"><table>
+<div aria-label="Tabela com rolagem horizontal" class="table-wrap" role="region" tabindex="0"><div class="table-wrap"><table>
 <thead>
 <tr>
 <th scope="col">Caminho</th>
@@ -517,7 +524,7 @@ latitude:  -18,4 a  -8,5
 <td>Rotinas complementares de normalização e controle geográfico</td>
 </tr>
 </tbody>
-</table></div>
+</table></div></div>
 <h3 id="92-condicoes-para-reproducao-integral">9.2. Condições para reprodução integral</h3>
 <p>Uma versão plenamente reprodutível deverá acrescentar:</p>
 <ul>
@@ -585,7 +592,7 @@ latitude:  -18,4 a  -8,5
 </ul>
 <p>Não se recomenda utilizá-lo, sem validação adicional, para:</p>
 <ul>
-<li>estimar o número total de terreiros na Bahia;</li>
+<li>estimar o número total de terreiros no Brasil;</li>
 <li>inferir ausência de comunidades em determinado território;</li>
 <li>produzir ranking de municípios ou tradições;</li>
 <li>tomar decisões administrativas ou policiais sobre comunidades específicas;</li>
@@ -601,7 +608,7 @@ latitude:  -18,4 a  -8,5
 <p>Pesquisadores e estudantes estão em ordem alfabética. A coordenação responde pela concepção, curadoria e manutenção do conjunto; o design gráfico, a identidade visual e a tipografia do mapa são de Ícaro Bernardes. Darlan Gomes integra a autoria do conjunto, com apoio ao longo do desenvolvimento do projeto, e a Ábaco atuará em colaboração com o mapa. Contribuições de correção e de fichas enviadas pelas comunidades são incorporadas pela equipe.</p>
 <h3 id="citacao-sugerida">Citação sugerida</h3>
 <blockquote>
-<p>NASCIMENTO, Leonardo Fernandes et al. <strong>Ilê Axé Map: terreiros de candomblé e espaços religiosos afro-brasileiros da Bahia</strong>. Versão 5.0. Salvador: Universidade Federal da Bahia, 2026. Disponível em: <a href="https://labhdufba.github.io/ile-axe-map/" rel="noopener noreferrer" target="_blank">https://labhdufba.github.io/ile-axe-map/</a>. Acesso em: dia mês ano.</p>
+<p>NASCIMENTO, Leonardo Fernandes et al. <strong>Ilê Axé Map: terreiros de candomblé e espaços religiosos afro-brasileiros no Brasil</strong>. Versão 5.1. Salvador: Universidade Federal da Bahia, 2026. Disponível em: <a href="https://labhdufba.github.io/ile-axe-map/" rel="noopener noreferrer" target="_blank">https://labhdufba.github.io/ile-axe-map/</a>. DOI: 10.5281/zenodo.24529233. Acesso em: dia mês ano.</p>
 </blockquote>
 <p>Ao utilizar registros específicos, recomenda-se citar também a fonte de origem correspondente — CEAO/UFBA, CNPJ/Receita Federal, Mapeando Axé, Google Places, OpenStreetMap, SEMUR/SEFAZ, CEAP, Atlas do Axé (AM) ou AXÉS/LHS-UnB (DF) — e informar a versão do conjunto consultado.</p>
 <hr/>

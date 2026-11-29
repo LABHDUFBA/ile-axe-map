@@ -4,7 +4,7 @@ O Ilê Axé Map recebe correções, complementos e pedidos de inclusão e de ret
 das próprias casas. Esta política diz o que chega, o que é publicado, o que nunca é
 publicado, por quanto tempo o resto é guardado e como se pede para sair.
 
-Página espelhada no site: `contribuir.html`.
+Página espelhada no site: `politica-de-contribuicoes.html`; o formulário fica em `contribuir.html`.
 
 ## 1. Princípio
 
@@ -25,6 +25,18 @@ registro pode passar a ter autoridade própria.
 A retirada é um direito, não um pedido a ser avaliado. Não há negociação, não há
 "verificar se é mesmo a casa" antes de tirar.
 
+**O que a retirada alcança.** Ela remove o registro do mapa e dos arquivos de dados que o
+alimentam nas versões seguintes. Ela **não** apaga o que já foi publicado: o repositório é
+versionado, e versões anteriores permanecem no histórico do Git e nos depósitos de
+preservação já publicados. Se o pedido for por risco à segurança da casa, a equipe reescreve
+o histórico do repositório e publica uma versão corrigida do depósito: o DOI anterior
+continua existindo como referência de citação, mas passa a apontar para a versão sem o
+registro, e o arquivo antigo é removido do depósito quando a plataforma permite. A casa é
+informada do que foi feito e do que não foi possível fazer.
+
+A retirada é **reversível**: enquanto a casa quiser, o registro pode voltar. Para isso, uma
+cópia interna do registro retirado fica guardada fora do repositório.
+
 ## 3. O que é publicado
 
 Só o que descreve a casa:
@@ -32,19 +44,32 @@ Só o que descreve a casa:
 - nome do terreiro, centro ou casa;
 - tradição, nação, raiz/linhagem, linha, orixá regente;
 - ano de fundação;
-- município, UF, endereço (quando a casa autoriza), ponto de referência;
-- redes sociais do terreiro (Instagram e similares);
-- foto da fachada, quando enviada com autorização.
+- município e UF — sempre;
+- endereço, **somente quando a própria casa o envia e autoriza**: com número se ela marca
+  "Sim", sem número se marca "Sim, mas não publiquem o número";
+- redes sociais da casa, quando são o perfil institucional dela (perfil pessoal de terceiro
+  não é publicado);
+- foto da fachada, quando enviada com autorização, sem pessoas identificáveis.
 
-Toda ficha que passou por contribuição recebe a marca **"dados confirmados pela
-liderança da casa"**, com a data. Quando é inclusão, a marca é **"registro incluído pela
-própria casa"**.
+A marca depende de quem respondeu, e não do fato de ter havido contribuição:
+
+- **"dados confirmados pela liderança da casa"** — só quando quem respondeu se declara
+  liderança e representa a casa;
+- **"dados atualizados por contribuição"** — quando quem respondeu é membro, familiar,
+  pesquisador ou outra pessoa; a ficha diz isso e não atribui a confirmação à liderança;
+- **"registro incluído pela própria casa"** — nas inclusões feitas por liderança;
+- **"registro incluído a partir de contribuição de membro da comunidade"** — nas inclusões em
+  que quem respondeu não é liderança.
+
+Todas as marcas vêm com a data da contribuição.
 
 ## 4. O que nunca é publicado
 
 - **nome civil** de quem respondeu;
 - **nome da liderança responsável** (a casa é publicada; a pessoa não é obrigada a aparecer);
 - e-mail, telefone, endereço residencial, CPF ou qualquer dado de contato;
+- o **ponto de referência** ("em frente ao campo", "ao lado da escola"): serve para conferir
+  a coordenada e nunca é publicado;
 - o texto integral da mensagem enviada;
 - qualquer informação marcada como "não publicada" no formulário.
 
@@ -58,14 +83,18 @@ Por isso:
 
 - dados públicos da ficha ficam no repositório, em `data/contribuicoes/*.json`;
 - **dados pessoais não entram no repositório em nenhuma hipótese**, nem em arquivo morto;
-- eles ficam fora do controle de versão, em `data/contribuicoes/_privado/`, que está no
-  `.gitignore`, numa máquina administrada pela equipe;
+- eles ficam **fora da árvore do repositório**, numa pasta privada de uma máquina
+  administrada pela equipe (`~/.hermes/cofre/ileaxe-privado/`). Não existe pasta de dados
+  pessoais dentro do clone: assim um `git add -f` não tem o que vazar;
 - a mensagem original, se contiver dado pessoal, é apagada da caixa de e-mail depois do
   registro, ficando só a ficha anonimizada;
 - quando o envio é feito pelo formulário do site, a submissão passa pelo **Formspree**, que
   atua como operador: recebe, filtra spam e encaminha por e-mail para a equipe. Ele guarda
-  uma cópia por até 30 dias, prazo que o plano gratuito mantém. Nada é usado para outro fim,
-  e o formulário não cria perfil de quem responde.
+  uma cópia por até 30 dias, prazo que o plano gratuito mantém;
+- o e-mail de destino é uma caixa **Gmail** (`ileaxemap@gmail.com`), operada pela equipe: é lá
+  que nome, contato e vínculo com a casa ficam até a ficha ser registrada.
+
+Nada é usado para outro fim, e o formulário não cria perfil de quem responde.
 
 ## 6. Por quanto tempo
 
@@ -82,7 +111,10 @@ O registro de que *houve* uma contribuição não é dado pessoal: é a procedê
 
 Basta escrever para **ileaxemap@gmail.com** dizendo o que deve sair. Não é preciso
 justificar. O prazo é de até 7 dias, e o pedido se aplica também a dados publicados antes
-desta política existir.
+desta política existir. Vale o mesmo alcance descrito na Seção 2: o dado sai do mapa e dos
+arquivos atuais; versões já publicadas no histórico do repositório e em depósitos de
+preservação exigem o procedimento manual descrito ali, que a equipe executa quando o pedido
+é por segurança.
 
 ## 8. Contribuições recebidas antes desta política
 

@@ -1,12 +1,12 @@
 # Ilê Axé Map
 
 Mapa aberto de terreiros de candomblé e espaços religiosos afro-brasileiros no Brasil.
-**Versão 5.0** — camada de 25 de novembro de 2026.
+**Versão 5.1** — camada de 27 de novembro de 2026 (8.238 registros). A v5.0, de 25/11/2026, tinha 8.215 e é a depositada sob o DOI de versão 10.5281/zenodo.24529234.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24529233.svg)](https://doi.org/10.5281/zenodo.24529233)
 
 Base arquivada no Zenodo (acesso restrito, licença CC BY-NC 4.0): DOI **10.5281/zenodo.24529233**.
-Este é o *concept DOI* — cita a versão mais recente. Para citar exatamente a v5, use 10.5281/zenodo.24529234.
+Este é o *concept DOI* — cita a versão mais recente. Para citar exatamente a camada depositada (v5.0, 8.215 registros), use 10.5281/zenodo.24529234.
 
 - **Mapa:** https://labhdufba.github.io/ile-axe-map/
 - **Nota técnico-metodológica:** https://labhdufba.github.io/ile-axe-map/metodologia.html
@@ -47,7 +47,7 @@ preservadas em `data/v4_8/` e nos demais diretórios `data/v*`, de modo que qual
   com graus diferentes de completude e validação.
 - Não infere nação, tradição ou orixá a partir de nome, endereço ou vizinhança. Campo vazio
   permanece vazio e aparece como "ficha incompleta" na interface.
-- Não publica nome de dirigente, telefone, e-mail, redes sociais nem endereço completo.
+- Não publica nome de dirigente, telefone, e-mail nem ponto de referência. Endereço aparece **só quando a própria casa o envia e autoriza** (com número, ou sem número se ela pedir); redes sociais, só o perfil institucional da casa.
 - Não publica localização aproximada sem avisar: aproximações ficam ocultas por padrão e o
   painel de detalhe declara a precisão do ponto (`geo_status`).
 
@@ -82,7 +82,7 @@ python3 -m unittest discover -s tests -v
 
 ## Acesso aos dados
 
-A base completa está depositada no Zenodo com **metadados públicos e arquivos restritos**: o registro é citável e o DOI resolve, mas o download exige solicitação, atendida pela curadoria do LABHD/UFBA para pesquisa, ensino e formulação de políticas públicas, com atribuição e sem uso comercial (CC BY-NC 4.0). A restrição existe para impedir a republicação da base como produto próprio — não para limitar pesquisa. O mapa interativo segue público.
+O depósito do Zenodo tem **metadados públicos e arquivos restritos**: o registro é citável e o DOI resolve, mas o download exige solicitação, atendida pela curadoria do LABHD/UFBA. Isso **não** torna a camada do mapa sigilosa: `data/v5/terreiros_nacional_v5.geojson` está no repositório público e é servido inteiro pelo GitHub Pages, então qualquer pessoa baixa os 8.238 registros por ali. O que o depósito restrito guarda é o material que a camada do mapa não traz — os brutos por fonte e os artefatos de auditoria para pesquisa, ensino e formulação de políticas públicas, com atribuição e sem uso comercial (CC BY-NC 4.0). A restrição existe para impedir a republicação da base como produto próprio — não para limitar pesquisa. O mapa interativo segue público.
 
 A leitura programática é feita por uma API com recorte geográfico e paginação (`api/worker/`), que não oferece rota de download integral.
 

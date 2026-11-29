@@ -841,6 +841,12 @@
     }
 
 
+    // A política só publica endereço quando a própria casa o enviou e autorizou.
+    function temAutorizacaoEndereco(p) {
+      if (p.contribuicao && p.contribuicao.autorizacao) return true;
+      return (p.fontes || []).indexOf('contribuicao_casa') !== -1;
+    }
+
     function showDetail(feature, trigger) {
       if (popup) popup.remove();
       selectedFeature = feature; lastTrigger = trigger || lastTrigger || map.getContainer();
@@ -852,7 +858,14 @@
       else if (p.geo_status && String(p.geo_status).indexOf('geocode_divergente') !== -1) displayProps.geo_status = 'Coordenada divergente — em validação';
       else if (p.geo_status && String(p.geo_status).indexOf('places_v4') !== -1) displayProps.geo_status = 'Localização revalidada (Google Places + controle municipal)';
       else if (p.geo_status && String(p.geo_status).indexOf('geocode_cnpj_v46') !== -1) displayProps.geo_status = 'Localização revalidada (endereço oficial CNPJ, precisão de via)';
-      else if (p.geo_status && String(p.geo_status).indexOf('contribuicao_lideranca') !== -1) displayProps.geo_status = 'Localização e dados confirmados pela liderança da casa';
+      else if (p.geo_status && String(p.geo_status).indexOf('contribuicao_lideranca') !== -1) {
+        // A marca é sobre quem respondeu, não sobre o fato de ter havido contribuição:
+        // membro, familiar, pesquisador e "outra" não confirmam nada em nome da liderança.
+        var rel = (p.contribuicao && p.contribuicao.relacao) ? String(p.contribuicao.relacao) : '';
+        displayProps.geo_status = (rel === 'lideranca')
+          ? 'Localização e dados confirmados pela liderança da casa'
+          : 'Localização declarada em contribuição — em validação';
+      }
       else if (p.geo_status && String(p.geo_status).indexOf('coordenada_validada_responsavel') !== -1) displayProps.geo_status = 'Localização confirmada pela equipe responsável';
       else if (p.geo_status && String(p.geo_status).indexOf('herdado_v2') !== -1) displayProps.geo_status = 'Georreferenciado pela base validada da Bahia';
       else if (p.geo_status && String(p.geo_status).indexOf('fonte_declarada_endereco') !== -1) displayProps.geo_status = 'Localização declarada pelo endereço — em validação';
@@ -860,6 +873,7 @@
       else if (p.geo_status && String(p.geo_status).indexOf('fonte_declarada_baixa') !== -1) displayProps.geo_status = 'Localização declarada pela fonte (aproximada, cerca de 100 m)';
       else if (p.geo_status && String(p.geo_status).indexOf('fonte_declarada_aproximada') !== -1) displayProps.geo_status = 'Localização aproximada pelo endereço — em validação';
       else if (p.geo_status && String(p.geo_status).indexOf('centroide_municipio') !== -1) displayProps.geo_status = 'Localização aproximada (centro do município) — em validação';
+      else if (p.geo_status) displayProps.geo_status = 'Localização em validação';
       const [lng, lat] = feature.geometry.coordinates;
       $('detail-nacao').textContent = rotuloTrad(p) + ' · ' + rotuloNacao(p);
       $('detail-title').textContent = getName(p);
@@ -877,8 +891,9 @@
         ['Fundação', p.ano_fundacao || ''],
         ['Orixá regente', p.regente || ''],
         ['Município', p.municipio || ''],
-        ['Endereço', p.endereco || ''],
-        ['Referência', p.ponto_referencia || ''],
+        // Endereço só aparece quando veio de contribuição da casa (que é quem autoriza).
+        // Ponto de referência nunca é publicado: fica fora da ficha por decisão da política.
+        ['Endereço', (p.endereco && temAutorizacaoEndereco(p)) ? p.endereco : ''],
         ['Estado', p.uf || ''],
         ['Precisão da localização', displayProps.geo_status || '']
       ];
@@ -894,11 +909,15 @@
       }
       if (p.contribuicao && p.contribuicao.recebida_em) {
         var d = String(p.contribuicao.recebida_em).split('-');
+        var rel = String(p.contribuicao.relacao || '');
         var verbo = (p.contribuicao.tipo === 'inclusao') ? 'Registro incluído' : 'Ficha completada';
         var origem = ' pela própria casa';
-        if (p.contribuicao.representacao === 'nao_confirmada') {
-          verbo = 'Registro incluído a partir de contribuição de membro da comunidade';
-          origem = '';
+        if (rel && rel !== 'lideranca') {
+          verbo = (p.contribuicao.tipo === 'inclusao') ? 'Registro incluído a partir de contribuição'
+                                                      : 'Ficha completada a partir de contribuição';
+          origem = (rel === 'membro') ? ' de membro da casa'
+                 : (rel === 'familiar') ? ' de familiar da casa'
+                 : ' de terceiro';
         }
         html += '<p class="detail__note">' + verbo + origem + ' em ' + d[2] + '/' + d[1] + '/' + d[0] +
           '. Nome e contato de quem respondeu não são publicados.</p>';

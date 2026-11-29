@@ -162,7 +162,10 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
-  </style>
+  
+  /* URL longa em parágrafo não pode empurrar a página no celular */
+  .doc-wrap a, .document a { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -203,7 +206,7 @@
           <ol class="mobile-toc-list"><li><a href="#o-que-enviar">O que pode ser enviado, campo a campo</a></li><li><a href="#campos-faltantes">Preencher o que falta no mapa</a></li><li><a href="#como-enviar">Como enviar</a></li><li><a href="#solicitacoes">Correção ou retirada de um registro</a></li><li><a href="#privacidade">Privacidade, sempre</a></li><li><a href="#contato-cta">Escreva para a gente</a></li></ol>
         </details>
 
-        <p class="reading-note"><strong>Quem conhece melhor um terreiro é a própria comunidade</strong> que o constrói, preserva e transforma no dia a dia. Convidamos as comunidades de terreiro a consultar seus registros no Ilê Axé Map e nos dizer o que precisa ser atualizado. Se uma informação estiver incorreta, incompleta ou não deva permanecer no mapa, qualquer pessoa afetada pode solicitar a correção, a adição ou a retirada de um registro — o pedido é gratuito e não exige justificativa. Fotos e descrições enviadas pelas próprias comunidades terão prioridade, pois ajudam a apresentar cada casa a partir de sua voz e de sua história. Também cuidamos da privacidade: o mapa nunca publica endereço, telefone ou dados pessoais. Ao encontrar seu terreiro, envie apenas o que considerar adequado — cada contribuição ajuda a tornar o atlas mais preciso, responsável e útil.</p>
+        <p class="reading-note"><strong>Quem conhece melhor um terreiro é a própria comunidade</strong> que o constrói, preserva e transforma no dia a dia. Convidamos as comunidades de terreiro a consultar seus registros no Ilê Axé Map e nos dizer o que precisa ser atualizado. Se uma informação estiver incorreta, incompleta ou não deva permanecer no mapa, qualquer pessoa afetada pode solicitar a correção, a adição ou a retirada de um registro — o pedido é gratuito e não exige justificativa. Fotos e descrições enviadas pelas próprias comunidades terão prioridade, pois ajudam a apresentar cada casa a partir de sua voz e de sua história. Também cuidamos da privacidade: o mapa publica município e UF, nunca telefone, e-mail ou nome de pessoa — rua e número só aparecem quando a própria casa os envia e autoriza, e o ponto de referência nunca é publicado. Ao encontrar seu terreiro, envie apenas o que considerar adequado — cada contribuição ajuda a tornar o atlas mais preciso, responsável e útil.</p>
 
         <h2 id="o-que-enviar">O que pode ser enviado, campo a campo</h2>
         <p>Cada ficha do mapa tem os mesmos campos. Você não precisa preencher tudo: <strong>uma informação só já corrige o registro</strong>. Deixe em branco o que não se aplica ou o que a casa preferir não divulgar.</p>
@@ -215,12 +218,16 @@
             <tbody>
               <tr><td><strong>Nome do terreiro, centro ou casa</strong></td><td>Como a comunidade chama a casa — inclusive grafias e nomes rituais que o mapa não registra.</td><td>Sim</td></tr>
               <tr><td><strong>Vertente religiosa</strong></td><td>Candomblé, umbanda, jurema, tambor de mina, terecô, batuque, omoloko, ou como a casa se define.</td><td>Sim</td></tr>
-              <tr><td><strong>Nação, se houver</strong></td><td>Keto, Angola, Jeje, Nagô, Ijexá, Cabinda, Oyó, Xambá, ou a forma própria da casa — inclusive mais de uma.</td><td>Sim</td></tr>
+              <tr><td><strong>Nação, se houver</strong></td><td>Ketu, Angola, Jeje, Nagô, Ijexá, Cabinda, Oyó, Xambá, ou a forma própria da casa — inclusive mais de uma.</td><td>Sim</td></tr>
               <tr><td><strong>Ano de fundação</strong></td><td>Conforme a memória da casa; se for estimativa, diga que é.</td><td>Sim</td></tr>
-              <tr><td><strong>Localização</strong></td><td>Ponto no mapa errado? Basta dizer onde fica: bairro, rua, referência próxima ou link do Google Maps. Coordenada é opcional.</td><td>Sim (ponto aproximado, sem número)</td></tr>
-              <tr><td><strong>Ponto de referência</strong></td><td>“Ao lado da praça”, “depois da igreja” — ajuda a conferir a coordenada.</td><td>Não (uso interno)</td></tr>
-              <tr><td><strong>Foto da fachada</strong></td><td>De preferência sem pessoas, tirada da rua, como a casa se apresenta a quem chega.</td><td>Sim, com crédito à comunidade</td></tr>
-              <tr><td><strong>Redes sociais</strong></td><td>Link do perfil público da casa (Instagram, Facebook, site). Só perfis institucionais — nunca perfis pessoais de terceiros.</td><td>Sim, como link</td></tr>
+              <tr><td><strong>Localização</strong></td><td>Ponto no mapa errado? Basta dizer onde fica: bairro, rua, referência próxima ou link do Google Maps. Coordenada é opcional.</td><td>Sim (ponto aproximado)</td></tr>
+              <tr><td><strong>Endereço</strong></td><td>Rua, número, bairro e CEP, se a casa quiser. Serve para localizar o ponto com precisão.</td><td>Só com autorização: com número, ou sem número se a casa preferir</td></tr>
+              <tr><td><strong>Raiz / linhagem</strong></td><td>A raiz ou linhagem da casa, quando houver e quando for diferente da nação.</td><td>Sim</td></tr>
+              <tr><td><strong>Linha</strong></td><td>Linhas de trabalho ou de tradição dentro da casa, se ela as distingue.</td><td>Sim</td></tr>
+              <tr><td><strong>Orixá / entidade regente</strong></td><td>Quem rege a casa — orixá, inkice, vodun, caboclo, preto-velho, conforme a tradição.</td><td>Sim</td></tr>
+              <tr><td><strong>Ponto de referência</strong></td><td>“Ao lado da praça”, “depois da igreja” — ajuda a conferir a coordenada.</td><td><strong>Não</strong> (uso interno)</td></tr>
+              <tr><td><strong>Foto da fachada</strong></td><td>De preferência sem pessoas, tirada da rua, como a casa se apresenta a quem chega. Vai por e-mail, com a autorização da casa.</td><td>Sim, com crédito à comunidade — nunca com pessoas identificáveis</td></tr>
+              <tr><td><strong>Redes sociais</strong></td><td>Link do perfil público da casa (Instagram, Facebook, site). Só perfis institucionais — nunca perfis pessoais de terceiros.</td><td>Sim, como link — só se for o perfil da casa</td></tr>
               <tr><td><strong>Histórico breve</strong></td><td>Texto curto escrito por quem vive ou conhece o terreiro. Não escrevemos histórico por conta própria.</td><td>Sim, assinado pela comunidade</td></tr>
               <tr><td><strong>Nome da liderança responsável</strong></td><td>Para conferência interna e contato.</td><td><strong>Não</strong></td></tr>
               <tr><td><strong>Seu nome e contato</strong></td><td>Para responder e registrar quem autorizou.</td><td><strong>Não</strong></td></tr>
@@ -238,13 +245,13 @@
         <p><strong>Por e-mail:</strong> escreva para <strong><a href="mailto:ileaxemap@gmail.com">ileaxemap@gmail.com</a></strong> com o assunto <em>“Contribuição — nome do terreiro”</em>. Não é preciso formato especial. O e-mail continua valendo para o que não cabe em formulário: <strong>foto, áudio, documento ou histórico escrito</strong>.</p>
 
         <h2 id="solicitacoes">Correção ou retirada de um registro</h2>
-        <p>Se um registro do mapa afeta você ou sua comunidade, você pode solicitar <strong>alteração, inclusão ou exclusão</strong>. A exclusão não exige justificativa e tem compromisso de tratamento em até <strong>7 dias</strong>; alterações e inclusões, em até <strong>30 dias</strong>. Os critérios completos estão na <a href="metodologia.html#81-canal-de-solicitacao">Seção 8.1 da nota técnico-metodológica</a>.</p>
+        <p>Se um registro do mapa afeta você ou sua comunidade, você pode solicitar <strong>alteração, inclusão ou exclusão</strong>. A exclusão não exige justificativa e sai do mapa em até <strong>7 dias</strong>; alterações e inclusões são analisadas e respondidas em até <strong>30 dias</strong>. A retirada é reversível: se a própria casa contestar, o registro volta. Os critérios completos estão na <a href="metodologia.html#81-canal-de-solicitacao">Seção 8.1 da nota técnico-metodológica</a>.</p>
 
         <h2 id="privacidade">Privacidade, sempre</h2>
         <ul>
-          <li>O mapa <strong>não publica</strong> endereço, número, CEP, telefone, e-mail ou nomes de pessoas.</li>
+          <li>O mapa <strong>não publica</strong> telefone, e-mail, nome de pessoa nem ponto de referência. Endereço aparece <strong>só quando a casa envia e autoriza</strong> — com número, ou sem número se ela preferir.</li>
           <li>Os pedidos são tratados de boa-fé; a identidade do solicitante só é verificada diante de sinal claro de má-fé.</li>
-          <li>Materiais recebidos ficam em artefatos internos; no mapa público entra apenas o que foi aprovado pela curadoria, sem dados pessoais.</li>
+          <li>Materiais recebidos ficam em artefatos internos, fora do repositório; no mapa público entra apenas o que foi aprovado pela curadoria, sem dados pessoais.</li>
         </ul>
 
         <h2 id="contato-cta">Quando quiser enviar</h2>
