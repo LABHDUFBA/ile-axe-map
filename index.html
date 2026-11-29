@@ -513,7 +513,7 @@
     let features = [], sourceReady = false;
     let activeTrad = new Set(), activeNacao = new Set(), activeFonte = new Set();
     let nacaoOrder = [];
-    let selectedFeature = null, popup = null, lastTrigger = null;
+    let selectedFeature = null, popup = null, pickerPopup = null, lastTrigger = null;
     let searchQuery = '', listSubset = [];
     let loadTimer = null, mapErrorShown = false;
     let markerCluster = null;
@@ -521,8 +521,27 @@
     const $ = id => document.getElementById(id);
     const escapeHtml = v => String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 
+    // Os checkboxes de Tradição e Nação guardam em closure o Set recebido em montarGrupo.
+    // Reatribuir activeTrad/activeNacao (como fazia o "Limpar") deixa os checkboxes presos a um
+    // Set órfão: marcar ou desmarcar não filtra mais nada até recarregar. Por isso se limpa e
+    // repovoa o MESMO objeto, nunca se troca a referência.
+    function resetSets() {
+      activeTrad.clear(); categoryOrder.forEach(function(v) { activeTrad.add(v); });
+      activeNacao.clear(); nacaoOrder.forEach(function(v) { activeNacao.add(v); });
+      activeFonte.clear(); fonteOrder.forEach(function(v) {
+        if (features.some(function(f) { return getFonteLabel(f.properties) === v; })) activeFonte.add(v);
+      });
+    }
+
     function revealStableMap() {
       if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+      // Se o timer de 30 s disparou enquanto o fetch ainda corria, o aviso ficaria por cima do
+      // mapa pronto (o !important vence a regra de body.map-ready): retirar o estado de erro.
+      const loading = $('map-loading');
+      if (loading && loading.classList.contains('map-error')) {
+        loading.classList.remove('map-error');
+        mapErrorShown = false;
+      }
       requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('map-ready')));
     }
 
@@ -538,6 +557,9 @@
         loading.textContent = 'Carregando mapa…';
         loadTimer = setTimeout(() => { if (!document.body.classList.contains('map-ready')) showMapError('O carregamento demorou mais de 30 segundos.'); }, 30000);
         setTileLayer();
+        // O fetch do GeoJSON vivia só dentro de map.whenReady e nunca era refeito: se a falha
+        // foi do dado, o botão rearmava o timer e voltava ao mesmo erro para sempre.
+        loadMapData();
       });
     }
 
@@ -797,13 +819,27 @@
       lastTrigger = marker && marker.getElement ? marker.getElement() : map.getContainer();
       if (duplicates.length > 1) showDuplicatePicker(duplicates); else showDetail(feature, lastTrigger);
     }
+    // O seletor usa variável própria: enquanto ele vivia em `popup`, o mouseout do marcador
+    // fechava o seletor quando o mouse saía do ponto em direção aos botões — e casas que
+    // dividem coordenada ficavam sem ficha acessível com mouse.
     function showDuplicatePicker(duplicates) {
-      if (popup) popup.remove();
+      if (popup) { popup.remove(); popup = null; }
+      if (pickerPopup) { pickerPopup.remove(); pickerPopup = null; }
       const wrapper = document.createElement('div'); wrapper.className = 'duplicate-picker';
       wrapper.innerHTML = '<div class="duplicate-picker__title">' + duplicates.length + ' registros neste ponto. Escolha um:</div>';
-      duplicates.forEach(feature => { const button = document.createElement('button'); button.type = 'button'; button.textContent = getName(feature.properties); button.addEventListener('click', () => { if (popup) popup.remove(); showDetail(feature, lastTrigger); }); wrapper.appendChild(button); });
+      duplicates.forEach(feature => {
+        const button = document.createElement('button');
+        button.type = 'button'; button.textContent = getName(feature.properties);
+        button.addEventListener('click', () => {
+          if (pickerPopup) { pickerPopup.remove(); pickerPopup = null; }
+          showDetail(feature, lastTrigger);
+        });
+        wrapper.appendChild(button);
+      });
       const coordinates = duplicates[0].geometry.coordinates;
-      popup = L.popup({ closeButton: true, closeOnClick: true, offset: [0, -14] }).setLatLng([coordinates[1], coordinates[0]]).setContent(wrapper).openOn(map);
+      pickerPopup = L.popup({ closeButton: true, closeOnClick: true, offset: [0, -14] })
+        .setLatLng([coordinates[1], coordinates[0]]).setContent(wrapper).openOn(map);
+      pickerPopup.on('remove', function() { pickerPopup = null; });
     }
 
     function showTooltip(feature) {
@@ -848,7 +884,8 @@
     }
 
     function showDetail(feature, trigger) {
-      if (popup) popup.remove();
+      if (popup) { popup.remove(); popup = null; }
+      if (pickerPopup) { pickerPopup.remove(); pickerPopup = null; }
       selectedFeature = feature; lastTrigger = trigger || lastTrigger || map.getContainer();
       const p = feature.properties;
       const displayProps = Object.assign({}, p);
@@ -903,9 +940,16 @@
       });
       if (p.fonte) html += '<div class="info-row"><div class="info-row__label">Fonte</div><div class="info-row__value">' + escapeHtml(getFonteLabel(p)) + '</div></div>';
       if (p.instagram) {
-        var ig = String(p.instagram);
-        var igArroba = ig.replace(/\/+$/, '').split('/').pop();
-        html += '<a class="detail__link" href="' + escapeHtml(ig) + '" target="_blank" rel="noopener">Instagram — @' + escapeHtml(igArroba) + ' ↗</a>';
+        // escapeHtml protege o atributo, não o esquema: um "javascript:" sobrevive ao escape e
+        // executa no clique. Só vira link se for realmente um endereço do Instagram; o resto
+        // aparece como texto.
+        var ig = String(p.instagram).trim();
+        var igArroba = ig.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
+        if (/^https?:\/\/(www\.)?instagram\.com\//i.test(ig)) {
+          html += '<a class="detail__link" href="' + escapeHtml(ig) + '" target="_blank" rel="noopener noreferrer">Instagram — @' + escapeHtml(igArroba) + ' ↗</a>';
+        } else {
+          html += '<div class="info-row"><div class="info-row__label">Instagram</div><div class="info-row__value">' + escapeHtml(igArroba) + '</div></div>';
+        }
       }
       if (p.contribuicao && p.contribuicao.recebida_em) {
         var d = String(p.contribuicao.recebida_em).split('-');
@@ -1025,7 +1069,7 @@
           });
           return;
         }
-        holder.innerHTML = msgFora + '<div class="rail__empty">Nenhum terreiro nesta área. <button type="button" class="rail__clear-btn" id="clear-search-btn">Limpar busca e filtros</button></div>'; var cb = $('clear-search-btn'); if (cb) cb.addEventListener('click', function() { $('search').value = ''; searchQuery = ''; activeTrad = new Set(categoryOrder); activeNacao = new Set(nacaoOrder); activeFonte = new Set(fonteOrder.filter(function(fnt) { return features.some(function(feat) { return getFonteLabel(feat.properties) === fnt; }); })); document.querySelectorAll('#filters input[type=checkbox]').forEach(function(c) { if (c.id !== 'all-nacao' && c.id !== 'all-trad' && c.id !== 'all-fonte' && c.id !== 'hide-approx') c.checked = true; }); var at = document.getElementById('all-trad'); if (at) at.checked = true; var an = document.getElementById('all-nacao'); if (an) an.checked = true; var af = document.getElementById('all-fonte'); if (af) af.checked = true; var ha = document.getElementById('hide-approx'); if (ha) ha.checked = true; hideApprox = true; updateMarkers(); updateList(); $('search').focus(); }); var ir = $('ir-resultado-btn'); if (ir) ir.addEventListener('click', function() { var c = foraDaArea.primeiro.geometry.coordinates; map.setView([c[1], c[0]], 16); }); return; }
+        holder.innerHTML = msgFora + '<div class="rail__empty">Nenhum terreiro nesta área. <button type="button" class="rail__clear-btn" id="clear-search-btn">Limpar busca e filtros</button></div>'; var cb = $('clear-search-btn'); if (cb) cb.addEventListener('click', function() { $('search').value = ''; searchQuery = ''; resetSets(); document.querySelectorAll('#filters input[type=checkbox]').forEach(function(c) { if (c.id !== 'all-nacao' && c.id !== 'all-trad' && c.id !== 'all-fonte' && c.id !== 'hide-approx') c.checked = true; }); var at = document.getElementById('all-trad'); if (at) at.checked = true; var an = document.getElementById('all-nacao'); if (an) an.checked = true; var af = document.getElementById('all-fonte'); if (af) af.checked = true; var ha = document.getElementById('hide-approx'); if (ha) ha.checked = true; hideApprox = true; updateMarkers(); updateList(); $('search').focus(); }); var ir = $('ir-resultado-btn'); if (ir) ir.addEventListener('click', function() { var c = foraDaArea.primeiro.geometry.coordinates; map.setView([c[1], c[0]], 16); }); return; }
       var html = '';
       items.forEach(function(f) {
         var p = f.properties;
@@ -1083,9 +1127,9 @@
     loadTimer = setTimeout(() => { if (!document.body.classList.contains('map-ready')) showMapError('O carregamento demorou mais de 30 segundos.'); }, 30000);
 
     // === Load ===
-    map.whenReady(async function() {
+    async function loadMapData() {
       try {
-        const [geoResponse] = await Promise.all([fetch('data/v5/terreiros_nacional_v5.geojson')]);
+        const geoResponse = await fetch('data/v5/terreiros_nacional_v5.geojson', { cache: 'reload' });
         if (!geoResponse.ok) throw new Error('GeoJSON ' + geoResponse.status);
         const data = await geoResponse.json();
         $('dataset-total').textContent = data.features.length.toLocaleString('pt-BR') + ' registros';
@@ -1095,7 +1139,7 @@
         const nAprox = features.filter(f => isAproximado(f.properties)).length;
         $('dataset-georef').textContent = (features.length - nAprox).toLocaleString('pt-BR') + ' precisas · ' +
           nAprox.toLocaleString('pt-BR') + ' aproximadas (ocultas por padrão)';
-        buildFilters();
+        if (!document.querySelector('#filters .filter-group')) buildFilters();
         addMapLayers();
         updateMarkers();
         updateList();
@@ -1105,9 +1149,11 @@
         console.error('Erro ao carregar:', error);
         $('rail-list').innerHTML = '<div class="rail__empty">Não foi possível carregar os dados</div>';
         $('count-badge').textContent = 'erro';
-        showMapError('Os dados de auditoria ou o GeoJSON não puderam ser carregados.');
+        showMapError('Os dados do mapa não puderam ser carregados.');
       }
-    });
+    }
+
+    map.whenReady(loadMapData);
   </script>
 </body>
 </html>
