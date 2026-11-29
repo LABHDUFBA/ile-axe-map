@@ -11,6 +11,13 @@
 
 > **Nota de versão.** Este arquivo conserva o texto-base da versão 2.1, de recorte baiano e quatro fontes. A versão publicada e efetivamente atualizada é `metodologia.html` (conjunto de dados v5, escopo nacional). Para que a proveniência não dependa de metadados dispersos, as fontes incorporadas nas versões 3 e 4 estão documentadas nas Seções 3.5 a 3.10, com suas datas de coleta e limites, e a lista de referências da Seção 13 foi ampliada para incluir todos os sites consultados.
 
+> **Publicação de 29/11/2026, segunda leva.** A camada tem **8.242 registros**, com **5.688 visíveis por padrão**.
+> Entraram o Centro de Umbanda Nossa Senhora de Aparecida (Tapiramutá/BA, contribuição de membro, coordenada de
+> número exato no CNEFE) e o Ilê Funfun Asé Iya Omi (São Paulo/SP, membro, precisão de CEP, oculto o número).
+> A Tenda de Umbanda Caboclo Sete Flechas (Uberaba/MG) passou a visível com coordenada de face de quadra,
+> declarada pelo endereço — as duas contribuições de membro aparecem com "declarada em contribuição — em validação",
+> nunca como confirmadas pela liderança.
+
 > **Atualização de 29/11/2026.** A camada tem agora **8.240 registros**, dos quais **5.685 visíveis por padrão**.
 > A leva acrescentou duas casas novas (ILÈ ÀSE TOBI OBATALÁ, Ituiutaba/MG, com endereço exato no CNEFE; Tenda de
 > Umbanda Caboclo Sete Flechas, Uberaba/MG, em nível de rua) e completou o Tòlorí Jàgún (Simões Filho/BA) com

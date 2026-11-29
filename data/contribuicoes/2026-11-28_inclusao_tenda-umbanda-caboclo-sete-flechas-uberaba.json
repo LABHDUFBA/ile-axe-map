@@ -30,7 +30,7 @@
   "lon": -47.937283,
   "fonte": "CNEFE 2022 (IBGE — mediana da via)",
   "nivel": "rua",
-  "geo_status": "fonte_declarada_aproximada",
+  "geo_status": "fonte_declarada_endereco",
   "confirmada_por": "endereco",
   "cod_unico_endereco": null
  },
@@ -38,6 +38,7 @@
   "'nação: Umbanda' lido como linha (Umbanda não tem nação)",
   "'Raiz e família' e 'Entidade regente' são genéricos e ficaram fora",
   "autorização do endereço",
-  "foto da fachada"
+  "foto da fachada",
+  "publicada com coordenada de face de quadra (mediana de 76 endereços da via) — ajustar se a casa enviar o número"
  ]
 }
