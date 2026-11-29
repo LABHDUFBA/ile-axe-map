@@ -334,7 +334,11 @@ A reprodutibilidade da versão 2.1 é **parcial**. O repositório permite inspec
 | `data/falsos_positivos_removidos.json` | Lista auditável das 499 exclusões |
 | `data/ceao/terreiros_ceao_complete.json` | Registros estruturados derivados do CEAO/UFBA |
 | `data/sefaz/sefaz_terreiros_complete.json` | Lista SEMUR extraída do documento cartográfico |
-| `data/sefaz/sefaz_salvador_map.pdf` | Documento cartográfico de referência preservado no repositório |
+> O documento cartográfico da SEMUR usado no OCR **não está no repositório**: foi removido em `2a56ff0`
+> (PDF de grande volume, reproduzível a partir da fonte oficial). O original é publicado pela
+> Prefeitura de Salvador no GeoSalvador: <https://www.sefaz.salvador.ba.gov.br/geosalvador/home/item.html?id=1ff59c26223c43769751b874b8316e11>. Quem precisar refazer a extração por OCR
+> parte desse arquivo, não de uma cópia nossa.
+
 | `scripts/collect_osm.py` | Consulta e conversão dos dados do OpenStreetMap |
 | `scan_fp.py` | Varredura de falsos positivos prováveis |
 | `clean_fp.py` | Aplicação das listas de inclusão e exclusão |
