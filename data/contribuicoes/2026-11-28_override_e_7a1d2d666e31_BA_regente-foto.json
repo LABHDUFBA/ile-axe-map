@@ -1,0 +1,20 @@
+{
+ "tipo": "override",
+ "entity_id": "e_7a1d2d666e31_BA",
+ "recebida_em": "2026-11-28",
+ "canal": "formulário (completar ficha) + foto por e-mail",
+ "relacao": "lideranca",
+ "autorizacao": "sim, represento: sim; foto da fachada enviada por e-mail para publicação",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou",
+  "contato de retorno",
+  "telefone"
+ ],
+ "campos_publicos": {
+  "regente": "Omolú Jagún",
+  "foto_thumb": "data/contribuicoes/fotos/e_7a1d2d666e31_BA.jpg"
+ },
+ "pendencias": [
+  "nada pendente de dado; agradecer a foto"
+ ]
+}

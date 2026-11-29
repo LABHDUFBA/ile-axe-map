@@ -1,0 +1,43 @@
+{
+ "tipo": "inclusao",
+ "chave": "tenda-de-umbanda-caboclo-sete-flechas-uberaba",
+ "recebida_em": "2026-11-28",
+ "canal": "formulário (Formspree)",
+ "relacao": "lideranca",
+ "autorizacao": "não marcou o campo de autorização de endereço",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou",
+  "contato de retorno",
+  "telefone",
+  "endereço (sem autorização)",
+  "ponto de referência"
+ ],
+ "campos_publicos": {
+  "nome": "Tenda de Umbanda Caboclo Sete Flechas",
+  "tradicao": "Umbanda",
+  "nacoes": [],
+  "raiz": null,
+  "linhas": [
+   "Umbanda"
+  ],
+  "regente": null,
+  "municipio": "Uberaba",
+  "uf": "MG",
+  "ano_fundacao": 1970
+ },
+ "coordenada": {
+  "lat": -19.729335,
+  "lon": -47.937283,
+  "fonte": "CNEFE 2022 (IBGE — mediana da via)",
+  "nivel": "rua",
+  "geo_status": "fonte_declarada_aproximada",
+  "confirmada_por": "endereco",
+  "cod_unico_endereco": null
+ },
+ "pendencias": [
+  "'nação: Umbanda' lido como linha (Umbanda não tem nação)",
+  "'Raiz e família' e 'Entidade regente' são genéricos e ficaram fora",
+  "autorização do endereço",
+  "foto da fachada"
+ ]
+}

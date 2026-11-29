@@ -1,0 +1,41 @@
+{
+ "tipo": "inclusao",
+ "chave": "ile-ase-tobi-obatala-ituiutaba",
+ "recebida_em": "2026-11-28",
+ "canal": "e-mail (contato direto)",
+ "relacao": "lideranca",
+ "autorizacao": "enviou os dados por e-mail; autorização do endereço ainda não declarada no canal",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou",
+  "contato de retorno",
+  "telefone",
+  "endereço completo (rua e número)"
+ ],
+ "campos_publicos": {
+  "nome": "ILÈ ÀSE TOBI OBATALÁ",
+  "tradicao": "Candomblé",
+  "nacoes": [
+   "Ketu"
+  ],
+  "raiz": "Àse Osumarè",
+  "linhas": [],
+  "regente": null,
+  "municipio": "Ituiutaba",
+  "uf": "MG",
+  "ano_fundacao": 2013
+ },
+ "coordenada": {
+  "lat": -18.988545,
+  "lon": -49.494114,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "exato",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "endereco",
+  "cod_unico_endereco": "104005082"
+ },
+ "pendencias": [
+  "autorização de publicação do endereço (rua e número) — pedir na resposta",
+  "foto da fachada",
+  "ortografia de 'Àse Osumarè' a confirmar com a casa"
+ ]
+}
