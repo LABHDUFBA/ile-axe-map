@@ -1,0 +1,16 @@
+{
+ "tipo": "override",
+ "entity_id": "e_32944cc76d8b_SC",
+ "recebida_em": "2026-11-29",
+ "canal": "e-mail (resposta ao pedido de foto do projeto)",
+ "relacao": "lideranca",
+ "autorizacao": "foto da fachada enviada pela casa em anexo ao e-mail de 26/11, em resposta ao pedido do projeto (arquivo 3b0dcc02c8bc.jpg no cofre, sha256 registrado no manifesto)",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou",
+  "contato de retorno"
+ ],
+ "campos_publicos": {
+  "foto_thumb": "data/contribuicoes/fotos/e_32944cc76d8b_SC.jpg"
+ },
+ "pendencias": []
+}

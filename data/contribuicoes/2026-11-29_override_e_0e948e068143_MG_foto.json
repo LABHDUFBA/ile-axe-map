@@ -1,0 +1,16 @@
+{
+ "tipo": "override",
+ "entity_id": "e_0e948e068143_MG",
+ "recebida_em": "2026-11-29",
+ "canal": "e-mail (resposta ao pedido de foto do projeto)",
+ "relacao": "lideranca",
+ "autorizacao": "foto da fachada encaminhada em 27/11 em resposta ao pedido do projeto, que informou não aceitar anexo no formulário (arquivo b633e2140e5e.jpg no cofre)",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou",
+  "contato de retorno"
+ ],
+ "campos_publicos": {
+  "foto_thumb": "data/contribuicoes/fotos/e_0e948e068143_MG.jpg"
+ },
+ "pendencias": []
+}
