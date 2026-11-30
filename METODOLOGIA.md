@@ -11,6 +11,13 @@
 
 > **Nota de versão.** Este arquivo conserva o texto-base da versão 2.1, de recorte baiano e quatro fontes. A versão publicada e efetivamente atualizada é `metodologia.html` (conjunto de dados v5, escopo nacional). Para que a proveniência não dependa de metadados dispersos, as fontes incorporadas nas versões 3 e 4 estão documentadas nas Seções 3.5 a 3.10, com suas datas de coleta e limites, e a lista de referências da Seção 13 foi ampliada para incluir todos os sites consultados.
 
+> **Terceira leva de 29/11/2026.** O **Ilê Obá Olufon Dein** (Pacajus/CE; Candomblé, nação Nagô, raiz Sítio de
+> Pai Adão, 2023) entra com **8.243 registros** e **5.689 visíveis**. O nome foi corrigido pela casa por e-mail —
+> o formulário trazia o nome civil de quem respondeu no campo do nome — e a coordenada vem do ponto de mapa que a
+> própria casa enviou (Sítio Água Boa / Omi Odara Agrofloresta, Mangabeira). O endereço entrou na ficha — rua sem
+> número, com autorização tratada como implícita no envio, por decisão editorial do projeto; o ponto de referência
+> permanece fora, pela regra de nunca publicá-lo.
+
 > **Publicação de 29/11/2026, segunda leva.** A camada tem **8.242 registros**, com **5.688 visíveis por padrão**.
 > Entraram o Centro de Umbanda Nossa Senhora de Aparecida (Tapiramutá/BA, contribuição de membro, coordenada de
 > número exato no CNEFE) e o Ilê Funfun Asé Iya Omi (São Paulo/SP, membro, precisão de CEP, oculto o número).
