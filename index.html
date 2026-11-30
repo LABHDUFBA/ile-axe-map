@@ -110,6 +110,12 @@
     }
     .topbar__btn:hover { border-color: var(--accent); color: var(--accent); }
     .topbar__btn.info-btn { width: auto; padding: 0 12px; }
+    /* PT/EN: mostra os dois e marca o ativo — botão com um idioma só é ambíguo
+       (parece dizer qual está em uso quando diz para onde vai). */
+    .topbar__btn.lang-btn { width: auto; padding: 0 9px; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; letter-spacing: .02em; }
+    .lang-btn span[data-l] { opacity: .45; }
+    .lang-btn span[data-l][aria-current="true"] { opacity: 1; font-weight: 700; }
+    .lang-btn__sep { opacity: .35; }
     .topbar__btn.contact-btn {
       width: auto; min-width: 0; padding: 0 12px; font-size: 12px; white-space: nowrap;
       text-decoration: none; display: inline-flex; align-items: center;
@@ -357,6 +363,7 @@
     <span class="topbar__validation" title="Base nacional em processo de validação">dados em validação</span>
     <div class="topbar__spacer"></div>
     <a class="topbar__btn contact-btn" href="contribuir.html" title="Enviar dados de uma casa: completar, corrigir, incluir ou retirar um registro"><span class="contact-btn__full">Enviar dados</span><span class="contact-btn__short">Enviar dados</span></a>
+    <button class="topbar__btn lang-btn" id="lang-btn" type="button" aria-label="Idioma: português. Mudar para inglês." title="Idioma / Language"><span data-l="pt" aria-current="true">PT</span><span class="lang-btn__sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
     <button class="topbar__btn" id="theme-btn" type="button" aria-label="Alternar tema" title="Tema">◐</button>
     <button class="topbar__btn info-btn" id="info-btn" type="button" aria-label="Sobre o projeto" aria-expanded="false" aria-controls="info-panel">Sobre</button>
   </header>
@@ -388,7 +395,7 @@
     <div class="info-panel__head"><div class="info-panel__title">Sobre</div></div>
     <div class="info-panel__body">
       <h3>Projeto</h3>
-      <p>Atlas aberto de terreiros de candomblé e espaços religiosos afro-brasileiros do Brasil.</p>
+      <p data-i18n-block="projeto">Atlas aberto de terreiros de candomblé e espaços religiosos afro-brasileiros do Brasil.</p>
       <h3>Equipe</h3>
       <p style="font-size:12.5px;line-height:1.6"><strong>Coordenação</strong><br>Leonardo Nascimento</p>
       <p style="font-size:12.5px;line-height:1.6"><strong>Pesquisadores</strong><br>Eric Brasil · Luciana Duccini · Ricardo Andrade · Rosana Moore</p>
@@ -398,23 +405,23 @@
       <p style="font-size:12.5px;line-height:1.6"><strong>Contato</strong><br><a href="mailto:ileaxemap@gmail.com">ileaxemap@gmail.com</a></p>
       <h3>Dataset</h3>
       <dl>
-        <dt>Versão</dt><dd>v5 (base v4.8 + Atlas do Axé/AM e AXÉS/LHS-UnB/DF; taxonomia em três níveis: tradição → nação → raiz)</dd>
-        <dt>Modelo</dt><dd>entidade ↔ ocorrência (multi-fonte)</dd>
+        <dt>Versão</dt><dd data-i18n-block="d-versao">v5 (base v4.8 + Atlas do Axé/AM e AXÉS/LHS-UnB/DF; taxonomia em três níveis: tradição → nação → raiz)</dd>
+        <dt>Modelo</dt><dd data-i18n-block="d-modelo">entidade ↔ ocorrência (multi-fonte)</dd>
         <dt>Total</dt><dd id="dataset-total">8.242 entidades</dd>
         <dt>Com coordenada</dt><dd id="dataset-georef">—</dd>
-        <dt>Fontes</dt><dd>CEAO/UFBA · CNPJ/RFB · Mapeando Axé · Google Places · OSM · SEFAZ · CEAP · Atlas do Axé (AM) · AXÉS/LHS-UnB (DF)</dd>
+        <dt>Fontes</dt><dd data-i18n-block="d-fontes">CEAO/UFBA · CNPJ/RFB · Mapeando Axé · Google Places · OSM · SEFAZ · CEAP · Atlas do Axé (AM) · AXÉS/LHS-UnB (DF)</dd>
       </dl>
       <h3>Quantos terreiros o mapa mostra</h3>
-      <p style="font-size:12.5px;line-height:1.6">O total é <strong id="sobre-total">8.242 registros</strong>; por padrão aparecem <strong id="sobre-visiveis">5.688</strong>. Os demais têm apenas localização aproximada — centróide de município, endereço que não resolveu ou UF divergente do endereço — e ficam ocultos para não sugerir uma precisão que não existe. Quem decide é a caixa <em>Ocultar localizações aproximadas</em>: desmarcada, todos aparecem no mapa. Quando um número do atlas for citado fora daqui, diga qual dos dois está sendo usado.</p>
-      <p style="font-size:12.5px;line-height:1.6"><strong>Correção de novembro de 2026.</strong> Setecentos registros da fonte CNPJ haviam sido gravados numa única coordenada, no centro de Mossoró/RN, e marcados como validados — apareciam empilhados num ponto só. Eles voltaram ao estado anterior (localização aproximada, oculta por padrão) e estão marcados no dado com o campo <code>reparo</code>. Ver <a href="metodologia.html#correcao-mossoro">metodologia</a>.</p>
+      <p data-i18n-block="sobre-quantos" style="font-size:12.5px;line-height:1.6">O total é <strong id="sobre-total">8.242 registros</strong>; por padrão aparecem <strong id="sobre-visiveis">5.688</strong>. Os demais têm apenas localização aproximada — centróide de município, endereço que não resolveu ou UF divergente do endereço — e ficam ocultos para não sugerir uma precisão que não existe. Quem decide é a caixa <em>Ocultar localizações aproximadas</em>: desmarcada, todos aparecem no mapa. Quando um número do atlas for citado fora daqui, diga qual dos dois está sendo usado.</p>
+      <p data-i18n-block="sobre-mossoro" style="font-size:12.5px;line-height:1.6"><strong>Correção de novembro de 2026.</strong> Setecentos registros da fonte CNPJ haviam sido gravados numa única coordenada, no centro de Mossoró/RN, e marcados como validados — apareciam empilhados num ponto só. Eles voltaram ao estado anterior (localização aproximada, oculta por padrão) e estão marcados no dado com o campo <code>reparo</code>. Ver <a href="metodologia.html#correcao-mossoro">metodologia</a>.</p>
       <h3>As nações no mapa</h3>
-      <p style="font-size:12.5px;line-height:1.55">O mapa organiza a classificação em três níveis: a <strong>tradição</strong> (candomblé, umbanda, jurema, tambor de mina, batuque, terecô, omoloko, entre outras), a <strong>nação</strong> — forma de nomear linhagens e referências rituais compartilhadas — e a <strong>raiz</strong> ou família, quando a casa a declara. Uma casa pode declarar mais de uma tradição ou nação; nesse caso, todas ficam registradas, sem escolher uma como definitiva.</p>
-      <p style="font-size:12.5px;line-height:1.55"><strong>Keto (Queto)</strong> reúne casas ligadas sobretudo a matrizes iorubás, com centralidade dos orixás e repertórios próprios de língua, cantos e práticas. <strong>Angola</strong> vincula-se a matrizes bantu da África Central, com referências aos inquices e formas rituais transmitidas por suas comunidades. <strong>Jeje</strong> identifica linhagens relacionadas a matrizes ewe-fon e à reverência aos voduns. <strong>Keto Angola</strong> é adotada por casas que reconhecem a articulação entre as heranças Keto e Angola. A <strong>Umbanda</strong> aparece como categoria distinta: não é uma nação do candomblé, mas uma religião afro-brasileira com identidade própria.</p>
+      <p data-i18n-block="sobre-niveis" style="font-size:12.5px;line-height:1.55">O mapa organiza a classificação em três níveis: a <strong>tradição</strong> (candomblé, umbanda, jurema, tambor de mina, batuque, terecô, omoloko, entre outras), a <strong>nação</strong> — forma de nomear linhagens e referências rituais compartilhadas — e a <strong>raiz</strong> ou família, quando a casa a declara. Uma casa pode declarar mais de uma tradição ou nação; nesse caso, todas ficam registradas, sem escolher uma como definitiva.</p>
+      <p data-i18n-block="sobre-nacoes" style="font-size:12.5px;line-height:1.55"><strong>Keto (Queto)</strong> reúne casas ligadas sobretudo a matrizes iorubás, com centralidade dos orixás e repertórios próprios de língua, cantos e práticas. <strong>Angola</strong> vincula-se a matrizes bantu da África Central, com referências aos inquices e formas rituais transmitidas por suas comunidades. <strong>Jeje</strong> identifica linhagens relacionadas a matrizes ewe-fon e à reverência aos voduns. <strong>Keto Angola</strong> é adotada por casas que reconhecem a articulação entre as heranças Keto e Angola. A <strong>Umbanda</strong> aparece como categoria distinta: não é uma nação do candomblé, mas uma religião afro-brasileira com identidade própria.</p>
       <p style="font-size:12.5px;line-height:1.55">A classificação é autodeclarada, e o mapa respeita a maneira como cada casa se identifica.</p>
       <h3>Colabore</h3>
-      <p style="font-size:12.5px;line-height:1.55">Sua comunidade está no mapa? <a href="contribuir.html"><strong>Envie os dados da casa</strong></a> (<a href="colaborar.html">o que pode ser enviado, campo a campo</a>) — correção de localização, foto da fachada, ano de fundação, nação e histórico do terreiro. Contribuições das comunidades têm prioridade.</p>
+      <p data-i18n-block="sobre-colabore" style="font-size:12.5px;line-height:1.55">Sua comunidade está no mapa? <a href="contribuir.html"><strong>Envie os dados da casa</strong></a> (<a href="colaborar.html">o que pode ser enviado, campo a campo</a>) — correção de localização, foto da fachada, ano de fundação, nação e histórico do terreiro. Contribuições das comunidades têm prioridade.</p>
       <h3>Fontes</h3>
-      <p style="font-size:12.5px;line-height:1.6">
+      <p data-i18n-block="sobre-fontes" style="font-size:12.5px;line-height:1.6">
         <a href="https://terreiros.ceao.ufba.br/" target="_blank" rel="noopener">CEAO/UFBA</a> — 2.228 ocorrências<br>
         <a href="https://dados.gov.br/dados/conjuntos-dados/cadastro-nacional-da-pessoa-juridica---cnpj" target="_blank" rel="noopener">CNPJ/Receita Federal</a> — 2.492 ocorrências<br>
         <a href="https://www.mapeandoaxe.org.br/" target="_blank" rel="noopener">Mapeando Axé</a> — 4.042 ocorrências<br>
@@ -422,31 +429,32 @@
         <a href="https://www.sefaz.salvador.ba.gov.br/geosalvador" target="_blank" rel="noopener">SEFAZ/Salvador (SEMUR)</a> — 223 ocorrências<br>
         <a href="https://mapadoaxe.ceapoficial.org.br/" target="_blank" rel="noopener">CEAP — Mapa do Axé</a> — 286 ocorrências
       </p>
-      <p style="font-size:12.5px;line-height:1.6"><strong>Incorporadas na v5.</strong> Fontes novas, com os registros já no mapa:<br>
+      <p data-i18n-block="sobre-incorporadas" style="font-size:12.5px;line-height:1.6"><strong>Incorporadas na v5.</strong> Fontes novas, com os registros já no mapa:<br>
         <a href="https://atlasdoaxe.lovable.app/" target="_blank" rel="noopener">Atlas do Axé</a> (Amazonas) — 172 entidades (177 registros na fonte; duas lojas de artigos religiosos excluídas e uma duplicata fundida)<br>
         <a href="https://lhs.unb.br/axes-social" target="_blank" rel="noopener">AXÉS — LHS/UnB</a> (DF) — 7 comunidades com ficha descritiva (o oitavo registro é a própria plataforma)
       </p>
-      <p style="font-size:12.5px;line-height:1.6"><strong>Avaliado e não incorporado.</strong> <a href="https://axecloud.com.br/terreiros" target="_blank" rel="noopener">AxéCloud</a>: diretório comercial cujas coordenadas provêm de plataformas de mapas, sem cadastro comunitário — incluí-lo aumentaria o volume sem acrescentar evidência independente. Ver <a href="metodologia.html#37-axecloud">Seção 3.7</a>.</p>
-      <p style="font-size:12.5px;line-height:1.6"><strong>Coletado e não incorporado.</strong> <a href="https://www.terreirosdobrasil.com.br/" target="_blank" rel="noopener">Terreiros do Brasil</a>: 260 registros coletados em agosto de 2026, preservados no repositório, fora da camada publicada. Ver <a href="metodologia.html#310-terreiros-do-brasil">Seção 3.10</a>.</p>
+      <p data-i18n-block="sobre-axecloud" style="font-size:12.5px;line-height:1.6"><strong>Avaliado e não incorporado.</strong> <a href="https://axecloud.com.br/terreiros" target="_blank" rel="noopener">AxéCloud</a>: diretório comercial cujas coordenadas provêm de plataformas de mapas, sem cadastro comunitário — incluí-lo aumentaria o volume sem acrescentar evidência independente. Ver <a href="metodologia.html#37-axecloud">Seção 3.7</a>.</p>
+      <p data-i18n-block="sobre-tdb" style="font-size:12.5px;line-height:1.6"><strong>Coletado e não incorporado.</strong> <a href="https://www.terreirosdobrasil.com.br/" target="_blank" rel="noopener">Terreiros do Brasil</a>: 260 registros coletados em agosto de 2026, preservados no repositório, fora da camada publicada. Ver <a href="metodologia.html#310-terreiros-do-brasil">Seção 3.10</a>.</p>
       <h3>Metodologia</h3>
       <p><a href="metodologia.html" target="_blank">Nota técnico-metodológica</a></p>
       <h3>Código</h3>
-      <p>
+      <p data-i18n-block="sobre-codigo">
         <a href="https://github.com/LABHDUFBA/ile-axe-map" target="_blank" rel="noopener">github.com/LABHDUFBA/ile-axe-map</a><br>
         LABHD/UFBA · equipe na seção <em>Equipe</em> acima
       </p>
       <h3>Solicitações</h3>
-      <p><a href="contribuir.html"><strong>Formulário de contribuição</strong></a> — completar, corrigir, incluir ou retirar um registro.<br>
+      <p data-i18n-block="sobre-solicitacoes"><a href="contribuir.html"><strong>Formulário de contribuição</strong></a> — completar, corrigir, incluir ou retirar um registro.<br>
       Lideranças, membros e quaisquer pessoas afetadas podem pedir correção ou retirada de dados. A exclusão não exige justificativa (até 7 dias); alterações e inclusões em até 30 dias.
       O que é publicado, o que nunca é publicado e por quanto tempo o resto fica guardado está na <a href="politica-de-contribuicoes.html">política de contribuições</a>.</p>
       <h3>Aviso</h3>
-      <p style="font-size: 12px; color: var(--text-faint)">
+      <p data-i18n-block="sobre-aviso" style="font-size: 12px; color: var(--text-faint)">
         Terreiros são alvo recorrente de intolerância religiosa. Os dados aqui consolidados são de fontes públicas, mas a agregação em interface consultável reduz o custo de coleta. Uma camada de consentimento e agregação por setor está em desenvolvimento.
       </p>
     </div>
   </aside>
   </main>
 
+  <script src="data/i18n.js?v=1"></script>
   <script>
     /* Cores por tradição (nível 1). A nação (nível 2) é lida no painel e nos filtros. */
     const nationColors = {
@@ -1056,13 +1064,14 @@
       if (map.getZoom() > 10) {
         const bounds = map.getBounds();
         inViewport = filtered.filter(f => bounds.contains([f.geometry.coordinates[1], f.geometry.coordinates[0]]));
-        vl.innerHTML = '<span>' + inViewport.length + ' nesta área</span><span style="font-weight:400;opacity:.6">' + filtered.length + ' total</span>';
+        vl.innerHTML = '<span>' + inViewport.length.toLocaleString('pt-BR') + ' nesta área</span><span style="font-weight:400;opacity:.6"> · ' + filtered.length.toLocaleString('pt-BR') + ' total</span>';
         if (inViewport.length > 200) vl.innerHTML += '<span style="font-weight:400;opacity:.6"> · mostrando 200</span>';
       } else {
         inViewport = filtered.slice(0, 200);
         // Lista cortada sem aviso fazia quem rola procurando a própria casa concluir que ela
         // não está no mapa. Dizer quantos são e o que fazer.
-        vl.innerHTML = '<span>' + filtered.length + ' registros</span><span style="font-weight:400;opacity:.6">' +
+        // O separador antes de "mostrando" faltava: saía "5688 registrosmostrando 200" em português também.
+        vl.innerHTML = '<span>' + filtered.length.toLocaleString('pt-BR') + ' registros</span><span style="font-weight:400;opacity:.6"> · ' +
           (filtered.length > 200 ? 'mostrando 200 — busque ou aproxime' : 'aproxime p/ filtrar área') + '</span>';
       }
       listSubset = inViewport;
