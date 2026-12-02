@@ -84,17 +84,16 @@ Por isso:
 - dados públicos da ficha ficam no repositório, em `data/contribuicoes/*.json`;
 - **dados pessoais não entram no repositório em nenhuma hipótese**, nem em arquivo morto;
 - eles ficam **fora da árvore do repositório**, numa pasta privada de uma máquina
-  administrada pela equipe (`~/.hermes/cofre/ileaxe-privado/`). Não existe pasta de dados
-  pessoais dentro do clone: assim um `git add -f` não tem o que vazar;
+  administrada pela equipe (`~/.hermes/cofre/ileaxe-privado/`); não existe pasta de dados
+  pessoais dentro do clone, o que elimina o risco de um `git add -f` vazá-los;
 - a mensagem original, se contiver dado pessoal, é apagada da caixa de e-mail depois do
   registro, ficando só a ficha anonimizada;
 - quando o envio é feito pelo formulário do site, a submissão passa pelo **Formspree**, que
   atua como operador: recebe, filtra spam e encaminha por e-mail para a equipe. Ele guarda
-  uma cópia por até 30 dias, prazo que o plano gratuito mantém;
-- o e-mail de destino é uma caixa **Gmail** (`ileaxemap@gmail.com`), operada pela equipe: é lá
-  que nome, contato e vínculo com a casa ficam até a ficha ser registrada.
-
-Nada é usado para outro fim, e o formulário não cria perfil de quem responde.
+  uma cópia por até 30 dias, prazo do plano gratuito;
+- o e-mail de destino é uma caixa **Gmail** (`ileaxemap@gmail.com`), operada pela equipe; é lá
+  que nome, contato e vínculo com a casa ficam até a ficha ser registrada;
+- nada é usado para outro fim, e o formulário não cria perfil de quem responde.
 
 ## 6. Por quanto tempo
 

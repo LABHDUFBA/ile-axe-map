@@ -6,12 +6,15 @@ As páginas reaproveitam <head> e CSS de metodologia.html — copiados literalme
 interpretação — para nascerem com a mesma identidade visual. A cópia é feita uma vez por
 execução; se o CSS da metodologia mudar, basta rodar de novo.
 
-Uso: python3 scripts/build_paginas_contribuicao.py
+Uso: python3 scripts/build_paginas_contribuicao.py            # regrava o que divergir
+     python3 scripts/build_paginas_contribuicao.py --check    # só confere, sai 1 se divergir
 """
+import difflib
 import hashlib
 import json
 import os
 import re
+import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 METO = os.path.join(REPO, "metodologia.html")
@@ -62,6 +65,7 @@ CSS_FORM = """
     .field > label, .field > .label { display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 600; color: var(--text); }
     .field .hint { display: block; margin: 0 0 8px; font-size: 13px; line-height: 1.55; color: var(--faint); }
     .field input[type=text], .field input[type=email], .field input[type=url],
+    .field input[type=tel],
     .field input[type=number], .field select, .field textarea {
       width: 100%; box-sizing: border-box; padding: 10px 12px;
       border: 1px solid var(--border-strong); border-radius: 6px;
@@ -89,6 +93,12 @@ CSS_FORM = """
     .ok p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
     .ok a { color: var(--accent); }
     .ok textarea { width: 100%; box-sizing: border-box; min-height: 200px; font: 12.5px ui-monospace, monospace; padding: 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); color: var(--text); }
+    .falha { padding: 22px 24px; border: 1px solid var(--warm); border-radius: var(--radius); background: var(--warm-soft); }
+    .falha h2 { margin: 0 0 10px; font: 600 22px var(--display); color: var(--text); }
+    .falha p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+    .falha a { color: var(--warm); font-weight: 600; }
+    .falha .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+    .falha textarea { width: 100%; box-sizing: border-box; min-height: 200px; font: 12.5px ui-monospace, monospace; padding: 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); color: var(--text); }
     /* ---- busca de registro ---- */
     .combo { position: relative; }
     .combo__campo { position: relative; }
@@ -139,7 +149,7 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
         <p class="hero__subtitle">Completar, corrigir, incluir ou retirar um registro do Ilê Axé Map</p>
         <div class="document-meta">
           <p>Quem conhece a casa é a própria casa. Preencha só o que souber — campo em branco não atrapalha.
-          Publicamos em até 30 dias; <strong>pedidos de retirada saem em até 7 dias, sem exigir justificativa</strong>.
+          Analisamos e respondemos em até 30 dias; <strong>pedidos de retirada saem em até 7 dias, sem exigir justificativa</strong>.
           O que acontece com cada informação está na <a href="politica-de-contribuicoes.html">política de contribuições</a>;
           o que pode ser enviado, campo a campo, está em <a href="colaborar.html">como enviar</a>.</p>
         </div>
@@ -208,6 +218,7 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
           <div class="priv">
             <strong>Estes campos não são publicados.</strong> Servem para confirmar a contribuição e responder a você.
             Não aparecem no mapa, não entram no repositório público e são apagados em até 12 meses.
+            O envio passa pelo serviço <strong>Formspree</strong> e chega à caixa de e-mail da equipe (<strong>Gmail</strong>, ileaxemap@gmail.com), onde fica até a ficha ser registrada. Detalhes na <a href="politica-de-contribuicoes.html">política de contribuições</a>.
           </div>
           <div class="grid2">
             <div class="field">
@@ -215,9 +226,15 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
               <input type="text" id="nome_pessoa" name="nome_pessoa" autocomplete="name">
             </div>
             <div class="field">
-              <label for="contato">E-mail ou telefone para retorno</label>
-              <input type="text" id="contato" name="contato" autocomplete="email">
+              <label for="contato" class="required">E-mail para retorno</label>
+              <span class="hint">É por aqui que respondemos, confirmando o que entrou no mapa. Não é publicado.</span>
+              <input type="email" id="contato" name="contato" autocomplete="email" required>
             </div>
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone ou WhatsApp (opcional)</label>
+            <span class="hint">Só se preferir ser contatado por telefone. Não é publicado.</span>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel">
           </div>
           <div class="field">
             <span class="label required">Sua relação com a casa</span>
@@ -234,9 +251,9 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
         <fieldset>
           <legend>Tradição</legend>
           <div class="field">
-            <span class="label">Vertente religiosa</span>
-            <span class="hint">Pode marcar mais de uma, se a casa se reconhece em mais de uma.</span>
-            <div class="choices">
+            <span class="label" id="tradicao-label">Tradição</span>
+            <span class="hint" id="tradicao-hint">Pode marcar mais de uma, se a casa se reconhece em mais de uma.</span>
+            <div class="choices" role="group" aria-labelledby="tradicao-label" aria-describedby="tradicao-hint">
               <label class="choice"><input type="checkbox" name="tradicao" value="Candomblé"> Candomblé</label>
               <label class="choice"><input type="checkbox" name="tradicao" value="Umbanda"> Umbanda</label>
               <label class="choice"><input type="checkbox" name="tradicao" value="Jurema"> Jurema</label>
@@ -301,18 +318,18 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
           <div>
             <div class="field">
               <label for="endereco">Endereço</label>
-              <span class="hint">Rua, número, bairro e CEP. Se preferir não publicar o número, escreva só a rua e o bairro.</span>
-              <input type="text" id="endereco" name="endereco" autocomplete="street-address">
+              <span class="hint" id="endereco-hint">Rua, número, bairro e CEP. Serve para localizar o ponto. <strong>Vai para o mapa só se você autorizar</strong> — e, se preferir, sem o número: escreva então só a rua e o bairro, ou marque a opção "Sim, mas não publiquem o número" abaixo.</span>
+              <input type="text" id="endereco" name="endereco" autocomplete="street-address" aria-describedby="endereco-hint">
             </div>
             <div class="field">
               <label for="maps">Link do Google Maps</label>
-              <span class="hint">No celular: abra o mapa, toque em “Compartilhar” e cole o link aqui. É a forma mais segura de acertar o ponto.</span>
-              <input type="url" id="maps" name="maps" inputmode="url">
+              <span class="hint" id="maps-hint">No celular: abra o mapa, toque em “Compartilhar” e cole o link aqui. É a forma mais segura de acertar o ponto.</span>
+              <input type="url" id="maps" name="maps" inputmode="url" aria-describedby="maps-hint">
             </div>
           </div>
           <div class="field">
             <label for="referencia">Ponto de referência</label>
-            <span class="hint">Algo que ajude a chegar: “em frente ao campo”, “ao lado da escola”.</span>
+            <span class="hint">Algo que ajude a conferir o ponto: “em frente ao campo”, “ao lado da escola”. <strong>Não é publicado</strong> — fica só para a equipe conferir a coordenada.</span>
             <input type="text" id="referencia" name="referencia">
           </div>
         </fieldset>
@@ -321,7 +338,8 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
           <legend>Mais informações</legend>
           <div class="field">
             <label for="social">Instagram ou outro perfil da casa</label>
-            <input type="url" id="social" name="social" inputmode="url" placeholder="https://instagram.com/…">
+            <span class="hint" id="social-hint">Só o perfil da casa — perfil pessoal de terceiro não é publicado. Pode colar o link ou escrever só o @.</span>
+            <input type="text" id="social" name="social" inputmode="text" autocomplete="off" placeholder="https://instagram.com/… ou @nomedacasa" aria-describedby="social-hint">
           </div>
           <div class="field">
             <label for="mensagem">O que precisa ser corrigido ou informado</label>
@@ -330,7 +348,7 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
           </div>
           <div class="field">
             <span class="label">Foto da fachada</span>
-            <span class="hint">De preferência sem pessoas. Fotos enviadas pelas casas têm prioridade.</span>
+            <span class="hint">Sem pessoas identificáveis. Envie para <strong>ileaxemap@gmail.com</strong> citando o nome da casa. A fachada permite reconhecer o local: envie só se a casa quiser ser encontrada. Fotos enviadas pelas casas têm prioridade.</span>
             <div class="choices" role="radiogroup" aria-label="Foto da fachada">
               <label class="choice"><input type="radio" name="foto" value="envio por e-mail"> Vou enviar por e-mail</label>
               <label class="choice"><input type="radio" name="foto" value="não tenho"> Não tenho</label>
@@ -341,11 +359,11 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
         <fieldset>
           <legend>Autorização</legend>
           <div class="field">
-            <span class="label required">Autorizo o uso destas informações no mapa, exceto os campos marcados como não publicados</span>
+            <span class="label required">Autorizo o uso destas informações no mapa — exceto meu nome e meu contato, que nunca são publicados</span>
             <div class="choices" role="radiogroup" aria-label="Autorização de uso">
               <label class="choice"><input type="radio" name="autorizo" value="sim" required> Sim</label>
               <label class="choice"><input type="radio" name="autorizo" value="sem número do endereço"> Sim, mas não publiquem o número</label>
-              <label class="choice"><input type="radio" name="autorizo" value="não"> Não autorizo</label>
+              <label class="choice"><input type="radio" name="autorizo" value="não"> Não autorizo — guardem como pendente e não publiquem nada</label>
             </div>
           </div>
           <div class="field">
@@ -406,7 +424,7 @@ def gerar_contribuir():
         "Contribuir",
         "Formulário de contribuição do Ilê Axé Map: completar, corrigir, incluir ou retirar um registro.",
         "Contribuir")
-    html = html[:html.index("</style>")] + CSS_FORM + "  </style>" + html[html.index("</style>") + len("</style>"):]
+    html = html[:html.index("</style>")] + CSS_FORM + "  </style>\n  </head>" + html[html.index("</style>") + len("</style>"):]
     ep = endpoint_configurado()
     v_js = assinatura(os.path.join(REPO, "data", "contribuir.js"))
     v_indice = assinatura(os.path.join(REPO, "data", "v5", "indice_busca.json"))
@@ -456,9 +474,14 @@ def md_para_html(md):
         if ln.startswith("- "):
             itens = []
             while i < len(linhas) and (linhas[i].startswith("- ") or linhas[i].startswith("  ")):
-                itens.append(linhas[i])
+                if linhas[i].startswith("- "):
+                    itens.append(linhas[i][2:].strip())
+                elif itens:
+                    # a continuação pertence ao item anterior: o markdown é quebrado em 100
+                    # colunas e virar cada linha num <li> transformava uma frase em três itens
+                    itens[-1] += " " + linhas[i].strip()
                 i += 1
-            out.append("<ul>" + "".join("<li>%s</li>" % inline(x[2:].strip()) for x in itens) + "</ul>")
+            out.append("<ul>" + "\n".join("<li>%s</li>" % inline(x) for x in itens) + "</ul>")
             continue
         par = []
         while i < len(linhas) and linhas[i].strip() and not linhas[i].startswith(("#", "|", "- ")):
@@ -483,14 +506,16 @@ def tabela(bloco):
     for l in corpo:
         html.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in l) + "</tr>")
     html.append("</tbody></table>")
-    return "".join(html)
+    # tabela larga sem contêiner empurra o scrollWidth da página inteira (medido 644 px
+    # num viewport de 390); .table-wrap já traz overflow-x:auto no CSS das páginas
+    return '<div class="table-wrap">' + "".join(html) + "</div>"
 
 
 def gerar_politica():
     with open(POLITICA_MD, encoding="utf-8") as fh:
         md = fh.read()
-    # remove a primeira linha de título e o frontmatter de trabalho
-    md = md.replace("Página espelhada no site: `contribuir.html`.\n", "")
+    # a nota de espelhamento é de trabalho, não do documento publicado: sai do html
+    md = re.sub(r"(?m)^Página espelhada no site:.*\n", "", md)
     corpo = md_para_html(md)
     html = cabecalho(
         "Política de contribuições",
@@ -550,23 +575,41 @@ def gerar_politica():
 
 
 def main():
-    for nome, conteudo in (("contribuir.html", gerar_contribuir()),
-                           ("politica-de-contribuicoes.html", gerar_politica())):
-        caminho = os.path.join(REPO, nome)
-        with open(caminho, "w", encoding="utf-8") as fh:
-            fh.write(conteudo)
-        print(f"escrito: {nome} ({len(conteudo)} bytes)")
-
-    # JS separado, para poder ser cacheado e não inflar o HTML
     js_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_contribuir.js")
     with open(js_src, encoding="utf-8") as fh:
         js = fh.read()
-    destino = os.path.join(REPO, "data", "contribuir.js")
-    os.makedirs(os.path.dirname(destino), exist_ok=True)
-    with open(destino, "w", encoding="utf-8") as fh:
-        fh.write(js)
-    print(f"escrito: data/contribuir.js ({len(js)} bytes)")
+    alvos = (("contribuir.html", gerar_contribuir()),
+             ("politica-de-contribuicoes.html", gerar_politica()),
+             ("data/contribuir.js", js))
+
+    # --check não escreve nada: serve para descobrir cedo que o publicado andou sem o gerador,
+    # que é como o formulário passou a ter campo que o template não conhecia.
+    conferir = "--check" in sys.argv[1:]
+    divergentes = 0
+    for nome, conteudo in alvos:
+        caminho = os.path.join(REPO, nome)
+        try:
+            with open(caminho, encoding="utf-8") as fh:
+                atual = fh.read()
+        except OSError:
+            atual = None
+        if atual == conteudo:
+            print("igual: %s" % nome)
+            continue
+        divergentes += 1
+        if conferir:
+            print("DIVERGE: %s" % nome)
+            print("\n".join(difflib.unified_diff(
+                (atual or "").splitlines(), conteudo.splitlines(),
+                nome + " (no disco)", nome + " (gerado)", lineterm="", n=1)))
+        else:
+            with open(caminho, "w", encoding="utf-8") as fh:
+                fh.write(conteudo)
+            print("escrito: %s (%d bytes)" % (nome, len(conteudo)))
+    if divergentes and conferir:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
