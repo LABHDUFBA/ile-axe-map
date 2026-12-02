@@ -222,7 +222,7 @@ CORPO_FORM = """<body data-endpoint="" data-indice="">
           <div class="field">
             <span class="label required">Sua relação com a casa</span>
             <div class="choices" role="radiogroup" aria-label="Sua relação com a casa">
-              <label class="choice"><input type="radio" name="relacao" value="lideranca"> Liderança</label>
+              <label class="choice"><input type="radio" name="relacao" value="lideranca" required> Liderança</label>
               <label class="choice"><input type="radio" name="relacao" value="membro"> Membro</label>
               <label class="choice"><input type="radio" name="relacao" value="familiar"> Familiar</label>
               <label class="choice"><input type="radio" name="relacao" value="pesquisador"> Pesquisador(a)</label>
