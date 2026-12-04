@@ -1,0 +1,32 @@
+{
+  "tipo": "inclusao",
+  "chave": "casa-de-fe-triangulo-do-amor-nossa-senhora-do-socorro",
+  "recebida_em": "2026-12-03",
+  "canal": "mensagem direta (e-mail) — ficha de cadastro citada pela casa, mas não recebida",
+  "relacao": "lideranca",
+  "autorizacao": "sim — a casa pede que a casa seja (re)conhecida e envia a foto da fachada para publicação",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "e-mail de contato"
+  ],
+  "campos_publicos": {
+    "nome": "Casa de Fé Triângulo do Amor",
+    "tradicao": "Umbanda",
+    "tradicoes_adicionais": ["Candomblé"],
+    "municipio": "Nossa Senhora do Socorro",
+    "uf": "SE",
+    "foto_thumb": "data/contribuicoes/fotos/e_202cfa605cf3_SE.jpg"
+  },
+  "coordenada": {
+    "lat": -10.855541,
+    "lon": -37.088659,
+    "nivel": "municipio",
+    "geo_status": "centroide_municipio",
+    "observacao": "Sem coordenada confirmada. Centróide calculado a partir dos 94.650 endereços do CNEFE 2022 no município (mediana de lat/lon), o que é um proxy do centro urbano, não do endereço da casa. O Maps tem um lugar com este nome em Nossa Senhora do Socorro/SE (R. Três, Jardim Mariana, 23), mas a foto de capa do perfil é de um casal na praia e não corresponde a nenhuma casa de fé visível; há também outra 'Casa de Fé Triângulo do Amor' cadastrada no Maps. Não atribuir ponto sem a casa confirmar o endereço."
+  },
+  "nota": "A casa afirma ter realizado o cadastro pelo formulário, mas nenhuma submissão com esse nome chegou à caixa (nem no spam). O e-mail de 03/12/2026 trouxe só a foto da fachada. A tradição 'Umbanda e Candomblé' foi declarada no próprio e-mail; o formulário com os demais campos não existe no nosso lado. Foto recebida: fachada noturna com o emblema 'Casa de Fé Triângulo do Amor' pintado no muro, sem pessoa identificável — processada em data/contribuicoes/fotos/. Como o registro entra sem coordenada, o ponto fica oculto por padrão até a casa confirmar o endereço.",
+  "pendencias": [
+    "confirmar o endereço (o cadastro citado não chegou): perguntar se é Rua Três/Trinta e Três, 23, Jardim Mariana, e pedir o link do Maps da casa",
+    "campos da ficha que dependem do formulário: nação, raiz, regente, ano de fundação, redes"
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-11-30T01:45:23+00:00",
+ "gerado_em": "2026-12-04T16:19:50+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -109,7 +109,8 @@
    "e_7a1d2d666e31_BA",
    "e_0e948e068143_MG",
    "e_32944cc76d8b_SC",
-   "e_8b1728386eac_SE"
+   "e_8b1728386eac_SE",
+   "e_c5e6824cb30a_BA"
   ],
   "criadas": [
    "e_32944cc76d8b_SC",
@@ -140,14 +141,20 @@
    "e_0e948e068143_MG",
    "e_dcb097297728_MG",
    "e_2efc62ca5e95_SP",
-   "e_a43c4e05e75e_CE"
+   "e_a43c4e05e75e_CE",
+   "e_0bb6d3e2ad46_SP",
+   "e_ef5a72265fd8_MG",
+   "e_23f52c760824_PE",
+   "e_202cfa605cf3_SE",
+   "e_88c5eafdb84c_RJ",
+   "e_8dfcf33436e3_BA"
   ],
   "entity_id_ausente": []
  },
  "total": {
-  "v4_8": 8064,
+  "v4_8": 8070,
   "novos": 179,
-  "camada_v5": 8243,
+  "camada_v5": 8249,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,

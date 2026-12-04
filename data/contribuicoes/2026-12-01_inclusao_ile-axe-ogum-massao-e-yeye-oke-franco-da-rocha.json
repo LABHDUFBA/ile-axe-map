@@ -1,0 +1,38 @@
+{
+  "tipo": "inclusao",
+  "chave": "ile-axe-ogum-massao-e-yeye-oke-franco-da-rocha",
+  "recebida_em": "2026-12-01",
+  "canal": "formulário (e-mail)",
+  "relacao": "lideranca",
+  "autorizacao": "sim — autoriza uso no mapa, com endereço completo declarado",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato",
+    "número do endereço (divergente entre a ficha e o perfil do Maps)"
+  ],
+  "campos_publicos": {
+    "nome": "Ilê Axé Ogum Massão e Yeye Okê",
+    "tradicao": "Candomblé",
+    "nacao": "Ketu",
+    "nacoes": ["Ketu"],
+    "raiz": "Alaketu",
+    "regente": "Ogum e Oxum",
+    "ano_fundacao": 2005,
+    "municipio": "Franco da Rocha",
+    "uf": "SP",
+    "endereco": "Rua Luiz Alberto Federzoni — Estância/Green Valley, Franco da Rocha/SP, CEP 07863-220"
+  },
+  "coordenada": {
+    "lat": -23.3083826,
+    "lon": -46.7053636,
+    "fonte": "link do Google Maps enviado pela casa",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "fonte_declarada_alta",
+    "observacao": "O lugar no Maps tem o mesmo nome e o mesmo telefone do formulário (+55 11 99678-7976) e referencia 'Rua Mari Mieres de Almeida', que é a rua citada pela casa como ponto de referência — identidade confirmada por três vias. O CNEFE não tem o número 99 que a casa escreveu na via (tem 97 e 100); o perfil do Maps lista os números 400 e 62. Por isso o número não é publicado e o ponto vem do pin, não de inferência."
+  },
+  "nota": "O formulário declarou tradição Candomblé, nação Ketu, raiz Alaketu, regentes Ogum e Oxum, fundação 2005. O ponto do Maps fica a ~56 m do número 100 do CNEFE, o que é compatível com a face de quadra. Ponto de referência ('após a Rua Marie Mière de Almeida') não é publicado, conforme a política.",
+  "pendencias": [
+    "confirmar o número do endereço: a casa escreveu 99, o perfil do Maps lista 400 e 62, e o CNEFE não tem o 99",
+    "foto da fachada: a ficha diz 'envio por e-mail' e nenhum anexo chegou — pedir no retorno"
+  ]
+}

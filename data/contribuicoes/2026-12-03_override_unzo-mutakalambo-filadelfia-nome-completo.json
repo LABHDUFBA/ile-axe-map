@@ -1,0 +1,30 @@
+{
+  "entity_id": "e_c5e6824cb30a_BA",
+  "recebida_em": "2026-12-03",
+  "canal": "mensagem direta (e-mail, em resposta ao pedido do projeto)",
+  "relacao": "lideranca",
+  "autorizacao": "sim — confirma o que o formulário de inclusão já declarava",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato"
+  ],
+  "campos_publicos": {
+    "nome": "UNZÒ MUTAKALAMBÔ N'DJINA TUMBA JUNSARA (Terreiro São Jorge)",
+    "nome_anterior": "UNZÓ MUTAKALAMBÔ N",
+    "tradicao": "Candomblé",
+    "nacao": "Angola",
+    "nacoes": ["Angola"],
+    "raiz": "Tumba Junsara",
+    "regente": "Mutakalambô",
+    "ano_fundacao": 2010,
+    "municipio": "Filadélfia",
+    "uf": "BA",
+    "endereco": "R. Desembargador Rui Trindade, 66 — Bairro Novo, Filadélfia/BA",
+    "ponto_referencia": "Terreiro São Jorge"
+  },
+  "nota": "Completa a pendência aberta na inclusão de 26/11/2026: o nome chegou truncado em \"UNZÓ MUTAKALAMBÔ N\" e a casa respondeu com a grafia completa (letreiro confere: 'UNZÒ MUTAKALAMBÔ N'DJINA TUMBA JUNSARA (TERREIRO SÃO JORGE)'), o nome do bairro (Novo) e o ano de fundação 2010, que já constava do JSON e passa a constar do nome. Endereço não muda. Permanece a pendência da duplicata e_5ca9c8b69350_XX (UF vazia, geocodificada em Itapevi).",
+  "pendencias": [
+    "foto da fachada: a casa mandou o letreiro (close, com o nome legível) e o brasão da casa — nenhum dos dois é foto de fachada; pedir foto da frente da casa",
+    "resolver o registro e_5ca9c8b69350_XX, provável duplicata desta casa"
+  ]
+}
