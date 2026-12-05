@@ -49,7 +49,12 @@ Só o que descreve a casa:
   "Sim", sem número se marca "Sim, mas não publiquem o número";
 - redes sociais da casa, quando são o perfil institucional dela (perfil pessoal de terceiro
   não é publicado);
-- foto da fachada, quando enviada com autorização, sem pessoas identificáveis.
+- foto da fachada, quando enviada pela casa — **o envio da imagem é a autorização** —, sem pessoas identificáveis.
+
+A foto chega por e-mail, porque o formulário não aceita anexo. Quem envia a imagem está
+autorizando a publicação: o projeto não pede uma segunda confirmação. Só não são publicadas
+imagens com pessoas identificáveis, nem imagens que não mostrem a casa. Se a casa mudar de
+ideia, a foto sai do mapa a pedido, como qualquer outro dado.
 
 A marca depende de quem respondeu, e não do fato de ter havido contribuição:
 
