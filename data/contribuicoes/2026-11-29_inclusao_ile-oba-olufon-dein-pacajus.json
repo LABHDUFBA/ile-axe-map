@@ -1,42 +1,43 @@
 {
- "tipo": "inclusao",
- "chave": "ile-oba-olufon-dein-pacajus",
- "recebida_em": "2026-11-29",
- "canal": "e-mail (resposta ao pedido do projeto)",
- "relacao": "lideranca",
- "autorizacao": "endereço publicado por decisão editorial do projeto em 29/11/2026: a casa enviou rua e número no formulário de inclusão, e a autorização foi tratada como implícita no envio. A casa pode pedir retirada a qualquer momento.",
- "itens_nao_publicados": [
-  "nome civil de quem enviou",
-  "contato de retorno",
-  "telefone do formulário",
-  "ponto de referência (regra do projeto: nunca publicado)"
- ],
- "campos_publicos": {
-  "nome": "Ilê Obá Olufon Dein",
-  "tradicao": "Candomblé",
-  "nacoes": [
-   "Nagô"
+  "tipo": "inclusao",
+  "chave": "ile-oba-olufon-dein-pacajus",
+  "recebida_em": "2026-11-29",
+  "canal": "e-mail (resposta ao pedido do projeto)",
+  "relacao": "lideranca",
+  "autorizacao": "endereço publicado por decisão editorial do projeto em 29/11/2026: a casa enviou rua e número no formulário de inclusão, e a autorização foi tratada como implícita no envio. A casa pode pedir retirada a qualquer momento.",
+  "itens_nao_publicados": [
+    "nome civil de quem enviou",
+    "contato de retorno",
+    "telefone do formulário",
+    "ponto de referência (regra do projeto: nunca publicado)"
   ],
-  "raiz": "Sítio de Pai Adão",
-  "linhas": [],
-  "regente": "Orixalá",
-  "municipio": "Pacajus",
-  "uf": "CE",
-  "ano_fundacao": 2023,
-  "endereco": "Rua Ivani Correia, s/n — Mangabeira, Pacajus/CE"
- },
- "coordenada": {
-  "lat": -4.170306,
-  "lon": -38.410548,
-  "fonte": "Google Maps — ponto do Sítio Água Boa / Omi Odara Agrofloresta, enviado pela casa no formulário",
-  "nivel": "ponto_de_mapa",
-  "geo_status": "fonte_declarada_alta",
-  "confirmada_por": "mapa da casa",
-  "cod_unico_endereco": null
- },
- "pendencias": [
-  "foto da fachada",
-  "grafia 'Olufon' a confirmar (as casas costumam escrever 'Olúfon')"
- ],
- "nota": "Nome corrigido pela própria casa em 29/11/2026 — o formulário trouxe o nome civil de quem respondeu no campo do nome da casa. A coordenada vem do ponto do Google Maps que a casa enviou: o link é do 'Sítio Água Boa — Omi Odara Agrofloresta', na Rua Ivani Correia, Mangabeira, Pacajus/CE, cerca de 6 km a leste do centro do município. 'Rua Ivani Correia' não existe no CNEFE de Pacajus (0 linhas), por isso o ponto de mapa é a única referência precisa disponível. O endereço entrou na ficha: rua sem número, como veio do formulário, com autorização tratada como implícita no envio (decisão editorial de 29/11/2026). O ponto de referência continua fora."
+  "campos_publicos": {
+    "nome": "Ile Oba Olufon Dein",
+    "tradicao": "Candomblé",
+    "nacoes": [
+      "Nagô"
+    ],
+    "raiz": "Sítio de Pai Adão",
+    "linhas": [],
+    "regente": "Orixalá",
+    "municipio": "Pacajus",
+    "uf": "CE",
+    "ano_fundacao": 2023,
+    "endereco": "Rua Ivani Correia, s/n — Mangabeira, Pacajus/CE",
+    "nome_anterior": "Ilê Obá Olufon Dein"
+  },
+  "coordenada": {
+    "lat": -4.170306,
+    "lon": -38.410548,
+    "fonte": "Google Maps — ponto do Sítio Água Boa / Omi Odara Agrofloresta, enviado pela casa no formulário",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "fonte_declarada_alta",
+    "confirmada_por": "mapa da casa",
+    "cod_unico_endereco": null
+  },
+  "pendencias": [
+    "foto da fachada",
+    "grafia 'Olufon' a confirmar (as casas costumam escrever 'Olúfon')"
+  ],
+  "nota": "Nome corrigido pela própria casa em 29/11/2026 — o formulário trouxe o nome civil de quem respondeu no campo do nome da casa. A coordenada vem do ponto do Google Maps que a casa enviou: o link é do 'Sítio Água Boa — Omi Odara Agrofloresta', na Rua Ivani Correia, Mangabeira, Pacajus/CE, cerca de 6 km a leste do centro do município. 'Rua Ivani Correia' não existe no CNEFE de Pacajus (0 linhas), por isso o ponto de mapa é a única referência precisa disponível. O endereço entrou na ficha: rua sem número, como veio do formulário, com autorização tratada como implícita no envio (decisão editorial de 29/11/2026). O ponto de referência continua fora. Grafia corrigida pela própria casa em 30/11/2026: o nome não tem acento."
 }

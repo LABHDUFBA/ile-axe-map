@@ -1,0 +1,14 @@
+{
+  "tipo": "override",
+  "entity_id": "e_d5c395e35d08_SP",
+  "recebida_em": "2026-11-27",
+  "canal": "mensagem direta (e-mail, em resposta ao pedido de confirmação do perfil)",
+  "relacao": "lideranca",
+  "autorizacao": "perfil institucional enviado pela própria casa para constar da ficha",
+  "itens_nao_publicados": ["nome civil de quem respondeu", "contato de retorno"],
+  "campos_publicos": {
+    "instagram": "https://www.instagram.com/institutotradicaoumbanda"
+  },
+  "nota": "A casa respondeu ao pedido do projeto com o link do perfil institucional; o perfil pessoal de terceiro não entra, conforme a política.",
+  "pendencias": ["foto da fachada não enviada"]
+}
