@@ -1,0 +1,22 @@
+{
+  "tipo": "override",
+  "entity_id": "e_433c069f3869_BA",
+  "recebida_em": "2026-11-27",
+  "canal": "foto por e-mail",
+  "relacao": "nao_declarada",
+  "autorizacao": "foto da fachada enviada por e-mail para publicação",
+  "itens_nao_publicados": [
+    "nome civil de quem enviou",
+    "telefone",
+    "e-mail"
+  ],
+  "campos_publicos": {
+    "foto_thumb": "data/contribuicoes/fotos/e_433c069f3869_BA.jpg",
+    "foto_credito": "Foto: Ilê Axé Odé Lofaromim"
+  },
+  "nota": "Duas fotos recebidas: a frente vista da rua (publicada) e um corredor lateral. A ligação com o registro do CEAO (Ilê Axé Lofaromin, Plataforma, imagem 990 do acervo) foi feita por decisão da coordenação do projeto, a partir do nome e do município; não há confirmação documental de que seja a mesma casa, e a fachada do acervo tem acabamento diferente (muro liso e portão de ferro, contra azulejo e porta de madeira na foto enviada). A imagem do CEAO permanece no acervo, e o registro volta ao estado anterior se a casa disser que não é ela.",
+  "pendencias": [
+    "confirmar com a casa se o registro do CEAO é o mesmo terreiro",
+    "endereço, raiz e ano de fundação não foram enviados"
+  ]
+}
