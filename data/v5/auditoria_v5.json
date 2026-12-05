@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-04T16:19:50+00:00",
+ "gerado_em": "2026-12-05T11:32:54+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -110,6 +110,7 @@
    "e_0e948e068143_MG",
    "e_32944cc76d8b_SC",
    "e_8b1728386eac_SE",
+   "e_be6a5ff08da8_BA",
    "e_c5e6824cb30a_BA"
   ],
   "criadas": [
@@ -123,9 +124,12 @@
    "e_7740c01a0d4a_SP",
    "e_97ea69b4d9d6_MG",
    "e_8b1728386eac_SE",
+   "e_fb1d8cee9e52_MG",
    "e_3efea215f395_PE",
+   "e_dc43a8196b69_RJ",
    "e_2ca09d0ca479_SP",
    "e_a0b68aacbd0e_RJ",
+   "e_5da0c12af97e_PB",
    "e_1b64844218f4_BA",
    "e_d5c395e35d08_SP",
    "e_330a3864c0e7_RJ",
@@ -133,6 +137,7 @@
    "e_11d083fbb363_RJ",
    "e_ef160645c104_SP",
    "e_f9328d63e878_PE",
+   "e_640dd97fdb83_GO",
    "e_c557953bce17_BA",
    "e_0a526a1d9bcb_BA",
    "e_c5e6824cb30a_BA",
@@ -142,6 +147,9 @@
    "e_dcb097297728_MG",
    "e_2efc62ca5e95_SP",
    "e_a43c4e05e75e_CE",
+   "e_a7b51599353b_BA",
+   "e_b7a6b13e98ac_BA",
+   "e_fed700af4b30_RJ",
    "e_0bb6d3e2ad46_SP",
    "e_ef5a72265fd8_MG",
    "e_23f52c760824_PE",
@@ -152,9 +160,9 @@
   "entity_id_ausente": []
  },
  "total": {
-  "v4_8": 8070,
+  "v4_8": 8077,
   "novos": 179,
-  "camada_v5": 8249,
+  "camada_v5": 8256,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,

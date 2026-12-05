@@ -1,0 +1,39 @@
+{
+  "tipo": "inclusao",
+  "chave": "tenda-umbanda-aldeia-do-caminho-valparaiso-de-goias",
+  "recebida_em": "2026-11-27",
+  "canal": "formulário (e-mail)",
+  "relacao": "membro",
+  "autorizacao": "sim — uso no mapa autorizado; declara representar a casa",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato",
+    "ponto de referência"
+  ],
+  "campos_publicos": {
+    "nome": "Tenda de Umbanda Aldeia do Caminho",
+    "tradicao": "Umbanda",
+    "linhas": [
+      "Caboclo",
+      "Boiadeiro"
+    ],
+    "regente": "Cabocla Jurema e Boiadeiro Zé do Laço",
+    "ano_fundacao": 1997,
+    "municipio": "Valparaíso de Goiás",
+    "uf": "GO",
+    "endereco": "Quadra 28, Casa 31, Etapa A — Valparaíso 1, Valparaíso de Goiás/GO, CEP 72876-084",
+    "instagram": "https://www.instagram.com/aldeiadocaminho"
+  },
+  "coordenada": {
+    "lat": -16.0705949,
+    "lon": -47.9774754,
+    "fonte": "link do Google Maps enviado pela casa",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "fonte_declarada_alta",
+    "confirmada_por": "fonte"
+  },
+  "nota": "Endereço em quadra e casa, sem logradouro — o ponto do link enviado pela casa é a única localização utilizável. Nação e raiz não informadas (a casa declarou a linha Caboclo/Boiadeiro).",
+  "pendencias": [
+    "foto da fachada: a casa respondeu 'não tenho'"
+  ]
+}

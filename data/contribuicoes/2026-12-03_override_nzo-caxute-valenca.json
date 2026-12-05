@@ -1,0 +1,33 @@
+{
+  "entity_id": "e_be6a5ff08da8_BA",
+  "recebida_em": "2026-12-03",
+  "canal": "formulário (e-mail)",
+  "relacao": "lideranca",
+  "autorizacao": "sim — uso no mapa autorizado; declara representar a casa",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato",
+    "ponto de referência"
+  ],
+  "campos_publicos": {
+    "nome": "Nzo Kwa Minkisi Nkasute Ye Ktembu Mvila (Nzo Caxuté)",
+    "nome_anterior": "Comunidade Caxuté",
+    "tradicao": "Candomblé",
+    "nacao": "Kongo/Angola",
+    "nacoes": [
+      "Kongo",
+      "Angola"
+    ],
+    "raiz": "Tumba Jussara",
+    "regente": "Kitembu e Lembá",
+    "ano_fundacao": 1994,
+    "municipio": "Valença",
+    "uf": "BA",
+    "endereco": "Rua da Graciosa, s/n — Povoado de Cajaíba, Distrito de Maricoabo, Valença/BA",
+    "instagram": "https://www.instagram.com/comunidadecaxute.oficial"
+  },
+  "nota": "O registro e_be6a5ff08da8_BA vinha do Google Places apenas com o nome 'Comunidade Caxuté' e o ponto, sem município nem UF. A ficha da casa completa o nome, o município, a tradição, a raiz e o endereço. O ponto enviado pela casa é o mesmo do registro antigo (mesmas coordenadas), então a geometria não muda.",
+  "pendencias": [
+    "foto da fachada: a ficha diz 'envio por e-mail', mas a mensagem de 03/12 não trouxe anexo"
+  ]
+}

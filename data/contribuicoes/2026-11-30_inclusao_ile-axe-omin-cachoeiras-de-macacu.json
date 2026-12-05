@@ -1,0 +1,40 @@
+{
+  "tipo": "inclusao",
+  "chave": "ile-axe-omin-cachoeiras-de-macacu",
+  "recebida_em": "2026-11-30",
+  "canal": "formulário (e-mail), com foto",
+  "relacao": "lideranca",
+  "autorizacao": "sim — uso no mapa autorizado; declara representar a casa",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato"
+  ],
+  "campos_publicos": {
+    "nome": "Ilê Axé Omin",
+    "tradicao": "Candomblé",
+    "nacao": "Ketu",
+    "nacoes": [
+      "Ketu"
+    ],
+    "raiz": "Casa Branca do Engenho Velho",
+    "ano_fundacao": 1995,
+    "municipio": "Cachoeiras de Macacu",
+    "uf": "RJ",
+    "endereco": "Alameda Tupiniquim, 606 — Vila Indiana (Boca do Mato), Cachoeiras de Macacu/RJ, CEP 28680-000",
+    "instagram": "https://www.instagram.com/ile_omin"
+  },
+  "coordenada": {
+    "lat": -22.4217172,
+    "lon": -42.6265233,
+    "fonte": "Google Places (perfil do local, mesmo endereço declarado)",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "contribuicao_lideranca",
+    "confirmada_por": "lideranca"
+  },
+  "nota": "O CNEFE não tem a Alameda Tupiniquim no município; o perfil do local no Google traz o mesmo endereço (nº 606, Vila Indiana/Boca do Mato, CEP 28680-000) e fornece o ponto. A associação aparece no CNPJ 15.436.937/0001-81 como 'Ilê Axé Omim'; o nome do formulário e do perfil é 'Ilê Axé Omin' e é o que fica.",
+  "pendencias": [
+    "foto da fachada recebida (jpeg) — pedir autorização explícita de publicação",
+    "orixá regente não informado",
+    "confirmar se o CNPJ pode constar da ficha"
+  ]
+}
