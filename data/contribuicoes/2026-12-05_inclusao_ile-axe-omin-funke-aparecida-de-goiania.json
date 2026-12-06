@@ -1,0 +1,41 @@
+{
+  "tipo": "inclusao",
+  "chave": "ile-axe-omin-funke-aparecida-de-goiania",
+  "recebida_em": "2026-12-05",
+  "canal": "formulário (e-mail)",
+  "relacao": "lideranca",
+  "representacao": "sim",
+  "autorizacao": "sim — autoriza uso no mapa e declara representar a casa; endereço e telefone informados no próprio formulário",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato"
+  ],
+  "campos_publicos": {
+    "nome": "Ile Axé Omin Funké",
+    "tradicao": "Candomblé",
+    "nacao": "Ketu",
+    "nacoes": [
+      "Ketu"
+    ],
+    "raiz": "Bamboxê",
+    "linhas": [],
+    "regente": "Oxum e Oxóssi",
+    "ano_fundacao": 2017,
+    "municipio": "Aparecida de Goiânia",
+    "uf": "GO",
+    "endereco": "Rua H-84, Quadra E, Lote 24 — Cidade Vera Cruz, Aparecida de Goiânia/GO"
+  },
+  "coordenada": {
+    "lat": -16.7665027,
+    "lon": -49.2996604,
+    "fonte": "Google Places (perfil 'Omin Funké', mesma via e mesmo bairro declarados)",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "contribuicao_lideranca",
+    "confirmada_por": "lideranca",
+    "observacao": "O link enviado foi share.google (link de compartilhamento do app), que não carrega coordenada. O ponto veio da busca pelo nome do registro dentro do município declarado: o perfil 'Omin Funké' fica em R. H-84 — Cidade Vera Cruz, Aparecida de Goiânia, a mesma via e o mesmo bairro do formulário. A casa escreveu 'Rua H 84, Q. E L. 24', isto é, quadra E, lote 24; o perfil lista o trecho da via como R. H-84, 936-1104. Publica-se o texto da casa, sem número, com o ponto do perfil."
+  },
+  "nota": "Formulário de 05/12, sem anexo apesar de marcar 'foto: envio por e-mail'. Nenhuma feature da camada fica a menos de 800 m do ponto. O nome 'Omin Funké' é de casa distinta do 'Ilê Axé Omin' (Cachoeiras de Macacu/RJ), que já está na camada — grafia parecida, municípios diferentes, sem qualquer indício de que sejam a mesma casa. O nome da casa foi mantido na grafia do formulário ('Ile Axé Omin Funké'), sem acrescentar acento que a casa não escreveu. Regente declarado como 'Oxum e Oxossi'.",
+  "pendencias": [
+    "foto da fachada: a ficha diz 'envio por e-mail', mas o e-mail de 05/12 não trouxe anexo"
+  ]
+}

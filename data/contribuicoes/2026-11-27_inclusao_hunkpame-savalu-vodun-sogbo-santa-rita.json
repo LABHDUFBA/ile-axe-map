@@ -1,0 +1,45 @@
+{
+  "tipo": "inclusao",
+  "chave": "hunkpame-savalu-vodun-sogbo-santa-rita",
+  "recebida_em": "2026-11-27",
+  "canal": "formulário (e-mail)",
+  "relacao": "lideranca",
+  "representacao": "sim",
+  "autorizacao": "sim — autoriza uso no mapa e declara representar a casa; endereço completo informado no próprio formulário",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "telefone de contato (não houve e-mail; o campo de contato veio só com celular)"
+  ],
+  "campos_publicos": {
+    "nome": "HUNKPAME SAVALU VODUN SOGBÒ",
+    "tradicao": "Candomblé",
+    "tradicoes_adicionais": [
+      "Jurema"
+    ],
+    "nacao": "Jêje Savalu",
+    "nacoes": [
+      "Jêje Savalu"
+    ],
+    "raiz": "Savalu (Kakunda de Yá yá)",
+    "linhas": [],
+    "regente": "Sogbò",
+    "ano_fundacao": 2021,
+    "municipio": "Santa Rita",
+    "uf": "PB",
+    "endereco": "Rua Heliton Santana, 31 — Jardins, Santa Rita/PB, CEP 58302-037"
+  },
+  "coordenada": {
+    "lat": -7.1286532,
+    "lon": -34.9683382,
+    "fonte": "Google Places (perfil do local para onde aponta o link do Maps enviado pela casa)",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "contribuicao_lideranca",
+    "confirmada_por": "lideranca",
+    "observacao": "O link maps.app.goo.gl enviado pela casa abre o perfil 'Terreiro de Candomblé, Hunkpame Savalou Vodun Sogbo (Fundado em 17/10/2021)' em R. Heliton Santana, 31 — mesma via e mesmo número do formulário. Divergência registrada, não corrigida: o perfil lista bairro Balneário Brisa Mar e CEP 58304-500, a casa escreveu Jardins e 58302-037; prevalece o texto da casa, porque o ponto enviado por ela é o mesmo do perfil."
+  },
+  "nota": "Tradição declarada como 'Candomblé, Jurema', nação Jeje Savalu, raiz Savalu (Kakunda de Yá yá), regente Sogbò. O campo 'linha' repetia a tradição ('Candomblé') e por isso não entra. Não há registro próximo desta casa na camada: nenhuma feature em 800 m do ponto. A leva de 27/11 trouxe este formulário junto com o de ÀṢẸ ỌDẸ OMI LODE e o da Casa de Umbanda Irmãos na Fé, os três sem e-mail de contato.",
+  "pendencias": [
+    "foto da fachada: a ficha diz 'envio por e-mail', mas não houve anexo em nenhuma mensagem da casa",
+    "sem e-mail de contato — o retorno só é possível por telefone"
+  ]
+}
