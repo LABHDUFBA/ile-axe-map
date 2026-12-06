@@ -1,0 +1,28 @@
+{
+  "tipo": "override",
+  "entity_id": "e_10e8ca89c2ef_SP",
+  "recebida_em": "2026-12-06",
+  "canal": "formulário (corrigir de ficha)",
+  "relacao": "membro",
+  "representacao": "nao_confirmada",
+  "geo_status": "geocode_cnpj_v46_validado",
+  "confirmada_por": "endereco_cnpj",
+  "autorizacao": "sim — autoriza uso no mapa; mas declara que não representa a casa, então o registro não recebe selo de liderança",
+  "itens_nao_publicados": [
+    "nome civil de quem respondeu",
+    "e-mail e telefone de contato"
+  ],
+  "campos_publicos": {
+    "nome": "Templo de Umbanda Sinhá Catarina Ilê Asé Obatala Orisanlá",
+    "nome_anterior": "FAMILIA A R C",
+    "tradicao": "Umbanda",
+    "ano_fundacao": 2017,
+    "municipio": "Campinas",
+    "uf": "SP",
+    "endereco": "Avenida Dr. Carlos de Campos, 517 — Vila Industrial, Campinas/SP"
+  },
+  "nota": "O registro vinha do CNPJ com o nome da pessoa jurídica, 'FAMILIA A R C'; segundo a mensagem, essa é a ONG que fica ao lado do terreiro, e o nome da casa é o que passa a constar. Quem respondeu se declarou membro e marcou 'não represento a casa': o dado entra como contribuição de membro, sem selo de liderança, e o campo nome_anterior mantém 'FAMILIA A R C' na busca para quem procurar pela grafia antiga. A coordenada não foi alterada: o ponto atual veio da geocodificação do endereço oficial do CNPJ e coincide com o ponto da via 'Av. Dr. Carlos de Campos, 517' no Google; o pin do perfil do local fica 2,5 km a oeste, na altura do Cambuí, e não foi usado. Tradição e ano de fundação são os declarados na mensagem.",
+  "pendencias": [
+    "confirmar com a liderança da casa o nome do terreiro e a relação entre a casa e a ONG Família ARC"
+  ]
+}

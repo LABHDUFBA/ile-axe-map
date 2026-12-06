@@ -367,8 +367,11 @@ def aplicar_contribuicoes(base, auditoria):
                               "fonte": coord_override.get("fonte"),
                               "cod_unico_endereco": coord_override.get("cod_unico_endereco")}
         else:
-            p["geo_status"] = "contribuicao_lideranca"
-            p["coord_confirmada_por"] = "lideranca"
+            # Override sem coordenada: mantém-se o comportamento anterior (o registro passa a
+            # constar como contribuição), salvo quando o arquivo declara a precisão que o dado
+            # sustenta — é o caso da correção de nome sobre um registro já geocodificado.
+            p["geo_status"] = c.get("geo_status") or "contribuicao_lideranca"
+            p["coord_confirmada_por"] = c.get("confirmada_por") or "lideranca"
         p["contribuicao"] = meta
         # A ficha da casa é fonte do registro: sem isso a legenda continua mostrando
         # "Google Places"/"CEAP" para um dado que a casa corrigiu.

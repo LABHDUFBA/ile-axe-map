@@ -1,0 +1,37 @@
+{
+ "tipo": "inclusao",
+ "chave": "casa-vozinha-dos-pretos-sao-paulo",
+ "recebida_em": "2026-12-06",
+ "canal": "e-mail direto da casa com foto da fachada; ficha montada a partir do perfil público do local",
+ "relacao": "",
+ "autorizacao": "a casa enviou a foto da própria fachada pedindo a inclusão 'no cadastro'; o dado do registro vem do perfil público da casa no Google (place_of_worship), não de formulário",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou a mensagem",
+  "telefone e e-mail de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Casa Vozinha dos Pretos",
+  "tradicao": "Umbanda",
+  "linhas": [],
+  "nacoes": [],
+  "raiz": null,
+  "municipio": "São Paulo",
+  "uf": "SP",
+  "endereco": "Rua Petinguara, 35 — Jardim Jabaquara, São Paulo/SP, CEP 04384-110",
+  "instagram": "https://www.instagram.com/casavozinhadospretos",
+  "foto_thumb": "data/contribuicoes/fotos/e_6e82360aac81_SP.jpg",
+  "foto_credito": "Foto: Casa Vozinha dos Pretos"
+ },
+ "coordenada": {
+  "lat": -23.6599495,
+  "lon": -46.664216,
+  "fonte": "Google Places (perfil 'Casa Vozinha dos Pretos Terreiro de Umbanda', classificado como place_of_worship)",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "fonte_declarada_alta",
+  "observacao": "O perfil do local traz exatamente o nome do letreiro da foto (Casa Vozinha dos Pretos), o mesmo Instagram (@casavozinhadospretos) e o endereço na Rua Petinguara, 35, Jardim Jabaquara — três campos que não coincidem por acaso."
+ },
+ "nota": "A casa escreveu em 06/12 pedindo a inclusão no cadastro e anexando a foto da fachada, onde o letreiro traz o nome, o Instagram e o telefone. Não houve formulário: o registro foi montado a partir do perfil público da própria casa no Google, e por isso não leva selo de liderança nem de membro — a ficha diz que a localização é declarada pela fonte. Nenhuma feature da camada fica a menos de 800 m do ponto (a mais próxima, Tenda Espírita de Umbanda Pomba Gira Dona Cigana, está a 269 m e é outra casa). A foto foi enviada pela casa, sem pessoas identificáveis e mostrando a frente com o letreiro legível — o envio vale como autorização, conforme a política do site.",
+ "pendencias": [
+  "relação de quem enviou com a casa (não declarada) e ano de fundação, para completar a ficha pelo formulário"
+ ]
+}

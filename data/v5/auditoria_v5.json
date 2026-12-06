@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-06T20:07:59+00:00",
+ "gerado_em": "2026-12-06T20:19:31+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -113,7 +113,8 @@
    "e_32944cc76d8b_SC",
    "e_8b1728386eac_SE",
    "e_be6a5ff08da8_BA",
-   "e_c5e6824cb30a_BA"
+   "e_c5e6824cb30a_BA",
+   "e_10e8ca89c2ef_SP"
   ],
   "criadas": [
    "e_32944cc76d8b_SC",
@@ -159,14 +160,15 @@
    "e_202cfa605cf3_SE",
    "e_88c5eafdb84c_RJ",
    "e_8dfcf33436e3_BA",
-   "e_0f4d23560feb_GO"
+   "e_0f4d23560feb_GO",
+   "e_6e82360aac81_SP"
   ],
   "entity_id_ausente": []
  },
  "total": {
-  "v4_8": 8079,
+  "v4_8": 8080,
   "novos": 179,
-  "camada_v5": 8258,
+  "camada_v5": 8259,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,
