@@ -1,0 +1,38 @@
+{
+  "tipo": "inclusao",
+  "chave": "ile-aiye-ajagboro-igi-ase-jagun-franco-da-rocha",
+  "recebida_em": "2026-12-05",
+  "canal": "e-mail direto da casa com foto da fachada; ficha montada a partir do site, do perfil do local e do CNPJ da própria casa",
+  "relacao": "",
+  "autorizacao": "a casa enviou a foto do portão de entrada identificando-se como 'O Terreiro de Jagun'; o dado do registro vem de fontes públicas da própria casa (site terreirodejagun.com, perfil do local no Google e CNPJ), não de formulário",
+  "itens_nao_publicados": [
+    "nome civil de liderança e de quem enviou a mensagem",
+    "telefone e e-mail de contato",
+    "endereço (a casa não o declarou ao projeto; o CNPJ registra bairro Jardim Sinki e o perfil do local aponta acesso rural sem nome de via)"
+  ],
+  "campos_publicos": {
+    "nome": "Ilé Àiyé Ajagbòrò Igi Aşé Jagun",
+    "tradicao": "Candomblé",
+    "ano_fundacao": 2012,
+    "municipio": "Franco da Rocha",
+    "uf": "SP",
+    "instagram": "https://www.instagram.com/terreirodejagun",
+    "foto_thumb": "data/contribuicoes/fotos/e_d7bf2c1586ee_SP.jpg",
+    "foto_credito": "Foto: Robson Khalaf — imagem enviada pela casa, com a marca do fotógrafo"
+  },
+  "coordenada": {
+    "lat": -23.273632,
+    "lon": -46.6641835,
+    "fonte": "Google Places (perfil 'Ilé Aiyè Ajgbòrò Igi Asè Jagun', Franco da Rocha/SP)",
+    "nivel": "ponto_de_mapa",
+    "geo_status": "fonte_declarada_alta",
+    "confirmada_por": "fonte_publica",
+    "observacao": "O perfil do local está em via sem nome, em área rural de Franco da Rocha — o que combina com a foto enviada (portão de sítio, terra vermelha, pinheiros). O CNPJ 44.623.784/0001-80 registra a sede no bairro Jardim Sinki, no mesmo município: a distância entre o ponto do perfil e o bairro do cadastro não foi resolvida e é pendência, não certeza."
+  },
+  "nota": "Identificação da casa: o remetente usa o endereço oterreirodejagun@gmail.com e assina 'O Terreiro de Jagun'; o Instagram @terreirodejagun é do Terreiro de Candomblé conduzido pelo Babalorixá Roberto Xáxa em Franco da Rocha/SP; o site terreirodejagun.com (não publicado na ficha, porque a interface só exibe Instagram) nomeia a casa como Ilé Àiyé Ajagbòrò Igi Aşé Jagun, fundada em 2012; e o CNPJ 44.623.784/0001-80 tem a mesma razão social no município. Quatro fontes independentes apontam a mesma casa. A placa no portão da foto é antiga e desgastada — a leitura é incerta ('TERREIRO DE ...UN'), e a identificação não se apoia nela. A imagem tem marca d'água de fotógrafo (Robson Khalaf) e o crédito foi registrado como está na foto. Nenhuma feature da camada fica a menos de 4 km do ponto. Nome civil da liderança não é publicado, pela regra do projeto, ainda que apareça no site da casa.",
+  "pendencias": [
+    "conferir com a casa a diferença entre o ponto do perfil do local (acesso rural) e o bairro do CNPJ (Jardim Sinki)",
+    "pedir à casa o endereço que ela autoriza publicar, se quiser endereço na ficha",
+    "confirmar se a imagem pode ser publicada com a marca d'água do fotógrafo ou se há versão sem marca"
+  ]
+}
