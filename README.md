@@ -1,7 +1,7 @@
 # Ilê Axé Map
 
 Mapa aberto de terreiros de candomblé e espaços religiosos afro-brasileiros no Brasil.
-**Versão 5.5** — camada de 6 de dezembro de 2026 (8.260 registros). A v5.0, de 25/11/2026, tinha 8.215 e é a depositada sob o DOI de versão 10.5281/zenodo.24529234.
+**Versão 5.6** — camada de 8 de dezembro de 2026 (8.262 registros). A v5.0, de 25/11/2026, tinha 8.215 e é a depositada sob o DOI de versão 10.5281/zenodo.24529234.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24529233.svg)](https://doi.org/10.5281/zenodo.24529233)
 
@@ -14,7 +14,7 @@ Este é o *concept DOI* — cita a versão mais recente. Para citar exatamente a
 
 ## Dataset v5
 
-8.260 entidades, resultado da consolidação de fontes públicas heterogêneas. Os totais por
+8.262 entidades, resultado da consolidação de fontes públicas heterogêneas. Os totais por
 fonte contam registros por ocorrência: uma entidade presente em duas fontes aparece nas duas
 linhas, e por isso a soma excede o total.
 

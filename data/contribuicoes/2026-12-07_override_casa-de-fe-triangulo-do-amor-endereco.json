@@ -1,0 +1,39 @@
+{
+ "tipo": "override",
+ "entity_id": "e_202cfa605cf3_SE",
+ "recebida_em": "2026-12-07",
+ "canal": "mensagem direta (e-mail) — resposta ao aviso de publicação",
+ "relacao": "lideranca",
+ "autorizacao": "sim — uso no mapa e representa a casa; a casa pede a atualização dos dados",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail e telefone de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Casa de Fé Triângulo do Amor",
+  "tradicao": "Umbanda",
+  "tradicoes_adicionais": ["Candomblé"],
+  "nacao": "Ketu",
+  "nacoes": ["Ketu"],
+  "linha_religiosa": "Umbanda Traçada",
+  "regente": "Ọbalúaiyé",
+  "entidade_chefe": "Pai Zé Pequeno do Cruzeiro",
+  "ano_fundacao": 1985,
+  "municipio": "Nossa Senhora do Socorro",
+  "uf": "SE",
+  "endereco": "Rua A3, 33 — Jardim Mariana, Nossa Senhora do Socorro/SE"
+ },
+ "coordenada": {
+  "lat": -10.8450661,
+  "lon": -37.0553539,
+  "fonte": "link do Google Maps enviado pela casa, conferido em busca por nome",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "fonte_declarada_alta",
+  "confirmada_por": "link_maps_da_casa",
+  "observacao": "A casa informou 'Rua A3, 33, Jardim Mariana' e o link do Maps; o perfil do Google devolve 'R. Tres, 23, Jardim Mariana' no mesmo bairro. Prevalece o texto e o número da casa na ficha (33), e o ponto vem do pin do perfil, que é o que a casa enviou. Divergência de número registrada, não resolvida."
+ },
+ "nota": "Resposta ao e-mail de 05/12, que pedia justamente o endereço e os campos que faltavam. O registro estava em centroide_municipio (oculto por padrão) desde 03/12, sem endereço, nação, regente nem ano. A tradição agora inclui Candomblé (a casa escreveu 'Umbanda Traçada e Candomblé Keu' — 'Keu' grafado como Ketu, sem inferir além do que foi declarado). A foto da fachada já estava publicada desde a inclusão.",
+ "pendencias": [
+  "número do imóvel divergente entre o formulário da casa (33) e o perfil do Google (23) — confirmar em contato futuro, sem alterar o que a casa declarou"
+ ]
+}

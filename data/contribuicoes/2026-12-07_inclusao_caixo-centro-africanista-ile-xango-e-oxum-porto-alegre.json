@@ -1,0 +1,40 @@
+{
+ "tipo": "inclusao",
+ "chave": "caixo-centro-africanista-ile-xango-e-oxum-porto-alegre",
+ "recebida_em": "2026-12-07",
+ "canal": "formulário (Formspree)",
+ "relacao": "lideranca",
+ "autorizacao": "sim — uso no mapa, com o pedido explícito de não publicar o número do endereço",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail e telefone de contato",
+  "número do imóvel (288), a pedido da casa"
+ ],
+ "campos_publicos": {
+  "nome": "C.A.I.X.O. - Centro Africanista Ilê Xangô e Oxum",
+  "tradicao": "Umbanda",
+  "tradicoes_adicionais": ["Batuque"],
+  "nacao": "Cabinda-Jeje",
+  "nacoes": ["Cabinda", "Jeje"],
+  "regente": "Xangô Agodô",
+  "ano_fundacao": 2015,
+  "municipio": "Porto Alegre",
+  "uf": "RS",
+  "endereco": "Alameda Q, Quadra V, 1ª unidade — Porto Alegre/RS, CEP 91792-240"
+ },
+ "coordenada": {
+  "lat": -30.153513,
+  "lon": -51.139514,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "exato",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "lideranca",
+  "cod_unico_endereco": "74480373",
+  "observacao": "O formulário informou 'Acesso Q, 288, Quadra V, 1ª unidade, CEP 91792-240'; o CNEFE grafa a via como ALAMEDA Q, número 288, CEP 91792-240 — mesmo número e CEP. O número fica fora da ficha a pedido da casa ('uso no mapa: sem número do endereço'); o ponto usa o endereço exato."
+ },
+ "nota": "A casa declarou tradição 'Umbanda, Batuque, Outra' e nação 'Cabinda-Jeje' — fica Umbanda com Batuque como tradição adicional e a nação composta preservada, sem converter para o vocabulário canônico de nação única. Existe na camada um registro do Mapeando Axé quase homônimo ('Centro Africano Ilê de Xangô e Oxum', CEFER II, Via Acesso 1, Casa 310, Jardim Carvalho, CEP 91430-730, fundação 2001, regente Xangô, nação Cabinda), sem coordenada válida. A semelhança de nome, nação e regente sugere a mesma casa, mas endereço, CEP, ano e liderança divergem: não foi fundido nem sobrescrito.",
+ "pendencias": [
+  "confirmar se este C.A.I.X.O. é a mesma casa do registro do Mapeando Axé no CEFER II ou uma casa nova no loteamento da Restinga",
+  "foto da fachada: o formulário marcou 'não tenho'"
+ ]
+}

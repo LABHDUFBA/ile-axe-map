@@ -1,0 +1,38 @@
+{
+ "tipo": "inclusao",
+ "chave": "centro-de-umbanda-justica-amor-e-caridade-sao-paulo",
+ "recebida_em": "2026-12-07",
+ "canal": "formulário (Formspree)",
+ "relacao": "membro",
+ "representacao": "declarada",
+ "autorizacao": "sim — autoriza uso no mapa; representa a casa, mas se declara membro, então o registro não recebe selo de liderança",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail e telefone de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Centro de Umbanda Justiça, Amor e Caridade",
+  "tradicao": "Umbanda",
+  "linhas": ["Almas", "Caboclo", "Erês", "Exús", "Pomba-giras"],
+  "regente": "Xangô",
+  "entidade_chefe": "Caboclo Mar Sereno",
+  "ano_fundacao": 1983,
+  "municipio": "São Paulo",
+  "uf": "SP",
+  "endereco": "R. Dárcio de Almeida, 51 — Mandaqui, São Paulo/SP, CEP 02410-050"
+ },
+ "coordenada": {
+  "lat": -23.4762157,
+  "lon": -46.6220394,
+  "fonte": "link do Google Maps enviado no formulário, conferido em busca por nome",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "membro_da_comunidade",
+  "observacao": "O perfil do Google 'Centro de Umbanda Justiça, Amor e Caridade' está na R. Dárcio de Almeida, 51, Mandaqui, São Paulo/SP, 02410-050 — rua, número e CEP idênticos aos do formulário."
+ },
+ "nota": "Quem respondeu se declarou membro da casa (não liderança): o campo relacao fica 'membro' e a interface escreve 'Localização declarada em contribuição — em validação', sem afirmar confirmação da liderança. A regência foi informada como 'a casa é de Xangô' e o dirigente atual como o Caboclo Mar Sereno, de Iemanjá — ambos preservados como declarados, sem inferência de nação ou raiz, que não vieram.",
+ "pendencias": [
+  "foto da fachada: o formulário marcou 'não tenho'",
+  "nação e raiz não declaradas"
+ ]
+}

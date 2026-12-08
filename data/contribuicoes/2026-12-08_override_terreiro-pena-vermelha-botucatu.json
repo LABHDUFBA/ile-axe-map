@@ -1,0 +1,37 @@
+{
+ "tipo": "override",
+ "entity_id": "e_cc499cbe3faa_SP",
+ "recebida_em": "2026-12-08",
+ "canal": "formulário (e-mail direto da liderança)",
+ "relacao": "lideranca",
+ "autorizacao": "sim — uso no mapa e representa a casa",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail e telefone de contato",
+  "ponto de referência ('depois do Cantinho da Viola')"
+ ],
+ "campos_publicos": {
+  "nome": "Terreiro Pena Vermelha",
+  "tradicao": "Umbanda",
+  "linhas": ["Caboclo"],
+  "regente": "Oyá",
+  "ano_fundacao": 2015,
+  "municipio": "Botucatu",
+  "uf": "SP",
+  "endereco": "Rua Antonio Vitorati, s/n — Botucatu/SP",
+  "instagram": "https://www.instagram.com/terreiropenavermelha"
+ },
+ "coordenada": {
+  "lat": -22.9615848,
+  "lon": -48.397692,
+  "fonte": "link do Google Maps enviado pela casa, conferido em busca por nome",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "fonte_declarada_alta",
+  "confirmada_por": "link_maps_da_casa",
+  "observacao": "O perfil do Google 'Associação Espiritualista Terreiro Pena Vermelha' está na Rua Antonio Vitoratti, s/n, Chácara de Recreio Jardim Alvorada, Botucatu — mesma via do formulário. A busca por nome devolveu o ponto e o mesmo telefone/DDD da casa; o registro do CNPJ 36.636.410/0001-70 traz a mesma razão social, a mesma via e CEP 18603-970 (Zona Rural). O ponto anterior da camada (-22.8783035, -48.48663, geocode_nao_resolvido, município vazio) ficava a cerca de 12 km e não correspondia ao endereço."
+ },
+ "nota": "A casa já existia no arquivo como registro do CNPJ ('TERREIRO PENA VERMELHA'), oculto por geocode não resolvido e sem município — o pedido de 08/12 ('enviei os dados há tempos, mas não foi incluído') é, na prática, a correção desse ponto. Nome, tradição, linha, regente e ano são os declarados pela casa; a razão social e a via são confirmadas pelo CNPJ. O formulário marcou a foto da fachada como 'envio por e-mail', mas a mensagem chegou sem anexo.",
+ "pendencias": [
+  "foto da fachada: pedir por e-mail, já que o formulário prometia envio e a mensagem veio sem anexo"
+ ]
+}
