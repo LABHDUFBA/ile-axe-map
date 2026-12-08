@@ -1,0 +1,40 @@
+{
+ "tipo": "inclusao",
+ "chave": "ile-omiyale-bomi-comunidade-de-matriz-africana-porto-alegre",
+ "recebida_em": "2026-12-06",
+ "canal": "formulário (mensagem caiu no spam; recuperada na triagem de 08/12)",
+ "relacao": "lideranca",
+ "autorizacao": "sim — uso no mapa e representação da casa",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail e telefone de contato",
+  "ponto de referência ('Ipê 1')"
+ ],
+ "campos_publicos": {
+  "nome": "Ilê Omiyalé Bomí Comunidade de Matriz Africana",
+  "tradicao": "Umbanda",
+  "tradicoes_adicionais": ["Batuque"],
+  "nacao": "Jeje Ijexá",
+  "nacoes": ["Jeje", "Ijexá"],
+  "linhas": ["Caboclos", "Quimbanda Maley"],
+  "regente": "Odé Omiyalé e Yemanjá Bomí",
+  "ano_fundacao": 2002,
+  "municipio": "Porto Alegre",
+  "uf": "RS",
+  "endereco": "Via Três, 24 — Jardim Carvalho, Porto Alegre/RS, CEP 91440-585",
+  "instagram": "https://www.instagram.com/ileomiyalebomi"
+ },
+ "coordenada": {
+  "lat": -30.0569179,
+  "lon": -51.1444835,
+  "fonte": "link do Google Maps enviado pela casa, resolvido em busca por nome",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "fonte_declarada_alta",
+  "confirmada_por": "link_maps_da_casa",
+  "observacao": "O link enviado foi share.google, que cai na busca e não carrega coordenada. A busca por nome devolveu 'Ilê Omiyalé Bomí - Comunidade de Matriz Africana', Via Três, 24, Jardim Carvalho, Porto Alegre/RS, 91440-585 — rua, número e CEP idênticos aos do formulário. O CNEFE cadastra a Via 3 nesse CEP até o número 22, e o pin do Google fica cerca de 30 m ao norte do 22, coerente com o lote seguinte no fim da via."
+ },
+ "nota": "Ficha completa enviada pelo formulário em 06/12, mas a mensagem caiu no spam e só foi recuperada na triagem de 08/12. A casa declarou tradição 'Umbanda, Batuque, Outra' e nação 'Jeje Ijexá'; fica Umbanda com Batuque como tradição adicional e a nação composta preservada, sem conversão para nação única. A linha foi declarada como 'Umbanda de caboclos e Quimbanda Maley'. Dedupe contra a camada: nenhuma correspondência — a maior similaridade no RS é 0,57 com uma casa distinta em Alvorada, a 7,5 km. Os registros vizinhos a menos de 500 m são antigos, com coordenada de fallback do geocoder, e não têm relação com esta casa.",
+ "pendencias": [
+  "foto da fachada: o formulário marcou 'envio por e-mail' e a mensagem chegou sem anexo"
+ ]
+}

@@ -11,7 +11,7 @@
 
 > **Nota de versão.** Este arquivo conserva o texto-base da versão 2.1, de recorte baiano e quatro fontes. A versão publicada e efetivamente atualizada é `metodologia.html` (conjunto de dados v5, escopo nacional). Para que a proveniência não dependa de metadados dispersos, as fontes incorporadas nas versões 3 e 4 estão documentadas nas Seções 3.5 a 3.10, com suas datas de coleta e limites, e a lista de referências da Seção 13 foi ampliada para incluir todos os sites consultados.
 
-> **Quinta leva de 08/12/2026.** A camada tem **8.262 registros**, com **5.709 visíveis por padrão**. Entraram o
+> **Quinta leva de 08/12/2026.** A camada tem **8.263 registros**, com **5.710 visíveis por padrão**. Entraram o
 > Centro de Umbanda Justiça, Amor e Caridade (São Paulo/SP; Umbanda, 1983), enviado por membro da casa e por
 > isso rotulado “localização declarada em contribuição — em validação”, e o C.A.I.X.O. - Centro Africanista
 > Ilê Xangô e Oxum (Porto Alegre/RS; Umbanda e Batuque, nação Cabinda-Jeje, 2015), sem o número do imóvel a
@@ -19,7 +19,10 @@
 > passa de centróide municipal a ponto de mapa, com endereço e ficha (Umbanda Traçada e Candomblé ketu,
 > regente Ọbalúaiyé, 1985), e o Terreiro Pena Vermelha (Botucatu/SP), que já existia como registro do CNPJ
 > oculto por geocode não resolvido, recebe o ponto enviado pela casa. Entrou a foto da fachada do Terreiro do
-> Caboclo Guarani de Oxóssi (Cachoeira/BA).
+> Caboclo Guarani de Oxóssi (Cachoeira/BA). Uma terceira casa, o Ilê Omiyalé Bomí Comunidade de Matriz
+> Africana (Porto Alegre/RS; Umbanda e Batuque, nação Jeje Ijexá, 2002), teve a ficha recuperada do spam, e
+> o Nzo Caxuté (Valença/BA) recebeu uma imagem enviada pela casa — captura do Google Maps, com a origem
+> declarada no crédito e substituível por uma foto tirada pela própria casa.
 
 > **Quarta leva de 06/12/2026.** A camada tem **8.260 registros**, com **5.705 visíveis por padrão**. Entraram o
 > HUNKPAME SAVALU VODUN SOGBÒ (Santa Rita/PB; Candomblé e Jurema, nação Jêje Savalu, raiz Savalu, 2021) e o
@@ -54,7 +57,7 @@
 
 > **Atualização de 27/11/2026.** A camada publicada tem **8.238 registros**, dos quais **5.684 visíveis por padrão**. O total inclui as contribuições das casas aplicadas até esta data (a última rodada trouxe 14 inclusões e 1 correção; a segunda leva do mesmo dia, mais 5 inclusões e 1 correção de nome) e a fusão de dois registros CEAP da mesma casa. Este arquivo mantém o texto-base 2.1 e não substitui a metodologia vigente.
 
-> **Regras de publicação e limites do dado (29/11/2026).** Uma regra única vale para as três páginas públicas (mapa, guia de colaboração e política de contribuições): **município e UF aparecem sempre; endereço só quando a própria casa o envia e autoriza**, com número se ela autoriza, sem número se pede para ocultá-lo; **ponto de referência nunca é publicado** (fica para conferência interna); redes sociais só quando são o perfil institucional da casa; foto só com autorização e sem pessoas identificáveis. A marca "dados confirmados pela liderança da casa" só é aplicada quando quem respondeu se declara liderança e representante; contribuição de membro, familiar ou terceiro recebe "dados atualizados por contribuição". Registros ocultos por padrão **não são registros não publicados**: eles continuam no arquivo público `data/v5/terreiros_nacional_v5.geojson`, que é baixável — oculto é o desenho no mapa, não o dado. Limite da base: **2.085 dos 8.262 registros (25,2%) não têm município** e 345 não têm UF, por ausência na fonte, não por erro do site. A deduplicação da v5 está descrita na Seção 4.4 da nota vigente.
+> **Regras de publicação e limites do dado (29/11/2026).** Uma regra única vale para as três páginas públicas (mapa, guia de colaboração e política de contribuições): **município e UF aparecem sempre; endereço só quando a própria casa o envia e autoriza**, com número se ela autoriza, sem número se pede para ocultá-lo; **ponto de referência nunca é publicado** (fica para conferência interna); redes sociais só quando são o perfil institucional da casa; foto só com autorização e sem pessoas identificáveis. A marca "dados confirmados pela liderança da casa" só é aplicada quando quem respondeu se declara liderança e representante; contribuição de membro, familiar ou terceiro recebe "dados atualizados por contribuição". Registros ocultos por padrão **não são registros não publicados**: eles continuam no arquivo público `data/v5/terreiros_nacional_v5.geojson`, que é baixável — oculto é o desenho no mapa, não o dado. Limite da base: **2.085 dos 8.263 registros (25,2%) não têm município** e 345 não têm UF, por ausência na fonte, não por erro do site. A deduplicação da v5 está descrita na Seção 4.4 da nota vigente.
 
 > **Nota de leitura.** O Ilê Axé Map não constitui um censo, um cadastro oficial nem um inventário exaustivo das comunidades religiosas afro-brasileiras no Brasil. Trata-se de uma infraestrutura cartográfica de pesquisa que integra registros oriundos de fontes públicas heterogêneas. Cada ponto representa um **registro consolidado**, com diferentes graus de completude e validação — não a certificação definitiva da existência, da identidade religiosa ou da situação atual de uma comunidade.
 
