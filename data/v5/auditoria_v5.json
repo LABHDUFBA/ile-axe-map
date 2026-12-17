@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-17T20:18:51+00:00",
+ "gerado_em": "2026-12-17T20:52:46+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -167,14 +167,15 @@
    "e_6e82360aac81_SP",
    "e_571af1703f8c_RS",
    "e_9d66647c317d_RS",
-   "e_aa8bf83f90a9_SP"
+   "e_aa8bf83f90a9_SP",
+   "e_8e90c5e982e0_SC"
   ],
   "entity_id_ausente": []
  },
  "total": {
-  "v4_8": 8084,
+  "v4_8": 8085,
   "novos": 179,
-  "camada_v5": 8263,
+  "camada_v5": 8264,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,
