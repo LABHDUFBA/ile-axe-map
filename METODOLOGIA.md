@@ -11,6 +11,13 @@
 
 > **Nota de versão.** Este arquivo conserva o texto-base da versão 2.1, de recorte baiano e quatro fontes. A versão publicada e efetivamente atualizada é `metodologia.html` (conjunto de dados v5, escopo nacional). Para que a proveniência não dependa de metadados dispersos, as fontes incorporadas nas versões 3 e 4 estão documentadas nas Seções 3.5 a 3.10, com suas datas de coleta e limites, e a lista de referências da Seção 13 foi ampliada para incluir todos os sites consultados.
 
+> **Sexta leva de 17/12/2026.** A camada tem **8.263 registros**, com **5.711 visíveis por padrão**. Entrou o
+> Muna Nzo Kongo dia Mayala Mavuemba Nkosi Biole (Rua Alice Freitas, 366 — Vaz Lobo, Rio de Janeiro/RJ;
+> Candomblé, nação Congo Angola, raiz Paquetá Gomeia, regente Nkosi, 1966), enviado por membro da casa. O
+> endereço chegou como “Alice de Freitas”, grafia que não aparece no CNEFE nem no OpenStreetMap: o logradouro
+> no cadastro do IBGE é Rua Alice Freitas, CEP 21371-220, o mesmo CEP do número 366. A coordenada é de rua —
+> mediana do bloco 340–399 no CNEFE 2022, a cerca de 25 m do pino do Google para o número.
+
 > **Quinta leva de 08/12/2026.** A camada tem **8.263 registros**, com **5.710 visíveis por padrão**. Entraram o
 > Centro de Umbanda Justiça, Amor e Caridade (São Paulo/SP; Umbanda, 1983), enviado por membro da casa e por
 > isso rotulado “localização declarada em contribuição — em validação”, e o C.A.I.X.O. - Centro Africanista

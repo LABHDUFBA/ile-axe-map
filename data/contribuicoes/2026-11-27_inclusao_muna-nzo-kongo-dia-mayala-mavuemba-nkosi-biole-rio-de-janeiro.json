@@ -20,22 +20,22 @@
   "regente": "Nkosi",
   "municipio": "Rio de Janeiro",
   "uf": "RJ",
-  "endereco": "R. Alice de Freitas, 366 — Rio de Janeiro/RJ",
+  "endereco": "Rua Alice Freitas, 366 — Vaz Lobo, Rio de Janeiro/RJ, 21371-220",
   "nacao": "Congo Angola",
   "ano_fundacao": 1966
  },
  "coordenada": {
-  "lat": -22.911014,
-  "lon": -43.209373,
-  "fonte": "CNEFE 2022 (centróide municipal)",
-  "nivel": "municipio",
-  "geo_status": "centroide_municipio_contribuicao",
-  "confirmada_por": "municipio",
+  "lat": -22.858496,
+  "lon": -43.320344,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "rua",
+  "geo_status": "fonte_declarada_endereco",
+  "confirmada_por": "endereco",
   "cod_unico_endereco": null
  },
- "nota": "A rua “Alice de Freitas” não aparece em nenhum município do Rio de Janeiro no CNEFE 2022 (varredura da UF inteira) e a casa não enviou link de mapa. A coordenada é o centróide municipal, oculto por padrão, até chegar endereço conferível, CEP ou ponto do mapa.",
+ "nota": "A rua chegou no formulário como “Alice de Freitas”; com a partícula não se acha o logradouro no CNEFE nem no OpenStreetMap — o nome no cadastro do IBGE é Rua Alice Freitas, com 612 endereços em Vaz Lobo, CEP 21371-220, que é o CEP do número 366 informado pela casa. O ponto publicado é a mediana do bloco 340–399 dessa via no CNEFE 2022, a cerca de 25 m do pino do Google para o número: é localização de rua, não o ponto exato do portão. Quem respondeu se declara membro, não liderança — a ficha não afirma confirmação pela liderança da casa.",
  "pendencias": [
-  "coordenada (rua não localizada no CNEFE e sem link de mapa)",
+  "ponto exato do imóvel (hoje a coordenada é de rua)",
   "foto da fachada"
  ]
 }
