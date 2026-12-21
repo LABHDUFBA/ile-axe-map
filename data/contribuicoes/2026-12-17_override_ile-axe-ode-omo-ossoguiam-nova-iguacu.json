@@ -1,0 +1,51 @@
+{
+ "tipo": "override",
+ "entity_id": "e_88c5eafdb84c_RJ",
+ "recebida_em": "2026-12-17",
+ "canal": "formulário (Formspree) — 'completar ficha' da casa já cadastrada em 03/12",
+ "relacao": "lideranca",
+ "representacao": "sim — liderança da casa",
+ "autorizacao": "sim — marcou 'Sim' no formulário, cuja redação é 'autorizo o uso destas informações no mapa', com endereço publicado com número; a opção 'sim, mas não publiquem o número' ficou desmarcada",
+ "itens_nao_publicados": [
+  "nome civil e nome de santo de quem respondeu",
+  "telefone (WhatsApp) de contato",
+  "e-mail de contato",
+  "nomes de pessoas citados na genealogia da casa (o dirigente e seus ascendentes de santo)"
+ ],
+ "campos_publicos": {
+  "nome": "Ilê Axé Odé Omo Ossoguiã",
+  "tradicao": "Candomblé",
+  "tradicoes_adicionais": [
+   "Umbanda"
+  ],
+  "nacao": "Ketu",
+  "nacoes": [
+   "Ketu"
+  ],
+  "linhas": [
+   "Exus",
+   "Caboclos",
+   "Orixás"
+  ],
+  "raiz": "Ossoguiam",
+  "regente": "Oxóssi",
+  "ano_fundacao": 2021,
+  "municipio": "Nova Iguaçu",
+  "uf": "RJ",
+  "endereco": "Rua Caeté, 196 — Palhada, Nova Iguaçu/RJ, CEP 26290-240"
+ },
+ "coordenada": {
+  "lat": -22.763675,
+  "lon": -43.536589,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "exato",
+  "geo_status": "fonte_declarada_endereco",
+  "cod_unico_endereco": "215116048",
+  "observacao": "RUA CAETE, número 196, CEP 26290-240, em Nova Iguaçu — CEP idêntico ao informado pela casa no formulário de 17/12. O formulário declarou município 'Rio de Janeiro', mas a via e o CEP são de Nova Iguaçu (bairro Palhada); mantido o município correto."
+ },
+ "nota": "Casa consagrada em 2021, no número 196 da Rua Caeté, Palhada, em imóvel que foi uma igreja evangélica — a casa o chama de 'antiga igrejinha'. Declara-se de Candomblé e também de Umbanda, nação Ketu, com linhas de Exus, caboclos e orixás, e diz que sua linhagem remonta ao axé Gantois; Oxóssi é o orixá regente. Atende sábados e domingos, das 8h às 16h. Dados informados pela própria casa em 03/12 e completados no formulário de 17/12; o número do endereço passou a ser publicado por autorização expressa nesse formulário. A grafia do nome e da raiz é a da casa, sem acento ('ossoguiam').",
+ "pendencias": [
+  "foto da fachada — a casa disse no formulário que enviaria por e-mail; nenhuma imagem recebida até 22/12",
+  "confirmar se o nome do babalorixá pode aparecer no mapa"
+ ]
+}
