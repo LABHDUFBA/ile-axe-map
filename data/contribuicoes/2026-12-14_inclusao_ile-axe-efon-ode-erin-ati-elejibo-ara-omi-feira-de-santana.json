@@ -1,0 +1,39 @@
+{
+ "tipo": "inclusao",
+ "chave": "ile-axe-efon-ode-erin-ati-elejibo-ara-omi-feira-de-santana",
+ "recebida_em": "2026-12-14",
+ "canal": "formulário (Formspree, 14/12/2026 13:49)",
+ "relacao": "lideranca",
+ "representacao": "sim",
+ "autorizacao": "sim — autoriza uso no mapa; foto seria enviada por e-mail",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou o formulário",
+  "telefone e e-mail de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Ilê Axé Efon Odé Erin Ati Elejibo Ara Omi",
+  "tradicao": "Candomblé",
+  "nacao": "Efon",
+  "raiz": "Ilê Ogun Anaeji Igbele Ni Oman",
+  "regente": "Oxossi",
+  "ano_fundacao": 2023,
+  "municipio": "Feira de Santana",
+  "uf": "BA",
+  "endereco": "Travessa São Luis, 51 — Fazenda Boqueirão, Distrito de Maria Quitéria, Feira de Santana/BA"
+ },
+ "coordenada": {
+  "lat": -12.1400432,
+  "lon": -39.0196609,
+  "fonte": "link do Google Maps enviado pela casa",
+  "nivel": "ponto_de_mapa",
+  "geo_status": "fonte_declarada_alta",
+  "confirmada_por": "link_maps_casa",
+  "observacao": "Coordenada lida do link curto enviado no formulário (maps.app.goo.gl/pTg6xcDrGqsxe2Ni7), aberto em navegador: o pin carrega -12.1400432/-39.0196609. O código Plus do próprio anúncio no Maps é VX5J+X4, e o cálculo a partir do pin devolve 59V2VX5J+X4 — mesmo ponto. O pino cai no distrito de Maria Quitéria, município de Feira de Santana (conferido por geocodificação reversa), a cerca de 15 km do centro — distância normal para sítio rural. A via 'Travessa São Luis' não existe no CNEFE 2022 do município 2910800 (zero linhas para o nome), então não há número nem CEP a conferir na base. O CEP que aparece no anúncio do Maps (44092-052) corresponde no CNEFE ao bairro Tomba, a 19,8 km do pin; não foi publicado."
+ },
+ "nota": "Formulário de 14/12/2026 marca 'casa que ainda não está no mapa' e não há registro com este nome ou com a raiz declarada em data/contribuicoes nem na camada v5 — inclusão nova. A casa declara Candomblé, nação Efon, raiz Ilê Ogun Anaeji Igbele Ni Oman, regente Oxossi, fundação 2023. O nome publicado é o que a casa escreveu no formulário; a ficha do próprio local no Google Maps usa a forma mais longa 'Pai Jorge de Odé Ilé Àṣẹ Ẹ̀fọ̀n Ọdẹ Ẹrin Àti Ẹlẹ́jibo Ará Omi', com o nome civil da liderança à frente, que não se publica por regra do projeto — a diferença de forma está pendente com a casa. Endereço publicado como declarado; o número 51 é o que a casa informou, não conferido em base. A foto da fachada foi anunciada ('envio por e-mail') e não chegou: nenhuma mensagem do endereço de contato na caixa do projeto. Nome civil e contatos ficam fora do arquivo público.",
+ "pendencias": [
+  "foto da fachada, anunciada como envio por e-mail e não recebida",
+  "qual forma do nome vai no mapa: a do formulário ou a do perfil do Google (com o nome civil fora)",
+  "CEP do endereço — o do perfil no Maps conflita com o CNEFE e não foi usado"
+ ]
+}
