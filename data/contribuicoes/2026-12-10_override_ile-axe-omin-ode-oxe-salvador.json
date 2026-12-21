@@ -1,0 +1,38 @@
+{
+ "tipo": "override",
+ "entity_id": "e_6a6e341044f0_BA",
+ "recebida_em": "2026-12-10",
+ "canal": "formulário (Formspree) — submissão de 10/12/2026 22:19, marcada como 'casa fora do mapa'",
+ "relacao": "lideranca",
+ "autorizacao": "sim — uso no mapa e representa a casa",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Ilê Axé Omin Odé Oxê",
+  "tradicao": "Candomblé",
+  "nacao": "Ketu",
+  "ano_fundacao": 1980,
+  "municipio": "Salvador",
+  "uf": "BA",
+  "endereco": "Rua Caetano Moura, 52 — Federação, Salvador/BA, CEP 40230-530",
+  "instagram": "https://www.instagram.com/ileaxe_ominodeoxe"
+ },
+ "coordenada": {
+  "lat": -12.998556,
+  "lon": -38.511728,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "exato",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "endereco_cnefe",
+  "cod_unico_endereco": "217680663",
+  "observacao": "Ponto do número 52 da Rua Caetano Moura no CNEFE 2022, município 2927408 (Salvador), localidade FEDERACAO, CEP 40230530. O registro anterior da camada veio do CEAO, sem logradouro, com o bairro no campo município ('Federação') e ponto a 1624 m deste. O CEP informado no formulário (40210-341) não é o do número 52 no CNEFE (40230-530); publica-se o do número."
+ },
+ "nota": "A casa já estava na camada como 'Ilê Omin Ode Oxê', herdada do CEAO, com 'Federação' no campo município — por isso a busca por nome e município não a encontrava e o formulário veio como 'fora do mapa'. Nome, tradição, nação, ano (1980), município, endereço e Instagram são os declarados pela casa em 10/12. Divergências com o registro anterior, mantidas em registro: ano de fundação 1968 (CEAO) e orixá regente 'Oxum Apará' (CEAO) — o campo regente do formulário veio preenchido apenas como 'Orixá', sem orixá, e por isso não substituiu o valor existente. Referência que a casa deu para achar a casa ('em frente ao CEPARH') não vai para a ficha. Foto: mantida a do CEAO (16_thumb), sem crédito de autor no arquivo.",
+ "pendencias": [
+  "foto da fachada enviada pela casa — pedir, com crédito de quem fotografou",
+  "confirmar o orixá regente: formulário respondeu 'Orixá', arquivo anterior traz 'Oxum Apará'",
+  "confirmar o ano de fundação: 1980 (declarado) x 1968 (CEAO)"
+ ]
+}
