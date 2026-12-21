@@ -1,0 +1,40 @@
+{
+ "tipo": "inclusao",
+ "chave": "casa-de-umbanda-ogum-beira-mar-vitoria-da-conquista",
+ "recebida_em": "2026-12-16",
+ "canal": "formulário (Formspree, 16/12/2026 11:27)",
+ "relacao": "lideranca",
+ "representacao": "sim — liderança da casa",
+ "autorizacao": "sim — autoriza uso no mapa, com o endereço completo",
+ "itens_nao_publicados": [
+  "nome civil de quem enviou o formulário",
+  "telefone e e-mail de contato"
+ ],
+ "campos_publicos": {
+  "nome": "Casa de Umbanda Ogum Beira Mar",
+  "tradicao": "Umbanda",
+  "nacao": "Angola",
+  "linhas": ["Caboclo"],
+  "regente": "Ogum Beira Mar",
+  "ano_fundacao": 2026,
+  "municipio": "Vitória da Conquista",
+  "uf": "BA",
+  "endereco": "Avenida Lapa, 3918 — Ibiraputera, Vitória da Conquista/BA, CEP 45075-230",
+  "instagram": "https://www.instagram.com/pai_abadi"
+ },
+ "coordenada": {
+  "lat": -14.843657,
+  "lon": -40.857937,
+  "fonte": "CNEFE 2022 — logradouro e número conferidos na base",
+  "nivel": "numero",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "endereco_declarado_conferido_no_cnefe",
+  "cod_unico_endereco": "29921880",
+  "observacao": "A casa informou 'Avenida Lapa, 3918', sem bairro nem CEP. O par logradouro+número existe uma única vez no CNEFE 2022 do município de Vitória da Conquista (2933307): AVENIDA LAPA, 3918, localidade IBIRAPUERA, CEP 45075230, coordenada -14.843657/-40.857937, cod_unico_endereco 29921880. Bairro e CEP publicados vêm daí, não do formulário. Não há registro na camada v5 com este nome nem nenhuma ficha com 'Ogum' ou 'Beira Mar' no nome num raio de 30 km do centro de Vitória da Conquista."
+ },
+ "nota": "Formulário de 16/12/2026 marca 'casa que ainda não está no mapa'; não há registro com este nome na camada v5 nem em data/contribuicoes — inclusão nova. A casa declara Umbanda, nação Angola, linha de Caboclo, Ogum Beira Mar como regente, fundação em 2026. O mesmo remetente havia escrito em 02/12/2026 perguntando como acessar o mapa e como cadastrar a casa da sua mãe de santo; as duas mensagens foram respondidas em um único e-mail. A foto da fachada foi declarada inexistente ('não tenho'). Nome civil e contatos ficam fora do arquivo público.",
+ "pendencias": [
+  "foto da fachada, quando a casa tiver",
+  "confirmar com a casa se 'Ibiraputera' é o bairro pelo qual ela conhece o endereço"
+ ]
+}
