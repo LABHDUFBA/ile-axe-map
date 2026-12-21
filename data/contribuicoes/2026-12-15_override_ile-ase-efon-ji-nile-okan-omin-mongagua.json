@@ -1,0 +1,42 @@
+{
+ "tipo": "override",
+ "entity_id": "e_879e84037075_XX",
+ "recebida_em": "2026-12-15",
+ "canal": "formulário (Formspree) — submissões de 15/12/2026 18:36 e 18:41, mesmo conteúdo, marcadas como 'casa que ainda não está no mapa'",
+ "relacao": "lideranca",
+ "representacao": "sim — liderança da casa (Fernando Pinho)",
+ "autorizacao": "sim — uso no mapa, com endereço completo e número",
+ "itens_nao_publicados": [
+  "nome civil de quem respondeu",
+  "e-mail de contato",
+  "ponto de referência declarado ('rua da fábrica de blocos do Teoli')"
+ ],
+ "campos_publicos": {
+  "nome": "Ilê Asé Efon Ji Nile Okan Omin",
+  "tradicao": "Candomblé",
+  "nacao": "Efon",
+  "raiz": "Ase Oloroke Pantanal Matriz Efon",
+  "regente": "Oxum",
+  "ano_fundacao": 2015,
+  "municipio": "Mongaguá",
+  "uf": "SP",
+  "endereco": "Rua José Bonifácio, 3001 — Regina Maria, Mongaguá/SP, CEP 11730-000",
+  "instagram": "https://www.instagram.com/fernandodeode",
+  "foto_thumb": "data/contribuicoes/fotos/e_879e84037075_XX.jpg"
+ },
+ "coordenada": {
+  "lat": -24.109981,
+  "lon": -46.706107,
+  "fonte": "CNEFE 2022 (IBGE)",
+  "nivel": "exato",
+  "geo_status": "contribuicao_lideranca",
+  "confirmada_por": "endereco_cnefe+pin_maps",
+  "cod_unico_endereco": "202385711",
+  "observacao": "Ponto do número 3001 da Rua José Bonifácio no CNEFE 2022, município 3531100 (Mongaguá), localidade REGINA MARIA, CEP 11730000. O pino enviado pela casa (Google Maps, maps.app.goo.gl/c72XMGU9CNs2x5QR7) está a 35 m deste ponto (-24.1098261/-46.7064093). O registro anterior da camada, vindo da base Mapeando Axé, estava sem UF, sem endereço e com o ponto a 8,56 km deste, no centro do município. A casa declarou 'Avenida' José Bonifácio; o CNEFE registra a via como RUA José Bonifácio — mesmo número, mesmo bairro, mesmo pino, portanto a mesma via."
+ },
+ "nota": "A casa já estava na camada como 'Ile Ase Efon Ji Nile Okan Omin', herdada da base Mapeando Axé: sem UF, sem endereço, sem raiz, regente ou ano, com coordenada a 8,56 km do endereço declarado. A submissão veio marcada como casa fora do mapa; é correção do registro existente, não inclusão, e nenhum segundo registro foi criado. Nome (na grafia com acentos enviada pela casa), tradição, nação Efon, raiz, Oxum como regente, ano 2015, município, endereço e Instagram são os declarados em 15/12. Foto enviada pela casa é interna (peji: atabaques cobertos, altar, cruz, estandarte), sem pessoas identificáveis e sem marca d'água; publicada como foto da casa, com EXIF removido. Não veio crédito de fotógrafo.",
+ "pendencias": [
+  "crédito de quem fotografou, se a foto não for da própria casa",
+  "foto da fachada/entrada — opcional, a casa pode enviar quando quiser"
+ ]
+}
