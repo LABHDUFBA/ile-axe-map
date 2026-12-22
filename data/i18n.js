@@ -78,6 +78,7 @@
       'Solicitar retirada deste registro ↗': 'Request removal of this record ↗',
       'Ver no OpenStreetMap ↗': 'View on OpenStreetMap ↗',
       'Localização e dados confirmados pela liderança da casa': 'Location and data confirmed by the house leadership',
+      'Localização e dados confirmados pela casa': 'Location and data confirmed by the house',
       'Localização declarada em contribuição — em validação': 'Location declared in a contribution — under review',
       'Localização aproximada (centro do município) — em validação': 'Approximate location (municipality centre) — under review',
       'Coordenada fora do estado declarado — em validação': 'Coordinate outside the declared state — under review',

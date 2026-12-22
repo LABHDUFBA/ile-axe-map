@@ -12,6 +12,15 @@
   "número do endereço",
   "ponto de referência declarado no formulário"
  ],
+ "confirmacao": {
+  "em": "2026-12-17",
+  "por": "e-mail",
+  "quem": "membro que se declarou representante da casa (representacao: sim)",
+  "documento": "mensagem de 17/12/2026 22:53, do contato do formulário, em resposta ao e-mail de 17/12/2026 21:56 que descrevia a ficha publicada; endereço do remetente fica na caixa do projeto e em ~/.hermes/cofre/ileaxe-privado/",
+  "afirma": "liderança da casa informada pelo representante; nome guardado fora do clone (ver cofre)",
+  "abrangencia": "ficha tal como apresentada no e-mail (nome, município, endereço sem número, tradição, fundação); nenhum dado foi contestado",
+  "lideranca_nome": "não publicado — nome ritual e nome civil em ~/.hermes/cofre/ileaxe-privado/liderancas-confirmadas.md"
+ },
  "campos_publicos": {
   "nome": "Ilê de Iansã e Zé Pilintra",
   "tradicao": "Umbanda",
@@ -30,10 +39,10 @@
   "cod_unico_endereco": "69619892",
   "observacao": "O número está no CNEFE (1 registro, localidade CAPOEIRAS, CEP 88090050, nv_geo 1) e o bairro e o CEP batem com o endereço do formulário; o número fica fora da ficha porque a autorização veio sem ele. O link do Maps enviado pela casa é de perfil (data=!4m2…) e não carrega coordenada."
  },
- "nota": "Formulário de 08/12/2026 chegou sem o nome da casa; o nome foi mandado pelo próprio contato no mesmo dia, em resposta ao pedido. Casa nova: fundação 2026. O formulário marcou 'membro' como relação e, ao mesmo tempo, que representa a casa — fica registrado como membro, sem selo de liderança no mapa, e a pendência da confirmação pela liderança. Nação, raiz e regente não foram informados e não se inferem do nome. Sem foto ('não tenho'). Telefone, e-mail, nome civil, número do endereço e a referência de localização ficam fora do arquivo público.",
+ "nota": "Formulário de 08/12/2026 chegou sem o nome da casa; o nome foi mandado pelo próprio contato no mesmo dia, em resposta ao pedido. Casa nova: fundação 2026. O formulário marcou 'membro' como relação e, ao mesmo tempo, que representa a casa — fica registrado como membro. A ficha foi confirmada por e-mail em 17/12/2026: o contato, que se declarou representante da casa, informou quem é a liderança da casa (nome no cofre, não publicado) e não contestou nenhum dado publicado. Nação, raiz e regente não foram informados e não se inferem do nome. Sem foto ('não tenho'). Telefone, e-mail, nome civil, número do endereço e a referência de localização ficam fora do arquivo público.",
  "pendencias": [
-  "confirmação da liderança da casa (quem respondeu se declarou membro)",
   "foto da fachada — o formulário respondeu que não tem",
-  "número do endereço pode ser publicado se a casa autorizar depois"
+  "número do endereço pode ser publicado se a casa autorizar depois",
+  "contato direto com a liderança (nome no cofre), para ela conhecer a ficha"
  ]
 }

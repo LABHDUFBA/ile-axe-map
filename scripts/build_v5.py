@@ -297,6 +297,13 @@ def aplicar_contribuicoes(base, auditoria):
             "autorizacao": c.get("autorizacao"),
             "itens_nao_publicados": c.get("itens_nao_publicados", []),
         }
+        # Confirmação posterior, por e-mail, de quem se declarou representante da casa:
+        # é o que sustenta a marca "confirmado pela casa" e tira o rótulo de frequentador.
+        # Só a data e o canal vão para o arquivo público — endereço, nome civil e nome
+        # ritual de liderança ficam fora do clone (cofre).
+        if c.get("confirmacao"):
+            cf = c["confirmacao"]
+            meta["confirmacao"] = {"em": cf.get("em"), "por": cf.get("por")}
 
         if c.get("tipo") == "inclusao":
             coord = c.get("coordenada") or {}
@@ -318,7 +325,9 @@ def aplicar_contribuicoes(base, auditoria):
                 "num_fontes": 1,
                 "coord_origin": "cnefe_endereco",
                 "geo_status": coord.get("geo_status") or "contribuicao_lideranca",
-                "fonte_label": "Contribuição da casa",
+                "fonte_label": ("Contribuição de frequentador"
+                                if c.get("relacao") in ("membro", "outra") and not c.get("confirmacao")
+                                else "Contribuição da casa"),
                 "nacao": campos.get("nacao"),
                 "categoria": "Não informado",
                 "linha_religiosa": campos.get("linha_religiosa"),
@@ -383,7 +392,9 @@ def aplicar_contribuicoes(base, auditoria):
         # pode creditar à casa um dado que veio de fora dela. Só liderança (ou relação não
         # declarada, que é o caso de contato direto da casa) recebe o rótulo da casa.
         relacao = meta.get("relacao") or ""
-        p["fonte_label"] = ("Contribuição de frequentador" if relacao in ("membro", "outra")
+        confirmada = bool(meta.get("confirmacao"))
+        p["fonte_label"] = ("Contribuição de frequentador"
+                            if relacao in ("membro", "outra") and not confirmada
                             else "Contribuição da casa")
         aplicadas.append(eid)
     if aplicadas or criadas or ausentes:

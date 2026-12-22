@@ -913,6 +913,11 @@
       else if (p.geo_status && String(p.geo_status).indexOf('geocode_divergente') !== -1) displayProps.geo_status = 'Coordenada divergente — em validação';
       else if (p.geo_status && String(p.geo_status).indexOf('places_v4') !== -1) displayProps.geo_status = 'Localização revalidada (Google Places + controle municipal)';
       else if (p.geo_status && String(p.geo_status).indexOf('geocode_cnpj_v46') !== -1) displayProps.geo_status = 'Localização revalidada (endereço oficial CNPJ, precisão de via)';
+      else if (p.contribuicao && p.contribuicao.confirmacao) {
+        // Confirmação posterior da casa (registrada em data/contribuicoes): vale para a ficha
+        // mesmo quando quem respondeu é membro e a liderança é outra pessoa.
+        displayProps.geo_status = 'Localização e dados confirmados pela casa';
+      }
       else if (p.geo_status && String(p.geo_status).indexOf('contribuicao_lideranca') !== -1) {
         // A marca é sobre quem respondeu, não sobre o fato de ter havido contribuição:
         // membro, familiar, pesquisador e "outra" não confirmam nada em nome da liderança.
@@ -982,7 +987,12 @@
                  : ' de terceiro';
         }
         html += '<p class="detail__note">' + verbo + origem + ' em ' + d[2] + '/' + d[1] + '/' + d[0] +
-          '. Nome e contato de quem respondeu não são publicados.</p>';
+          '. Nome e contato de quem respondeu não são publicados.'
+        if (p.contribuicao.confirmacao && p.contribuicao.confirmacao.em) {
+          var c = String(p.contribuicao.confirmacao.em).split('-');
+          html += ' Dados confirmados pela casa em ' + c[2] + '/' + c[1] + '/' + c[0] + '.'
+        }
+        html += '</p>';
       }
       // --- espaço para a comunidade corrigir e completar ---
       var faltando = missingFields(p);
