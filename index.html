@@ -472,9 +472,9 @@
       for (let i = 0; i < category.length; i++) hash = ((hash << 5) - hash + category.charCodeAt(i)) | 0;
       return nationPalette[Math.abs(hash) % nationPalette.length];
     }
-    const fonteMap = { 'ceao': 'CEAO/UFBA', 'receita_federal_cnpj': 'CNPJ/Receita Federal', 'terreirosdobrasil.com.br': 'Terreiros do Brasil', 'google': 'Google Places', 'google_places': 'Google Places', 'osm': 'OSM', 'sefaz': 'SEFAZ/Salvador', 'mapeando_axe_csv': 'Mapeando Axé', 'ceap': 'CEAP/Mapa do Axé', 'atlas_axe': 'Atlas do Axé (AM)', 'axes_unb': 'AXÉS/LHS-UnB (DF)', 'contribuicao_casa': 'Contribuição da casa' };
-    const fonteOrder = ['CEAO/UFBA', 'CNPJ/Receita Federal', 'Mapeando Axé', 'Google Places', 'OSM', 'SEFAZ/Salvador', 'CEAP/Mapa do Axé', 'Atlas do Axé (AM)', 'AXÉS/LHS-UnB (DF)', 'Contribuição da casa', 'Terreiros do Brasil', 'Outro'];
-    const fonteColors = { 'CEAO/UFBA': '#0072B2', 'CNPJ/Receita Federal': '#D55E00', 'Mapeando Axé': '#8C564B', 'Google Places': '#E69F00', 'OSM': '#56B4E9', 'SEFAZ/Salvador': '#CC79A7', 'CEAP/Mapa do Axé': '#009E73', 'Atlas do Axé (AM)': '#00796B', 'AXÉS/LHS-UnB (DF)': '#5E60CE', 'Contribuição da casa': '#A8460F', 'Terreiros do Brasil': '#6F4E7C', 'Outro': '#999999' };
+    const fonteMap = { 'ceao': 'CEAO/UFBA', 'receita_federal_cnpj': 'CNPJ/Receita Federal', 'terreirosdobrasil.com.br': 'Terreiros do Brasil', 'google': 'Google Places', 'google_places': 'Google Places', 'osm': 'OSM', 'sefaz': 'SEFAZ/Salvador', 'mapeando_axe_csv': 'Mapeando Axé', 'ceap': 'CEAP/Mapa do Axé', 'atlas_axe': 'Atlas do Axé (AM)', 'axes_unb': 'AXÉS/LHS-UnB (DF)', 'contribuicao_casa': 'Contribuição da casa', 'Contribuição de frequentador' };
+    const fonteOrder = ['CEAO/UFBA', 'CNPJ/Receita Federal', 'Mapeando Axé', 'Google Places', 'OSM', 'SEFAZ/Salvador', 'CEAP/Mapa do Axé', 'Atlas do Axé (AM)', 'AXÉS/LHS-UnB (DF)', 'Contribuição da casa', 'Contribuição de frequentador', 'Terreiros do Brasil', 'Outro'];
+    const fonteColors = { 'CEAO/UFBA': '#0072B2', 'CNPJ/Receita Federal': '#D55E00', 'Mapeando Axé': '#8C564B', 'Google Places': '#E69F00', 'OSM': '#56B4E9', 'SEFAZ/Salvador': '#CC79A7', 'CEAP/Mapa do Axé': '#009E73', 'Atlas do Axé (AM)': '#00796B', 'AXÉS/LHS-UnB (DF)': '#5E60CE', 'Contribuição da casa': '#A8460F', 'Contribuição de frequentador': '#7F8C8D', 'Terreiros do Brasil': '#6F4E7C', 'Outro': '#999999' };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // null = seguir prefers-color-scheme; o botão de tema grava a escolha explícita.

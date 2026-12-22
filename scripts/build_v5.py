@@ -378,7 +378,13 @@ def aplicar_contribuicoes(base, auditoria):
         fontes = list(p.get("fontes") or [])
         if "contribuicao_casa" not in fontes:
             p["fontes"] = ["contribuicao_casa"] + fontes
-        p["fonte_label"] = "Contribuição da casa"
+        # Quem respondeu pode declarar que não é liderança — frequentador, membro, ou sem
+        # relação declarada. Nesse caso o registro não é "Contribuição da casa": o mapa não
+        # pode creditar à casa um dado que veio de fora dela. Só liderança (ou relação não
+        # declarada, que é o caso de contato direto da casa) recebe o rótulo da casa.
+        relacao = meta.get("relacao") or ""
+        p["fonte_label"] = ("Contribuição de frequentador" if relacao in ("membro", "outra")
+                            else "Contribuição da casa")
         aplicadas.append(eid)
     if aplicadas or criadas or ausentes:
         auditoria["contribuicoes"] = {"aplicadas": aplicadas, "criadas": criadas,

@@ -64,6 +64,7 @@
 
       // ---- ficha
       'Contribuição da casa': 'Contributed by the house',
+      'Contribuição de frequentador': 'Contributed by a member of the congregation',
       'Ficha incompleta': 'Incomplete record',
       'Raiz / linhagem': 'Root / lineage',
       'Orixá / entidade regente': 'Orixá / presiding entity',
