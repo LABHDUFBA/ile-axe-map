@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "e_3c0104c032c2_BA": [
+   "IAX-000397"
+  ],
+  "e_f742262673ab_BA": [
+   "IAX-000397"
+  ]
+ },
  "esquema": "uid imutável no formato IAX-######: atribuído uma vez por registro, nunca reatribuído nem reaproveitado. `entity_id` é chave derivada de nome+uf, não única e sujeita a mudar quando o nome é corrigido; para renomear sem perder identidade use scripts/identidade.py migrar <entity_id_antigo> <nome_novo> <uf>.",
  "gerado_em": "2026-12-26",
  "por_impressao": {
@@ -709,6 +716,7 @@
   "e_17dff6b71937_RS|alvorada|-30.02598,-51.06380": "IAX-004312",
   "e_17f9cd0b886d_GO||-16.11326,-57.69597": "IAX-002589",
   "e_18038672344d_PE|recife|-8.09144,-34.88936": "IAX-005718",
+  "e_1805847bf782_BA|salvador|-12.83621,-38.46046": "IAX-000397",
   "e_1809230f4874_MG|ribeirao das neves|-19.78544,-44.11649": "IAX-004957",
   "e_1833efef0583_BA||-12.99753,-39.11046": "IAX-001537",
   "e_183f873fd361_BA||-12.89533,-38.47015": "IAX-001132",
@@ -1781,7 +1789,6 @@
   "e_3bf3f57af932_PE|recife|-8.07226,-34.88808": "IAX-006477",
   "e_3bf91796fb73_PE|recife|-8.02430,-34.92539": "IAX-005039",
   "e_3c007659b27b_BA||-12.99031,-38.49984": "IAX-001723",
-  "e_3c0104c032c2_BA||-12.83621,-38.46046": "IAX-001311",
   "e_3c1dce7932d2_PI|belem|-5.09023,-42.81295": "IAX-003979",
   "e_3c3304e6d9d2_PE|camaragibe|-8.01964,-34.98828": "IAX-004688",
   "e_3c3304e6d9d2_PE|jaboatao dos guararapes|-8.01964,-34.98828": "IAX-004687",
@@ -8011,7 +8018,6 @@
   "e_f72141df8651_BA||-11.25906,-41.82032": "IAX-001410",
   "e_f726bbaa7aa6_AM|parintins|-2.65208,-56.75077": "IAX-008248",
   "e_f72b75e1bad3_BA||-12.52847,-40.30377": "IAX-002865",
-  "e_f742262673ab_BA|paripe|-12.84787,-38.47305": "IAX-000397",
   "e_f765bd2f859f_MG|belo horizonte|-18.99215,-49.44555": "IAX-007044",
   "e_f76650db720c_RS|porto alegre|-30.14565,-51.14667": "IAX-004170",
   "e_f76a3485bba1_RS|canoas|-29.90171,-51.20942": "IAX-006765",
@@ -8270,5 +8276,12 @@
   "e_fff4fcada0b3_MG|belo horizonte|-19.88834,-44.01331": "IAX-003955",
   "e_fff57bbcb4b6_BA||-13.06324,-38.47985": "IAX-001702"
  },
- "proximo": 8267
+ "proximo": 8267,
+ "uids_retirados": {
+  "IAX-001311": {
+   "em": "2026-12-26",
+   "motivo": "registro absorvido em fusão; a identidade passa a pertencer ao uid do registro que ficou",
+   "para": "IAX-000397"
+  }
+ }
 }

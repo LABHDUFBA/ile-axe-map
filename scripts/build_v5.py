@@ -441,6 +441,128 @@ def aplicar_correcoes_internas(base, auditoria):
 
 
 # ---------------------------------------------------------------------------
+# Fusões: dois registros da mesma casa passam a ser um
+# ---------------------------------------------------------------------------
+# Chave = entity_id ABSORVIDO (desaparece da camada); `em` = entity_id que fica.
+# Os campos são os que a casa declarou (prevalecem sobre ficha, base anterior e medição) e a
+# coordenada é a do registro que estava na rua declarada. O uid do que fica é preservado por
+# `herdar_uid_na_fusao`; o uid do absorvido é aposentado em data/v5/registro_ids.json, para
+# que link e citação antigos continuem resolvendo.
+FUSOES = {
+    "e_3c0104c032c2_BA": {
+        "em": "e_f742262673ab_BA",
+        "campos": {
+            "nome": "Ilê Axé Torrunde Ajagum",
+            "nome_anterior": "Ylê Axé Torrundê",
+            "municipio": "Salvador",
+            "bairro": "Paripe",
+            "endereco": "1ª Travessa do Acre, 14 — Paripe, Salvador/BA, CEP 40830-555",
+            "nacao": "Nago Vodum",
+            "nacoes": ["Nago Vodum"],
+            "ano_fundacao": "1995",
+            "tradicao": "Candomblé",
+            "regente": "Jagun",
+            "instagram": "https://www.instagram.com/ileaxetorrundeajagum/",
+            "classificacao_origem": "contribuicao_casa",
+        },
+        "coordenada": [-38.4604606, -12.8362112],
+        "fontes": ["ceao", "google", "google_places"],
+        "motivo": (
+            "Medido em 26/12/2026: os dois registros são a MESMA casa. O registro 441 do CEAO "
+            "traz a liderança 'Dary José Paim Mota' e a ficha do formulário veio assinada por "
+            "'Dary Mota' como liderança; o nome do terreiro aparece nos dois ('Torrundê' / "
+            "'Torrunde Ajagum') e o bairro é Paripe nos dois. Nome, nação, ano e endereço seguem "
+            "o que a casa declarou ('Nago Vodum', 1995), com 'Candomble Center' retirado do "
+            "nome. O endereço do CEAO ('Rua Amapá 586 E, CEP 40440-680') não se confirma: essa "
+            "rua não existe em Paripe (o CNEFE de Salvador a registra em Pituba) e o CEP não "
+            "consta da base; a coordenada do CEAO cai na Av. Afrânio Peixoto, Coutos, a 1,88 km "
+            "da casa. Fica a coordenada do anúncio do Google, a ~30 m da 1ª Travessa do Acre "
+            "(CEP 40830555, CNEFE). 'Jêje' e 1993, do CEAO, ficam aqui registrados como dados "
+            "anteriores à declaração da casa."),
+        "confirmado_em": "2026-12-26",
+    },
+}
+
+
+def herdar_uid_na_fusao(sobrevivente, eid_antigo, eid_absorvido):
+    """Leva o uid do registro que fica para a nova impressão e aposenta o do absorvido."""
+    if not os.path.exists(REGISTRO_UIDS):
+        return None
+    with open(REGISTRO_UIDS, encoding="utf-8") as fh:
+        reg = json.load(fh)
+    por = reg.setdefault("por_impressao", {})
+    nova = impressao_registro(sobrevivente)
+    chaves_sobre = [k for k in por if k.startswith(eid_antigo + "|")]
+    chaves_absorvido = [k for k in por if k.startswith(eid_absorvido + "|")]
+    uid = por.get(nova) or (por[chaves_sobre[0]] if chaves_sobre else None)
+    for k in chaves_sobre:
+        del por[k]
+    uids_absorvidos = [por.pop(k) for k in chaves_absorvido if k in por]
+    if uid:
+        por[nova] = uid
+        sobrevivente["properties"]["uid"] = uid
+    retirados = reg.setdefault("uids_retirados", {})
+    for u in uids_absorvidos:
+        if u and u != uid:
+            retirados[u] = {"motivo": "registro absorvido em fusão; a identidade passa a "
+                                      "pertencer ao uid do registro que ficou",
+                            "em": datetime.now(timezone.utc).date().isoformat(), "para": uid}
+    for antigo in (eid_antigo, eid_absorvido):
+        lista = reg.setdefault("aliases", {}).setdefault(antigo, [])
+        if uid and uid not in lista:
+            lista.append(uid)
+    with open(REGISTRO_UIDS, "w", encoding="utf-8") as fh:
+        json.dump(reg, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    return uid
+
+
+def aplicar_fusoes(features, auditoria):
+    """Junta os registros listados em FUSOES e registra a fusão na auditoria."""
+    indice = {f["properties"].get("entity_id"): f for f in features}
+    feitas, removidos = [], set()
+    for absorvido, fusao in FUSOES.items():
+        sobre = indice.get(fusao["em"])
+        alvo = indice.get(absorvido)
+        if sobre is None or alvo is None:
+            continue
+        p = sobre["properties"]
+        antes = {k: p.get(k) for k in fusao["campos"]}
+        antes["entity_id"] = p.get("entity_id")
+        antes["coordenada"] = list(coords(sobre)[::-1])
+        p.update(fusao["campos"])
+        if fusao.get("fontes"):
+            p["fontes"] = fusao["fontes"]
+        p["num_fontes"] = len(p.get("fontes") or [])
+        if fusao.get("coordenada"):
+            sobre["geometry"] = {"type": "Point", "coordinates": list(fusao["coordenada"])}
+        eid_antigo = p["entity_id"]
+        p["entity_id"] = entity_id(p["nome"], p["uf"])
+        uid = herdar_uid_na_fusao(sobre, eid_antigo, absorvido)
+        removidos.add(absorvido)
+        feitas.append({
+            "absorvido": {"entity_id": absorvido, "nome": alvo["properties"].get("nome"),
+                          "uid": alvo["properties"].get("uid") or None,
+                          "coordenada": list(coords(alvo)[::-1])},
+            "fica": {"entity_id": p["entity_id"], "uid": uid, "nome": p["nome"],
+                     "municipio": p.get("municipio"), "uf": p.get("uf")},
+            "antes": antes,
+            "depois": {k: p.get(k) for k in antes},
+            "motivo": fusao["motivo"],
+            "confirmado_em": fusao["confirmado_em"],
+        })
+    if removidos:
+        features = [f for f in features
+                    if f["properties"].get("entity_id") not in removidos]
+    if feitas:
+        auditoria["fusoes"] = {
+            "motivo": "Dois registros da mesma casa viram um só: o uid do registro que fica é "
+                      "preservado e o do absorvido é aposentado em data/v5/registro_ids.json.",
+            "feitas": feitas,
+        }
+    return features
+
+
+# ---------------------------------------------------------------------------
 # Identidade do registro: reparo dos ids ausentes e uid imutável
 # ---------------------------------------------------------------------------
 # `entity_id` é chave DERIVADA (sha1 de nome|uf). Duas consequências medidas em 26/12/2026:
@@ -589,7 +711,7 @@ def aplicar_uids(features, auditoria):
     """Atribui uid imutável a cada registro e persiste o registro em data/v5/registro_ids.json."""
     registro = {"esquema": ESQUEMA_UID,
                 "gerado_em": datetime.now(timezone.utc).date().isoformat(),
-                "proximo": 1, "por_impressao": {}, "aliases": {}}
+                "proximo": 1, "por_impressao": {}, "aliases": {}, "uids_retirados": {}}
     if os.path.exists(REGISTRO_UIDS):
         with open(REGISTRO_UIDS, encoding="utf-8") as fh:
             antigo = json.load(fh)
@@ -628,6 +750,7 @@ def main():
     base = reparar_colapso_mossoro(base, auditoria)
     base = mesclar_manuais(base, auditoria)
     base = aplicar_correcoes_internas(base, auditoria)
+    base = aplicar_fusoes(base, auditoria)
 
     for fonte, path in FONTES.items():
         feats = json.load(open(path, encoding="utf-8"))["features"]

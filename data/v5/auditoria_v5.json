@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-26T14:30:52+00:00",
+ "gerado_em": "2026-12-26T15:08:59+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -113,6 +113,70 @@
    "em": "2026-12-26"
   }
  ],
+ "fusoes": {
+  "motivo": "Dois registros da mesma casa viram um só: o uid do registro que fica é preservado e o do absorvido é aposentado em data/v5/registro_ids.json.",
+  "feitas": [
+   {
+    "absorvido": {
+     "entity_id": "e_3c0104c032c2_BA",
+     "nome": "Candomble Center: Ile Axe Torrunde Ajagum",
+     "uid": null,
+     "coordenada": [
+      -38.4604606,
+      -12.8362112
+     ]
+    },
+    "fica": {
+     "entity_id": "e_1805847bf782_BA",
+     "uid": "IAX-000397",
+     "nome": "Ilê Axé Torrunde Ajagum",
+     "municipio": "Salvador",
+     "uf": "BA"
+    },
+    "antes": {
+     "nome": "Ylê Axé Torrundê",
+     "nome_anterior": null,
+     "municipio": "Paripe",
+     "bairro": null,
+     "endereco": null,
+     "nacao": "Jêje",
+     "nacoes": [
+      "Jeje"
+     ],
+     "ano_fundacao": "1993",
+     "tradicao": "Candomblé",
+     "regente": "Obaluaê",
+     "instagram": null,
+     "classificacao_origem": "campo_declarado_v47",
+     "entity_id": "e_f742262673ab_BA",
+     "coordenada": [
+      -38.4730487705306,
+      -12.8478708362749
+     ]
+    },
+    "depois": {
+     "nome": "Ilê Axé Torrunde Ajagum",
+     "nome_anterior": "Ylê Axé Torrundê",
+     "municipio": "Salvador",
+     "bairro": "Paripe",
+     "endereco": "1ª Travessa do Acre, 14 — Paripe, Salvador/BA, CEP 40830-555",
+     "nacao": "Nago Vodum",
+     "nacoes": [
+      "Nago Vodum"
+     ],
+     "ano_fundacao": "1995",
+     "tradicao": "Candomblé",
+     "regente": "Jagun",
+     "instagram": "https://www.instagram.com/ileaxetorrundeajagum/",
+     "classificacao_origem": "contribuicao_casa",
+     "entity_id": "e_1805847bf782_BA",
+     "coordenada": null
+    },
+    "motivo": "Medido em 26/12/2026: os dois registros são a MESMA casa. O registro 441 do CEAO traz a liderança 'Dary José Paim Mota' e a ficha do formulário veio assinada por 'Dary Mota' como liderança; o nome do terreiro aparece nos dois ('Torrundê' / 'Torrunde Ajagum') e o bairro é Paripe nos dois. Nome, nação, ano e endereço seguem o que a casa declarou ('Nago Vodum', 1995), com 'Candomble Center' retirado do nome. O endereço do CEAO ('Rua Amapá 586 E, CEP 40440-680') não se confirma: essa rua não existe em Paripe (o CNEFE de Salvador a registra em Pituba) e o CEP não consta da base; a coordenada do CEAO cai na Av. Afrânio Peixoto, Coutos, a 1,88 km da casa. Fica a coordenada do anúncio do Google, a ~30 m da 1ª Travessa do Acre (CEP 40830555, CNEFE). 'Jêje' e 1993, do CEAO, ficam aqui registrados como dados anteriores à declaração da casa.",
+    "confirmado_em": "2026-12-26"
+   }
+  ]
+ },
  "contribuicoes": {
   "aplicadas": [
    "e_7a1d2d666e31_BA",
@@ -2439,14 +2503,14 @@
  "uids": {
   "esquema": "IAX-###### (imutável)",
   "atribuidos_agora": 0,
-  "reaproveitados": 8266,
+  "reaproveitados": 8265,
   "proximo": 8267,
   "arquivo": "data/v5/registro_ids.json"
  },
  "total": {
-  "v4_8": 8087,
+  "v4_8": 8086,
   "novos": 179,
-  "camada_v5": 8266,
+  "camada_v5": 8265,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,
