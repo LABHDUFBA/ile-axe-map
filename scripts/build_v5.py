@@ -457,58 +457,86 @@ FUSOES = {
             "municipio": "Salvador",
             "bairro": "Paripe",
             "endereco": "1ª Travessa do Acre, 14 — Paripe, Salvador/BA, CEP 40830-555",
-            "nacao": "Nago Vodum",
-            "nacoes": ["Nago Vodum"],
+            "nacao": "Nagô-Vodum",
+            "nacoes": ["Nagô-Vodum"],
+            "raiz": "Ilê Axé Omina Ijexá",
             "ano_fundacao": "1995",
             "tradicao": "Candomblé",
             "regente": "Jagun",
-            "instagram": "https://www.instagram.com/ileaxetorrundeajagum/",
+            "instagram": "https://www.instagram.com/ileaxetorrundeajagun/",
             "classificacao_origem": "contribuicao_casa",
+            "geo_status": "contribuicao_lideranca",
+            "geo_cnefe": {
+                "nivel": "ponto_de_mapa",
+                "fonte": ("link de mapa (OSM) enviado pela casa em 18/12/2026; fica 43 m do "
+                          "nº 14 da 1ª Travessa do Acre no CNEFE (CEP 40830555)"),
+                "cod_unico_endereco": None,
+            },
         },
-        "coordenada": [-38.4604606, -12.8362112],
+        "coordenada": [-38.46046060323715, -12.837044298648834],
         "fontes": ["ceao", "google", "google_places"],
         "motivo": (
             "Medido em 26/12/2026: os dois registros são a MESMA casa. O registro 441 do CEAO "
             "traz a liderança 'Dary José Paim Mota' e a ficha do formulário veio assinada por "
             "'Dary Mota' como liderança; o nome do terreiro aparece nos dois ('Torrundê' / "
-            "'Torrunde Ajagum') e o bairro é Paripe nos dois. Nome, nação, ano e endereço seguem "
-            "o que a casa declarou ('Nago Vodum', 1995), com 'Candomble Center' retirado do "
-            "nome. O endereço do CEAO ('Rua Amapá 586 E, CEP 40440-680') não se confirma: essa "
-            "rua não existe em Paripe (o CNEFE de Salvador a registra em Pituba) e o CEP não "
-            "consta da base; a coordenada do CEAO cai na Av. Afrânio Peixoto, Coutos, a 1,88 km "
-            "da casa. Fica a coordenada do anúncio do Google, a ~30 m da 1ª Travessa do Acre "
-            "(CEP 40830555, CNEFE). 'Jêje' e 1993, do CEAO, ficam aqui registrados como dados "
-            "anteriores à declaração da casa."),
+            "'Torrunde Ajagum') e o bairro é Paripe nos dois. Nome, nação, raiz, ano e endereço "
+            "seguem o que a casa declarou no formulário de 18/12/2026 (Nagô-Vodum, 1995, Ilê "
+            "Axé Omina Ijexá), com 'Candomble Center' retirado do nome por decisão do "
+            "coordenador. O endereço do CEAO ('Rua Amapá 586 E, CEP 40440-680') não se "
+            "confirma: essa rua não existe em Paripe (o CNEFE de Salvador a registra em Pituba) "
+            "e o CEP não consta da base; a coordenada do CEAO cai na Av. Afrânio Peixoto, "
+            "Coutos, a 1,88 km da casa. Fica a coordenada do link de mapa enviado pela casa, a "
+            "43 m do nº 14 da 1ª Travessa do Acre no CNEFE (CEP 40830555) e a 92 m do ponto do "
+            "anúncio do Google, que foi o usado na conferência anterior. 'Jêje' e 1993, do "
+            "CEAO, ficam aqui registrados como dados anteriores à declaração da casa."),
         "confirmado_em": "2026-12-26",
     },
 }
 
 
 def herdar_uid_na_fusao(sobrevivente, eid_antigo, eid_absorvido):
-    """Leva o uid do registro que fica para a nova impressão e aposenta o do absorvido."""
+    """Leva o uid do registro que fica para a nova impressão e aposenta o do absorvido.
+
+    O uid é buscado pela linhagem de entity_id (atual, anterior e aliases), e não pela
+    impressão, para que mudar nome, município ou coordenada não gere uid novo.
+    """
     if not os.path.exists(REGISTRO_UIDS):
         return None
     with open(REGISTRO_UIDS, encoding="utf-8") as fh:
         reg = json.load(fh)
     por = reg.setdefault("por_impressao", {})
+    aliases = reg.setdefault("aliases", {})
+    retirados = reg.setdefault("uids_retirados", {})
+    novo_eid = sobrevivente["properties"]["entity_id"]
     nova = impressao_registro(sobrevivente)
-    chaves_sobre = [k for k in por if k.startswith(eid_antigo + "|")]
-    chaves_absorvido = [k for k in por if k.startswith(eid_absorvido + "|")]
-    uid = por.get(nova) or (por[chaves_sobre[0]] if chaves_sobre else None)
-    for k in chaves_sobre:
-        del por[k]
-    uids_absorvidos = [por.pop(k) for k in chaves_absorvido if k in por]
+
+    def uids_de(eid):
+        return [por[k] for k in por if k.split("|", 1)[0] == eid]
+
+    def primeiro(*listas):
+        for lista in listas:
+            for u in lista:
+                if u:
+                    return u
+        return None
+
+    uid = primeiro([por.get(nova)], uids_de(eid_antigo), aliases.get(eid_antigo, []),
+                   uids_de(novo_eid), aliases.get(novo_eid, []))
+    absorvidos = set(uids_de(eid_absorvido)) | set(aliases.get(eid_absorvido, []))
+    absorvidos.discard(uid)
+
+    for eid in (eid_antigo, novo_eid, eid_absorvido):
+        for k in [k for k in por if k.split("|", 1)[0] == eid]:
+            del por[k]
     if uid:
         por[nova] = uid
         sobrevivente["properties"]["uid"] = uid
-    retirados = reg.setdefault("uids_retirados", {})
-    for u in uids_absorvidos:
-        if u and u != uid:
-            retirados[u] = {"motivo": "registro absorvido em fusão; a identidade passa a "
-                                      "pertencer ao uid do registro que ficou",
-                            "em": datetime.now(timezone.utc).date().isoformat(), "para": uid}
-    for antigo in (eid_antigo, eid_absorvido):
-        lista = reg.setdefault("aliases", {}).setdefault(antigo, [])
+    for u in sorted(absorvidos):
+        retirados[u] = {"motivo": "registro absorvido em fusão; a identidade passa a "
+                                  "pertencer ao uid do registro que ficou",
+                        "em": datetime.now(timezone.utc).date().isoformat(), "para": uid}
+    for eid in (eid_antigo, eid_absorvido, novo_eid):
+        lista = aliases.setdefault(eid, [])
         if uid and uid not in lista:
             lista.append(uid)
     with open(REGISTRO_UIDS, "w", encoding="utf-8") as fh:
