@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-26T14:17:41+00:00",
+ "gerado_em": "2026-12-26T14:30:52+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -189,6 +189,2259 @@
    "e_0a6b0cd06f10_BA"
   ],
   "entity_id_ausente": []
+ },
+ "reparo_identidade": {
+  "motivo": "Registros herdados da base v4.1/v4.8 sem entity_id (a função candidate_feature() de scripts/build_v4_1_candidate.py não gravava o campo). A UF que faltava foi medida na coordenada do próprio registro (Nominatim, 26/12/2026, cache em data/v5/uf_por_coordenada.json); o id segue o mesmo esquema do resto da base. Nenhuma coordenada mudou.",
+  "corrigidos": 163,
+  "sem_uf_por_coordenada": [],
+  "registros": [
+   {
+    "entity_id": "e_58c9ef26ada6_ES",
+    "nome": "kimbanda umbanda candomblé",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "ES",
+     "entity_id": "e_58c9ef26ada6_ES"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_4eb50020bc79_PR",
+    "nome": "ile ogun Candomblé",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_4eb50020bc79_PR"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5703ba8138c9_PR",
+    "nome": "Candomblé",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_5703ba8138c9_PR"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_972477b7aa48_PB",
+    "nome": "terreiro de candomble de Ialorixa Gorete",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PB",
+     "entity_id": "e_972477b7aa48_PB"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8befabc01ace_SP",
+    "nome": "Terreiro de Umbanda Ogum Guerreiro e Katina da Silva",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_8befabc01ace_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f5ad3a37a39c_SP",
+    "nome": "Templo de Umbanda Ogum Mege",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_f5ad3a37a39c_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_1bf33ce950a9_SP",
+    "nome": "Nucleo de Umbanda Sagrada Flecha Dourada",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_1bf33ce950a9_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8a9dc6173496_BA",
+    "nome": "Tenda de Umbanda Paz e Amor",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "BA",
+     "entity_id": "e_8a9dc6173496_BA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_08f19f79eedf_RJ",
+    "nome": "Templo de Umbanda A Caminho da Paz",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_08f19f79eedf_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_79f7e756cf4d_SP",
+    "nome": "Tenda da Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_79f7e756cf4d_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5a7c809f06ec_SP",
+    "nome": "Terreiro de Umbanda Cosme,Damião e Doum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_5a7c809f06ec_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_7828e0e657a8_PR",
+    "nome": "Instituto das Almas - Terreiro de Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_7828e0e657a8_PR"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5d083a1efd5f_MA",
+    "nome": "Terreiro de Umbanda Chichico Fao",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_5d083a1efd5f_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_68a3908c6464_RJ",
+    "nome": "Casa Branca das Almas - Centro de Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_68a3908c6464_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_52d88d8d6c99_SP",
+    "nome": "Templo de Umbanda Caboclo Treme Terra",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_52d88d8d6c99_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f9dfde7aca9b_DF",
+    "nome": "Centro Espírita de Umbanda Cabocla Jurema Indaia",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_f9dfde7aca9b_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a58e6e30b094_DF",
+    "nome": "Centro de Umbanda Cavaleiros de Ogum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_a58e6e30b094_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_fa92ad508571_DF",
+    "nome": "Tenda Espírita de Umbanda Casa do Caçador",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_fa92ad508571_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_02700c9d1a71_SP",
+    "nome": "Templo Espiritual da Umbanda Cao Xango",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_02700c9d1a71_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_234f813f76e5_DF",
+    "nome": "Casa Luz de Yorimá de Umbanda iniciática",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_234f813f76e5_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_798ee2976f60_DF",
+    "nome": "Tenda de Umbanda Nossa Senhora das Graças TUNGRA",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_798ee2976f60_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_d36913249294_SP",
+    "nome": "Tenda de Umbanda Zé do Coco",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_d36913249294_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_abc0afc28f6e_CE",
+    "nome": "AEUCO - Associação Espírita de Umbanda Casa de Omulú",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_abc0afc28f6e_CE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a70d46f67b5a_SP",
+    "nome": "Templo de Umbanda Cacique da Mata Virgem",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_a70d46f67b5a_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_597e9c23fa80_SP",
+    "nome": "Tenda de Umbanda Caboclo Samambaia e Vó Joana",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_597e9c23fa80_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_ff8c37b0a21a_SP",
+    "nome": "Santuário Nacional da Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_ff8c37b0a21a_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_31d55c9bfbfc_CE",
+    "nome": "Tenda de Umbanda Império da Oxum e Jurema",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_31d55c9bfbfc_CE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_aec71842e153_PR",
+    "nome": "Centro de Umbanda Congá da Tia Maria Mineira",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_aec71842e153_PR"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_eda4a258fde4_BA",
+    "nome": "Templo de Umbanda Guerreiros de Ogum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "BA",
+     "entity_id": "e_eda4a258fde4_BA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_353e8b0aead0_SP",
+    "nome": "Tenda de Umbanda Boiadeiro Camarada e Exu Sete Porteiras",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_353e8b0aead0_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_ab96d6dbbc88_MG",
+    "nome": "Templo Anjo Ismael - Centro de Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_ab96d6dbbc88_MG"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f2a38cf2cadb_RS",
+    "nome": "Casa de Umbanda Ogum da Lua",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_f2a38cf2cadb_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a0c840b9edfa_RS",
+    "nome": "Centro Espírita de Umbanda Ylê Cabocla Iara Mãe Sandra",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_a0c840b9edfa_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_7ea17b91cc6f_RS",
+    "nome": "Tenda de Umbanda Cacique Guerreiro das Montanhas",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_7ea17b91cc6f_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5421573d0fcd_RS",
+    "nome": "Centro Espírita de Umbanda (CEU) João Batista",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_5421573d0fcd_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8249504f2482_RS",
+    "nome": "Sociedade Espírita de Umbanda Unidos pela Fraternidade",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_8249504f2482_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_be2ef07d125f_RS",
+    "nome": "Centro Espírita Sete Falanges de Umbanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_be2ef07d125f_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5e3f5decc986_MG",
+    "nome": "Terreiro de Umbanda Seara Familiar Pai Matheus de Aruanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_5e3f5decc986_MG"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_eca5e1d28935_SP",
+    "nome": "Tenda de Umbanda Mamãe Oxum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_eca5e1d28935_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8d0c1023ec98_SP",
+    "nome": "Templo de Umbanda Cabocla Tupyara",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_8d0c1023ec98_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_3ff55730a01f_SC",
+    "nome": "Templo Umbanda Jurema",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_3ff55730a01f_SC"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_1e1c368564bf_SP",
+    "nome": "Templo de Umbanda Caboclo Flecheiro",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_1e1c368564bf_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_6193712cbeee_GO",
+    "nome": "Terreiro de Umbanda Senhor meia Noite",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "GO",
+     "entity_id": "e_6193712cbeee_GO"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_15a4344146fc_GO",
+    "nome": "Terreiro de Umbanda Luz de Oxalá",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "GO",
+     "entity_id": "e_15a4344146fc_GO"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_eaa813544ecb_RJ",
+    "nome": "Terreiro de Umbanda Vovó Maria Redonda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_eaa813544ecb_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_7436bc24fa97_SP",
+    "nome": "Templo de Umbanda Vovó Catarina , Mamãe Oxum e Sr. Oxossi",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_7436bc24fa97_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_6aec2c810adf_SP",
+    "nome": "Casa de Umbanda Vó Maria do Rosário",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_6aec2c810adf_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_db930345df18_DF",
+    "nome": "Tenda de Umbanda Pai Omulú",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_db930345df18_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_9f35cf3c7f11_PA",
+    "nome": "Terreiro de Mina e Nagô Axé Odoiam",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PA",
+     "entity_id": "e_9f35cf3c7f11_PA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_c6448146a11e_MA",
+    "nome": "Terreiro de Mina Santa Rosa de Lima",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_c6448146a11e_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_e185c2def689_SP",
+    "nome": "Terreiro",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_e185c2def689_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_3edf16a148ee_CE",
+    "nome": "Terreiro da Mestra Margarida",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_3edf16a148ee_CE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_0f2866a337f8_RJ",
+    "nome": "Terreiro de Mãe Kriolla",
+    "antes": {
+     "uf": "Rio de Janeiro",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_0f2866a337f8_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f94611474587_MA",
+    "nome": "Terreiro de Mina Casa de Nagô",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_f94611474587_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_519251909c76_MA",
+    "nome": "Terreiro de Mamãe Oxum e Pai Oxála",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_519251909c76_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_cdcf5213896f_BA",
+    "nome": "Terreiro São Jorge Filho da Gomeia",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "BA",
+     "entity_id": "e_cdcf5213896f_BA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_16eccf99dcfe_MA",
+    "nome": "Ylê Ashé Yemowá Abê - Terreiro de Mina Iemanjá",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_16eccf99dcfe_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_cb1e92c77d1b_BA",
+    "nome": "Terreiro de Måe Lina",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "BA",
+     "entity_id": "e_cb1e92c77d1b_BA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_0c1264884b34_RJ",
+    "nome": "terreiro oba labi",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_0c1264884b34_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f6c98867e5c7_MA",
+    "nome": "Terreiro de Mina de Encantaria Estrela do Oriente",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_f6c98867e5c7_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_daf3956d87fc_MA",
+    "nome": "Terreiro de Mina Jardim de Encantaria",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_daf3956d87fc_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5b110cead27a_RJ",
+    "nome": "Centro Ile Axe Omim Adê",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_5b110cead27a_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_f43bedc607ec_DF",
+    "nome": "Centro Espírita Gentil Guerreiro Ilê Axé Ogum Toperinam Oya Togum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_f43bedc607ec_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_324f066cf1c4_DF",
+    "nome": "Ilê Axé Oxum Apará e Vovó Justina de Aruanda/Casa de Mãe Creusa",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_324f066cf1c4_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_4616c884c0a9_DF",
+    "nome": "Ilê Axé Xangô Baru Oyá Popô",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_4616c884c0a9_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_427bd3a23e78_GO",
+    "nome": "Ilê Axé Ti Oyá",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "GO",
+     "entity_id": "e_427bd3a23e78_GO"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_296c19d0cf07_PR",
+    "nome": "Ilê Axé Igbá Asenró",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_296c19d0cf07_PR"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5a0831f94d01_RJ",
+    "nome": "Ilê Axé Omo Ogodô",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_5a0831f94d01_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_190ccd27cdbd_DF",
+    "nome": "ILÊ AXÉ OSUN GBAMYN",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_190ccd27cdbd_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_7cfc038d782b_MA",
+    "nome": "Ilê Axé Obá Ãra",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MA",
+     "entity_id": "e_7cfc038d782b_MA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_64f1cd6b9018_SE",
+    "nome": "Ilê Axé Mojollocy",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SE",
+     "entity_id": "e_64f1cd6b9018_SE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_66e726caa4db_PE",
+    "nome": "Ilê Axe Força das Aguas",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PE",
+     "entity_id": "e_66e726caa4db_PE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a15704f8dc78_SP",
+    "nome": "Ile Axe Lomin Eja",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_a15704f8dc78_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5f9be85616c7_SP",
+    "nome": "Consultório Espiritual Babalorixa Pai Antônio Espirita",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_5f9be85616c7_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_1f16f1210556_DF",
+    "nome": "Casa espiritualista mestres da jurema sagrada \" Cabana de Nego Gérson”",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_1f16f1210556_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_53daa45e3140_RJ",
+    "nome": "Centro Espiritual Maria Padilha",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_53daa45e3140_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_15006cc9730c_RJ",
+    "nome": "Fraternidade Eclética",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_15006cc9730c_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_40d5467605de_SP",
+    "nome": "Rungpane Vodun Izo Kwe Ceja Soboadan",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_40d5467605de_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_afd51d125561_SC",
+    "nome": "Casa Cardozo",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_afd51d125561_SC"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_47a7cbaf7128_DF",
+    "nome": "Seara Centro Espírita",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_47a7cbaf7128_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_3024250bc87e_DF",
+    "nome": "Tenda Espírita São Jerônimo",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_3024250bc87e_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_4105d18172d7_SP",
+    "nome": "Hunkpame Badé Korodjé",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_4105d18172d7_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_4746f6761305_DF",
+    "nome": "Cabana Dos Pretos Velhos",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_4746f6761305_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_97cbbcbaabb4_DF",
+    "nome": "GEANSG",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_97cbbcbaabb4_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_0d8083a90ac7_DF",
+    "nome": "Templo Xangô Quatro Luas",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_0d8083a90ac7_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_e194d5257ab3_DF",
+    "nome": "Centro Espírita Caboclo Serra Negra",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "DF",
+     "entity_id": "e_e194d5257ab3_DF"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_bd1846a6dde8_MG",
+    "nome": "Ilê Asé Alaketu Oyá Idá Inã",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_bd1846a6dde8_MG"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_bec942fc5b77_RS",
+    "nome": "Casa Africana Reino Ogum Malé",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_bec942fc5b77_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_84f117ae8bb4_SP",
+    "nome": "Ilê Asé Oya Carimbure",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_84f117ae8bb4_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_fe263e467247_RJ",
+    "nome": "Axé Santo Elias",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_fe263e467247_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_6a5ff2823049_MG",
+    "nome": "ALDA - A Luz de Aruanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_6a5ff2823049_MG"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_3745d9b0101c_SC",
+    "nome": "Templo de Axé Mãe Oxum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_3745d9b0101c_SC"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_ace5184537bd_RJ",
+    "nome": "Ilê Asé Kafum d'Omi",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_ace5184537bd_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_54de8d4fb31e_RJ",
+    "nome": "Ilê asé Togun Alà / Tenda Espiríta Nossa Senhora da Conceição",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_54de8d4fb31e_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_4d2811954203_BA",
+    "nome": "Templo de Caridade Umbandista Oxê de Xangô",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "BA",
+     "entity_id": "e_4d2811954203_BA"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a21095bd4392_PB",
+    "nome": "Campos Verdejantes",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PB",
+     "entity_id": "e_a21095bd4392_PB"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_e2d673b93f2b_RS",
+    "nome": "Salão Iemanjá",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_e2d673b93f2b_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_d6aec9e583f6_RS",
+    "nome": "Centro Africano São Jorge Guerreiro",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_d6aec9e583f6_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_5bc4130cda14_RS",
+    "nome": "Kabala de Pomba Gira Cigana das Almas",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_5bc4130cda14_RS"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_16873064fa83_SP",
+    "nome": "Axé Ilé Obá",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_16873064fa83_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_cd03758cafe9_ES",
+    "nome": "Pai Renato",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "ES",
+     "entity_id": "e_cd03758cafe9_ES"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_ca20e4bcc68f_ES",
+    "nome": "Casa de Caridade Vovó Maria das Dores da Calunga",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "ES",
+     "entity_id": "e_ca20e4bcc68f_ES"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_91f75fd1ebd1_MG",
+    "nome": "Igreja Espírita Umbandista São Jorge",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_91f75fd1ebd1_MG"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8e64e1462776_RJ",
+    "nome": "Centro Espírita Jesus Nazaré",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_8e64e1462776_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_6497b4729c25_CE",
+    "nome": "Cabana de Oxóssi",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_6497b4729c25_CE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_dd45d9454c5c_RJ",
+    "nome": "Templo Espiritualista Aruanda",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_dd45d9454c5c_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_a790ff4ad46c_RJ",
+    "nome": "Casa de Caridade Maria de Nazareth",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_a790ff4ad46c_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_8b14f630c407_RJ",
+    "nome": "Tenda Umbandista Caboclo Cobra Coral",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_8b14f630c407_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_abb831462788_SE",
+    "nome": "Abassá Axé Ilê Gonjanirêjí",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SE",
+     "entity_id": "e_abb831462788_SE"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_ad51ced2f154_SP",
+    "nome": "Ilê Ase Ifa Gbemiga Ajagunam Olá fadaká",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_ad51ced2f154_SP"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_eae962fd7831_RJ",
+    "nome": "tenda espirita cabloco arranca toco",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_eae962fd7831_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_b4ce25fc3364_RJ",
+    "nome": "Tenda Espirita Ogum Beira Mar",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_b4ce25fc3364_RJ"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_9cace7e610fd_SC",
+    "nome": "Tenda Espírita Mamãe Oxum",
+    "antes": {
+     "uf": "",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_9cace7e610fd_SC"
+    },
+    "fonte": "OpenStreetMap"
+   },
+   {
+    "entity_id": "e_7be2a4af395e_SP",
+    "nome": "TEMPLO DE UMBANDA FILHOS DAS AGUAS",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_7be2a4af395e_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_22b0700dcb5f_PR",
+    "nome": "CASA DE UMBANDA CORRENTE DE AKUAN",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_22b0700dcb5f_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_d85bd6cd8f07_RJ",
+    "nome": "TERREIRO DE UMBANDA SAO COSME E SAO DAMIAO",
+    "antes": {
+     "uf": "RJ",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_d85bd6cd8f07_RJ"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_a6b6afe649bb_SP",
+    "nome": "TERREIRO NZO KIMBANDA NGUZO KILUANJI",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_a6b6afe649bb_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_977b9adae589_MG",
+    "nome": "ILE AXE D'OGUM E QUIMBANDA",
+    "antes": {
+     "uf": "MG",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_977b9adae589_MG"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_d102845e8f62_RJ",
+    "nome": "TEMPLO RELIGIOSO DE MAGIA CIGANA PODEROSA MAGIA MAMI MAMMIORI E DE UMBANDA CIGANA",
+    "antes": {
+     "uf": "RJ",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_d102845e8f62_RJ"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_3af77213b157_SC",
+    "nome": "TEMPLO DE UMBANDA GUERREIROS DE ARUANDA",
+    "antes": {
+     "uf": "SC",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_3af77213b157_SC"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_005dd1a1480d_PR",
+    "nome": "TERREIRO DE UMBANDA MACHADINHO DE OURO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_005dd1a1480d_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_9a3007f5c1dc_PR",
+    "nome": "TERREIRO DE UMBANDA SENHORA DOS VENTOS E REI DAS MATAS",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_9a3007f5c1dc_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_079ef684012e_PA",
+    "nome": "ASSOCIACAO ORDEM PACHAKUTY DE UMBANDA CRISTA- OPUC",
+    "antes": {
+     "uf": "PA",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PA",
+     "entity_id": "e_079ef684012e_PA"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_7155899b88bf_RS",
+    "nome": "TEMPLO DE UMBANDA QUIMBANDA E NACAO AFRICANA OGUM SETE ESPADAS E EXU DA MEIA NOITE",
+    "antes": {
+     "uf": "RS",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RS",
+     "entity_id": "e_7155899b88bf_RS"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_d66cee3ebf03_SP",
+    "nome": "TEMPLO DE UMBANDA VOVO CATARINA DO CONGO",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_d66cee3ebf03_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_725b54d417a0_PR",
+    "nome": "TENDA DE UMBANDA PAI ERNESTO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_725b54d417a0_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_a25da41373b1_SP",
+    "nome": "TERREIRO DE UMBANDA SAGRADA VOVO BENTINHA DO CONGA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_a25da41373b1_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_e71e3b2ea706_SP",
+    "nome": "TEMPLO DE UMBANDA INDIO BROGOTA E PAGE OLHO DE AGUIA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_e71e3b2ea706_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_3ba752aeebad_PR",
+    "nome": "TENDA DE UMBANDA LIBERDADE, AMOR E RESPEITO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_3ba752aeebad_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_b7482ef804f3_PR",
+    "nome": "ASSOCIACAO ESPIRITUALISTA TERREIRO DE UMBANDA GUERREIROS DO VENTO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_b7482ef804f3_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_0933e9beafd6_SP",
+    "nome": "LANCHONETE, CAFE E BAR TERREIRO DO PASSO LTDA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_0933e9beafd6_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_61d8fc8f9d3c_SP",
+    "nome": "INSTITUTO DE UMBANDA SAGRADA CASA DA LUZ",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_61d8fc8f9d3c_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_6ef9c2e6c743_SC",
+    "nome": "TERREIRO DE UMBANDA CASA DE TODOS",
+    "antes": {
+     "uf": "SC",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_6ef9c2e6c743_SC"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_6c1b42b04ab8_PR",
+    "nome": "TENDA DE UMBANDA CAMINHOS DE ARUANDA - TUCA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_6c1b42b04ab8_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_c46a24958433_SP",
+    "nome": "TENDA DE UMBANDA RAIOS DE OYA, FILHOS DE SULTAO DAS MATAS",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_c46a24958433_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_a89440e72099_PR",
+    "nome": "CENTRO DE UMBANDA SETE LINHAS",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_a89440e72099_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_0edcba4d534d_SP",
+    "nome": "L.R. TERREIRO LTDA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_0edcba4d534d_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_bb6b88bcc22c_PR",
+    "nome": "TERREIRO DE UMBANDA FILHOS DO FOGO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_bb6b88bcc22c_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_2326cbc03619_SP",
+    "nome": "TERREIRO DE UMBANDA LUZ DOS MENSAGEIROS",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_2326cbc03619_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_df812bd9fdf7_SC",
+    "nome": "TEMPLO DE UMBANDA, QUIMBANDA E ESIN ORISA IBILE - GUARDIOES DA NOITE",
+    "antes": {
+     "uf": "SC",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_df812bd9fdf7_SC"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_85441e771cab_RJ",
+    "nome": "CEUEDA CENTRO ESPIRITA DE UMBANDA ENCONTRO DAS ALMAS",
+    "antes": {
+     "uf": "RJ",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "RJ",
+     "entity_id": "e_85441e771cab_RJ"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_77fcff706067_PR",
+    "nome": "TENDA DE UMBANDA CABOCLO JUNCO VERDE",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_77fcff706067_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_8a4ab80b5aa5_PR",
+    "nome": "TERREIRO DAS MARIAS",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_8a4ab80b5aa5_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_f962c66dad8d_SC",
+    "nome": "CENTRO DE UMBANDA CABOCLO 7 ESTRELAS",
+    "antes": {
+     "uf": "SC",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_f962c66dad8d_SC"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_1275440a5484_MG",
+    "nome": "CASA DE UMBANDA ZE PELINTRA",
+    "antes": {
+     "uf": "MG",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_1275440a5484_MG"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_677def0bc0b8_SP",
+    "nome": "TEMPLO ESCOLA TENDA DE UMBANDA ROSARIO DA MATA SANTA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_677def0bc0b8_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_11b6508d0edb_SP",
+    "nome": "COLEGIO DE UMBANDA SAGRADA PENA BRANCA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_11b6508d0edb_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_ad60a3cdaab9_CE",
+    "nome": "CENTRO UMBANDA",
+    "antes": {
+     "uf": "CE",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_ad60a3cdaab9_CE"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_b43aeb4ef089_PR",
+    "nome": "TUMP - TENDA DE UMBANDA MACAIA DO PENA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_b43aeb4ef089_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_63277036891e_PR",
+    "nome": "TERREIRO DE UMBANDA PAI SEBASTIAO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_63277036891e_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_c55b19a80af6_SP",
+    "nome": "TENDA DE UMBANDA MAMAE OXUM E CABOCLO FLECHEIRO",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_c55b19a80af6_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_1128a1b53ffe_PR",
+    "nome": "TERREIRO CABLOCO PEDRA PRETA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_1128a1b53ffe_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_e6d72bdfb6ac_SP",
+    "nome": "TEMPLO DE UMBANDA PAI JOAO DA CARIDADE E CIGANA MAGDALENA",
+    "antes": {
+     "uf": "SP",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SP",
+     "entity_id": "e_e6d72bdfb6ac_SP"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_8699f178ec80_MG",
+    "nome": "TENDA DE PRETO VELHO LUZ DE ARUANDA PAI JOAQUIM DE ARUANDA UMBANDA",
+    "antes": {
+     "uf": "MG",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_8699f178ec80_MG"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_362b5433a6c8_MG",
+    "nome": "ASSOCIACAO SOCIO-CULTURAL NZO MONA JINDANJI",
+    "antes": {
+     "uf": "MG",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "MG",
+     "entity_id": "e_362b5433a6c8_MG"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_11a9934a158c_PR",
+    "nome": "TERREIRO DE UMBANDA ALDEIA DE CABOCLO",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_11a9934a158c_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_b0d8742e6709_SC",
+    "nome": "CASA DE UMBANDA OGUM BEIRA MAR",
+    "antes": {
+     "uf": "SC",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "SC",
+     "entity_id": "e_b0d8742e6709_SC"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_5005870cac9e_CE",
+    "nome": "INSTITUTO CCPJ DE ESTUDOS PESQUISAS E PRATICAS DE UMBANDA KIMBANDA E JUREMA SAGRADA",
+    "antes": {
+     "uf": "CE",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "CE",
+     "entity_id": "e_5005870cac9e_CE"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_a8dff05212c2_PR",
+    "nome": "TEMPLO RELIGIOSO TERREIRO DE UMBANDA DA CABOCLA JANAINA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_a8dff05212c2_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_b37241b7ee7f_PR",
+    "nome": "ASSOCIACAO IZOLINA DE LIMA GRUBER DE ESTUDOS E PRATICAS ESPIRITUAIS DE UMBANDA E CANDOMBLE - A.I.L.G.",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_b37241b7ee7f_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_ea07003a0ac3_PR",
+    "nome": "TERREIRO DE UMBANDA TIA SERAFINA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_ea07003a0ac3_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_43686c931e8f_PR",
+    "nome": "TERREIRO DE UMBANDA TIO TONINHO DE ARUANDA",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_43686c931e8f_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   },
+   {
+    "entity_id": "e_66c9d8686f8a_PR",
+    "nome": "TENDA DE UMBANDA GUERREIROS DE OXALA NO REINO DOS CAVEIRAS",
+    "antes": {
+     "uf": "PR",
+     "entity_id": null
+    },
+    "depois": {
+     "uf": "PR",
+     "entity_id": "e_66c9d8686f8a_PR"
+    },
+    "fonte": "CNPJ/Receita Federal"
+   }
+  ]
+ },
+ "nomes_suspeitos": [
+  {
+   "entity_id": "e_ec5a682f8776_BA",
+   "nome": "Umbanda",
+   "municipio": "Jardim Nova Esperança",
+   "uf": "BA",
+   "fonte": "v2_validado",
+   "motivo": "O campo 'nome' traz apenas vocabulário de tradição, não o nome de uma casa. Renomear exige a fonte (o registro da própria casa), não medição; fica sinalizado e sem alteração."
+  },
+  {
+   "entity_id": "e_ec5a682f8776_BA",
+   "nome": "Umbanda",
+   "municipio": "Castelo Branco",
+   "uf": "BA",
+   "fonte": "v2_validado",
+   "motivo": "O campo 'nome' traz apenas vocabulário de tradição, não o nome de uma casa. Renomear exige a fonte (o registro da própria casa), não medição; fica sinalizado e sem alteração."
+  },
+  {
+   "entity_id": "e_58c9ef26ada6_ES",
+   "nome": "kimbanda umbanda candomblé",
+   "municipio": "",
+   "uf": "ES",
+   "fonte": "OpenStreetMap",
+   "motivo": "O campo 'nome' traz apenas vocabulário de tradição, não o nome de uma casa. Renomear exige a fonte (o registro da própria casa), não medição; fica sinalizado e sem alteração."
+  },
+  {
+   "entity_id": "e_5703ba8138c9_PR",
+   "nome": "Candomblé",
+   "municipio": "",
+   "uf": "PR",
+   "fonte": "OpenStreetMap",
+   "motivo": "O campo 'nome' traz apenas vocabulário de tradição, não o nome de uma casa. Renomear exige a fonte (o registro da própria casa), não medição; fica sinalizado e sem alteração."
+  }
+ ],
+ "entity_id_compartilhado": {
+  "nota": "entity_id é hash de nome|uf: homônimos e nomes genéricos ('Não informado') compartilham id. Não é o identificador externo do registro — para isso existe o uid (IAX-######).",
+  "ids_repetidos": 188,
+  "registros_afetados": 1183,
+  "piores": [
+   {
+    "entity_id": "e_5f460de11578_SP",
+    "registros": 398
+   },
+   {
+    "entity_id": "e_5f460de11578_RS",
+    "registros": 86
+   },
+   {
+    "entity_id": "e_5f460de11578_RJ",
+    "registros": 59
+   },
+   {
+    "entity_id": "e_5f460de11578_MG",
+    "registros": 48
+   },
+   {
+    "entity_id": "e_3cf3c606e061_BA",
+    "registros": 38
+   }
+  ]
+ },
+ "sem_uf": {
+  "total": 232,
+  "nomes": [
+   "ILOYANY",
+   "TENDA DE UMBANDA LUZ DE ARUANDA",
+   "CENTRO AFRO-BRASILEIRO ILE DE OGUM E IANSA",
+   "TENDA DE UMBANDA CACIQUE CASCAVEL E OGUM BEIRA MAR",
+   "ILE-AXE-OMI-OXUM-OXOGBO",
+   "ASSOCIACAO AFRO UMBANDISTA INHACA DA PEDREIRA",
+   "CCAB",
+   "TERREIRO MORADA DE IEMANJA",
+   "Agrupamento de Umbanda  Estrela Azul Choupana do Caboclo Cobra Coral",
+   "Casa de Nossa Senhora do Perpétuo Socorro",
+   "Casa de Oração Vó Catarina",
+   "Casa Nagô Oxum Mirim",
+   "Centro Cabocla Rosa Maria",
+   "Centro Cacique Cobral Coral",
+   "Centro de Quimbanda Rainha das Rainhas e Exu Tiriri",
+   "Centro de Umbanda José Esplandim",
+   "Centro de Umbanda Nossa Senhora do Carmo",
+   "Centro de Umbanda Ogum Beira Mar e Iemanjá",
+   "Centro de Umbanda Rainha das Flores",
+   "Centro Espírita Afro Umbandista Rei dos Índios",
+   "Centro Espírita Cabocla Jacira",
+   "Centro Espírita Cabocla Jacira",
+   "Centro Espírita Cabocla Jandira",
+   "Centro Espírita Cabocla Jupiara",
+   "Centro Espírita Caboclo  Jupiracy",
+   "Centro Espírita Caboclo Rio Negro",
+   "Centro Espírita Caboclo Sete Liras do Mar",
+   "Centro Espírita de Angola Abassá de Oyá",
+   "Centro Espírita de Umbanda Caboclo Malunguinho",
+   "Centro Espírita de Umbanda Caboclo Oxóssi",
+   "Centro Espírita de Umbanda Mestre Aroeira",
+   "Centro Espírita de Umbanda Terreiro Santa Bárbara",
+   "Centro Espírita Mestre João",
+   "Centro Espírita Nossa Senhora da Conceição",
+   "Centro Espírita Nossa Senhora do Rosário",
+   "Centro Espírita Ogum Naruê",
+   "Centro Espírita Pai Francisco de Aruanda",
+   "Centro Espírita Pai Manuel de Aruanda",
+   "Centro Espírita Senhora do Mar",
+   "Chão de Força José Pilintra",
+   "Floresta de Caboclo João da Mata e Cabocla Herondina",
+   "Fundere Ny Vodum Ajunssum Jiassu",
+   "Ilê Ase Ogunte Tundesy",
+   "Ilê Asé Omo Odé Igbo",
+   "Ilè Àse Sango Baru",
+   "Ilê Axé Africano de Oxum Azeri",
+   "Ilê Axé D' Ogum",
+   "Ilê Axé Danladeji",
+   "Ilê Axé de Xangô",
+   "Ilê Axé Frekuem Opará"
+  ]
+ },
+ "sem_entity_id": {
+  "total": 0,
+  "nomes": []
+ },
+ "uids": {
+  "esquema": "IAX-###### (imutável)",
+  "atribuidos_agora": 0,
+  "reaproveitados": 8266,
+  "proximo": 8267,
+  "arquivo": "data/v5/registro_ids.json"
  },
  "total": {
   "v4_8": 8087,

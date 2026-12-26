@@ -440,6 +440,186 @@ def aplicar_correcoes_internas(base, auditoria):
     return base
 
 
+# ---------------------------------------------------------------------------
+# Identidade do registro: reparo dos ids ausentes e uid imutável
+# ---------------------------------------------------------------------------
+# `entity_id` é chave DERIVADA (sha1 de nome|uf). Duas consequências medidas em 26/12/2026:
+# muda quando o nome ou a UF são corrigidos, e não é única — homônimos e nomes genéricos
+# compartilham id ("Não informado" reúne 398 registros de SP sob o mesmo entity_id; 188 ids
+# são compartilhados por 1.183 registros). Por isso ele não serve como identificador externo.
+# O `uid` (IAX-000001) é atribuído uma vez, nunca reatribuído e nunca reaproveitado; fica em
+# data/v5/registro_ids.json e é o que pode ser citado em link, ficha e pedido de retirada.
+
+UFS_POR_NOME = {
+    "acre": "AC", "alagoas": "AL", "amapa": "AP", "amazonas": "AM", "bahia": "BA",
+    "ceara": "CE", "distrito federal": "DF", "espirito santo": "ES", "goias": "GO",
+    "maranhao": "MA", "mato grosso": "MT", "mato grosso do sul": "MS", "minas gerais": "MG",
+    "para": "PA", "paraiba": "PB", "parana": "PR", "pernambuco": "PE", "piaui": "PI",
+    "rio de janeiro": "RJ", "rio grande do norte": "RN", "rio grande do sul": "RS",
+    "rondonia": "RO", "roraima": "RR", "santa catarina": "SC", "sao paulo": "SP",
+    "sergipe": "SE", "tocantins": "TO",
+}
+UFS_SIGLAS = set(UFS_POR_NOME.values())
+CACHE_UF = os.path.join(OUT_DIR, "uf_por_coordenada.json")
+REGISTRO_UIDS = os.path.join(OUT_DIR, "registro_ids.json")
+ESQUEMA_UID = (
+    "uid imutável no formato IAX-######: atribuído uma vez por registro, nunca reatribuído "
+    "nem reaproveitado. `entity_id` é chave derivada de nome+uf, não única e sujeita a mudar "
+    "quando o nome é corrigido; para renomear sem perder identidade use "
+    "scripts/identidade.py migrar <entity_id_antigo> <nome_novo> <uf>."
+)
+PALAVRAS_TRADICAO = {"candomble", "umbanda", "kimbanda", "quimbanda", "macumba", "batuque",
+                     "nacao", "tradicao", "religiao"}
+
+
+def normalizar_uf(valor):
+    """Sigla de UF a partir de sigla, nome do estado ou código ISO ('BR-SP'); '' se não der."""
+    v = (valor or "").strip()
+    if not v:
+        return ""
+    if v.upper() in UFS_SIGLAS:
+        return v.upper()
+    if v.upper().startswith("BR-") and v.upper()[3:] in UFS_SIGLAS:
+        return v.upper()[3:]
+    return UFS_POR_NOME.get(norm(v), "")
+
+
+def reparar_identidade(features, auditoria):
+    """Completa uf e entity_id dos registros herdados sem id, sem tocar em mais nada.
+
+    A UF vem, nesta ordem: do próprio campo (sigla ou nome do estado) e, quando vazio, da
+    medição da coordenada em data/v5/uf_por_coordenada.json (Nominatim, 26/12/2026). O id é o
+    mesmo esquema do resto da base — hash de nome|uf — e não substitui o uid.
+
+    Registros com id terminado em `_XX` (232 da Receita Federal, geocode não resolvido) NÃO
+    recebem UF por coordenada: o ponto é aproximado e inventaria uma UF que a fonte não tem.
+    """
+    cache = {}
+    if os.path.exists(CACHE_UF):
+        with open(CACHE_UF, encoding="utf-8") as fh:
+            cache = json.load(fh)
+    corrigidos, sem_uf_por_coordenada = [], []
+    for f in features:
+        p = f.get("properties") or {}
+        antes_uf, antes_id = p.get("uf"), p.get("entity_id")
+        placeholder = str(antes_id or "").endswith("_XX")
+        uf = normalizar_uf(antes_uf)
+        if not uf and not placeholder:
+            t = coords(f)
+            if t and cache:
+                achado = cache.get(f"{t[0]:.6f},{t[1]:.6f}") or {}
+                uf = normalizar_uf(achado.get("uf_sigla"))
+                if not uf:
+                    sem_uf_por_coordenada.append(p.get("nome"))
+        if uf:
+            p["uf"] = uf
+        if not p.get("entity_id") and (p.get("nome") or "").strip() and uf:
+            p["entity_id"] = entity_id(p["nome"], uf)
+        if p.get("uf") != antes_uf or p.get("entity_id") != antes_id:
+            corrigidos.append({
+                "entity_id": p.get("entity_id"),
+                "nome": p.get("nome"),
+                "antes": {"uf": antes_uf, "entity_id": antes_id},
+                "depois": {"uf": p.get("uf"), "entity_id": p.get("entity_id")},
+                "fonte": p.get("fonte_label") or (p.get("fontes") or [None])[0],
+            })
+    auditoria["reparo_identidade"] = {
+        "motivo": "Registros herdados da base v4.1/v4.8 sem entity_id (a função "
+                  "candidate_feature() de scripts/build_v4_1_candidate.py não gravava o campo). "
+                  "A UF que faltava foi medida na coordenada do próprio registro "
+                  "(Nominatim, 26/12/2026, cache em data/v5/uf_por_coordenada.json); o id "
+                  "segue o mesmo esquema do resto da base. Nenhuma coordenada mudou.",
+        "corrigidos": len(corrigidos),
+        "sem_uf_por_coordenada": sem_uf_por_coordenada,
+        "registros": corrigidos,
+    }
+    return features
+
+
+def sinalizar_defeitos(features, auditoria):
+    """Registra na auditoria o que está errado e não se corrige por medição."""
+    nomes_suspeitos, compartilhados = [], collections.Counter()
+    sem_uf, sem_id = [], []
+    for f in features:
+        p = f.get("properties") or {}
+        nome = (p.get("nome") or "").strip()
+        if p.get("entity_id"):
+            compartilhados[p["entity_id"]] += 1
+        else:
+            sem_id.append(nome)
+        if not (p.get("uf") or ""):
+            sem_uf.append(nome)
+        tokens = set(re.findall(r"[a-z]+", norm(nome)))
+        if tokens and tokens <= PALAVRAS_TRADICAO:
+            nomes_suspeitos.append({
+                "entity_id": p.get("entity_id"),
+                "nome": nome,
+                "municipio": p.get("municipio"),
+                "uf": p.get("uf"),
+                "fonte": p.get("fonte_label"),
+                "motivo": "O campo 'nome' traz apenas vocabulário de tradição, não o nome de "
+                          "uma casa. Renomear exige a fonte (o registro da própria casa), não "
+                          "medição; fica sinalizado e sem alteração.",
+            })
+    repetidos = {k: v for k, v in compartilhados.items() if v > 1}
+    auditoria["nomes_suspeitos"] = nomes_suspeitos
+    auditoria["entity_id_compartilhado"] = {
+        "nota": "entity_id é hash de nome|uf: homônimos e nomes genéricos ('Não informado') "
+                "compartilham id. Não é o identificador externo do registro — para isso existe "
+                "o uid (IAX-######).",
+        "ids_repetidos": len(repetidos),
+        "registros_afetados": sum(repetidos.values()),
+        "piores": [{"entity_id": k, "registros": v} for k, v in
+                   compartilhados.most_common(5) if v > 1],
+    }
+    auditoria["sem_uf"] = {"total": len(sem_uf), "nomes": sem_uf[:50]}
+    auditoria["sem_entity_id"] = {"total": len(sem_id), "nomes": sem_id[:50]}
+    return features
+
+
+def impressao_registro(f):
+    """Chave que liga o registro de hoje ao uid já atribuído. Não é id: é só busca no registro."""
+    p = f.get("properties") or {}
+    t = coords(f)
+    coord = f"{t[0]:.5f},{t[1]:.5f}" if t else "sem-coordenada"
+    return f"{p.get('entity_id') or 'SEMID'}|{norm(p.get('municipio'))}|{coord}"
+
+
+def aplicar_uids(features, auditoria):
+    """Atribui uid imutável a cada registro e persiste o registro em data/v5/registro_ids.json."""
+    registro = {"esquema": ESQUEMA_UID,
+                "gerado_em": datetime.now(timezone.utc).date().isoformat(),
+                "proximo": 1, "por_impressao": {}, "aliases": {}}
+    if os.path.exists(REGISTRO_UIDS):
+        with open(REGISTRO_UIDS, encoding="utf-8") as fh:
+            antigo = json.load(fh)
+        registro.update({k: antigo.get(k, v) for k, v in registro.items() if k != "esquema"})
+        registro["esquema"] = ESQUEMA_UID
+    por_impressao, proximo = registro["por_impressao"], registro["proximo"]
+    vistos, novos, reusados = collections.Counter(), 0, 0
+    for f in features:
+        p = f.get("properties") or {}
+        base = impressao_registro(f)
+        vistos[base] += 1
+        chave = base if vistos[base] == 1 else f"{base}#{vistos[base]}"
+        uid = p.get("uid") or por_impressao.get(chave)
+        if uid:
+            reusados += 1
+        else:
+            uid = f"IAX-{proximo:06d}"
+            proximo += 1
+            novos += 1
+        p["uid"] = uid
+        por_impressao[chave] = uid
+    registro["proximo"] = proximo
+    with open(REGISTRO_UIDS, "w", encoding="utf-8") as fh:
+        json.dump(registro, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    auditoria["uids"] = {"esquema": "IAX-###### (imutável)", "atribuidos_agora": novos,
+                         "reaproveitados": reusados, "proximo": proximo,
+                         "arquivo": "data/v5/registro_ids.json"}
+    return features
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     base = json.load(open(BASE, encoding="utf-8"))["features"]
@@ -540,6 +720,9 @@ def main():
     # precisam sobreviver a mudanças de base, por isso ficam aqui e não no começo do build.
     base = aplicar_contribuicoes(base, auditoria)
     camada = {"type": "FeatureCollection", "features": base + novos}
+    reparar_identidade(camada["features"], auditoria)
+    sinalizar_defeitos(camada["features"], auditoria)
+    aplicar_uids(camada["features"], auditoria)
     json.dump(camada, open(os.path.join(OUT_DIR, "terreiros_nacional_v5.geojson"), "w",
                            encoding="utf-8"), ensure_ascii=False)
     auditoria["total"] = {

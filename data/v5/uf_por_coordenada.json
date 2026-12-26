@@ -1,0 +1,674 @@
+{
+ "-20.306391,-40.322596": {
+  "uf_sigla": "BR-ES",
+  "estado": "Espírito Santo",
+  "municipio": "Vitória",
+  "display": "Vitória, Espírito Santo, Região Sudeste, Brasil"
+ },
+ "-25.532119,-54.540064": {
+  "uf_sigla": "BR-PR",
+  "estado": "Paraná",
+  "municipio": "Foz do Iguaçu",
+  "display": "Foz do Iguaçu, Paraná, Região Sul, Brasil"
+ },
+ "-25.509541,-54.550356": {
+  "uf_sigla": "BR-PR",
+  "estado": "Paraná",
+  "municipio": "Foz do Iguaçu",
+  "display": "Foz do Iguaçu, Paraná, Região Sul, Brasil"
+ },
+ "-7.171140,-34.813622": {
+  "uf_sigla": "BR-PB",
+  "estado": "Paraíba",
+  "municipio": "João Pessoa",
+  "display": "João Pessoa, Paraíba, Região Nordeste, Brasil"
+ },
+ "-23.647183,-46.796598": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Embu das Artes",
+  "display": "Embu das Artes, São Paulo, Região Sudeste, Brasil"
+ },
+ "-22.717793,-46.782890": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Amparo",
+  "display": "Amparo, São Paulo, Região Sudeste, Brasil"
+ },
+ "-21.266250,-47.820041": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Ribeirão Preto",
+  "display": "Ribeirão Preto, São Paulo, Região Sudeste, Brasil"
+ },
+ "-14.234801,-42.776423": {
+  "uf_sigla": "BR-BA",
+  "estado": "Bahia",
+  "municipio": "Guanambi",
+  "display": "Guanambi, Bahia, Região Nordeste, Brasil"
+ },
+ "-22.912288,-43.183656": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-23.298302,-45.946859": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Jacareí",
+  "display": "Jacareí, São Paulo, Região Sudeste, Brasil"
+ },
+ "-23.604977,-46.234283": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Mogi das Cruzes",
+  "display": "Mogi das Cruzes, São Paulo, Região Sudeste, Brasil"
+ },
+ "-25.472672,-49.298207": {
+  "uf_sigla": "BR-PR",
+  "estado": "Paraná",
+  "municipio": "Curitiba",
+  "display": "Curitiba, Paraná, Região Sul, Brasil"
+ },
+ "-3.572057,-44.962825": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "Vitória do Mearim",
+  "display": "Vitória do Mearim, Maranhão, Região Nordeste, 65350-000, Brasil"
+ },
+ "-22.944826,-43.393830": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-23.188479,-46.674529": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Jarinu",
+  "display": "Jarinu, São Paulo, Região Sudeste, Brasil"
+ },
+ "-16.047053,-48.041638": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.633854,-47.634692": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Arapoanga",
+  "display": "Arapoanga, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.605144,-47.668965": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Planaltina",
+  "display": "Planaltina, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-23.595999,-46.795838": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "São Paulo",
+  "display": "São Paulo, Região Sudeste, Brasil"
+ },
+ "-15.774025,-47.892291": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Plano Piloto",
+  "display": "Plano Piloto, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.793769,-47.840032": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Plano Piloto",
+  "display": "Plano Piloto, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-23.404178,-46.539103": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Guarulhos",
+  "display": "Guarulhos, São Paulo, Região Sudeste, Brasil"
+ },
+ "-4.707024,-40.567753": {
+  "uf_sigla": "BR-CE",
+  "estado": "Ceará",
+  "municipio": "Nova Russas",
+  "display": "Nova Russas, Ceará, Região Nordeste, Brasil"
+ },
+ "-22.712140,-46.805165": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Amparo",
+  "display": "Amparo, São Paulo, Região Sudeste, Brasil"
+ },
+ "-23.015160,-47.527068": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "",
+  "display": "Rafard, São Paulo, Região Sudeste, Brasil"
+ },
+ "-23.743884,-46.513797": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Santo André",
+  "display": "Santo André, São Paulo, Região Sudeste, Brasil"
+ },
+ "-6.805961,-38.724970": {
+  "uf_sigla": "BR-CE",
+  "estado": "Ceará",
+  "municipio": "Ipaumirim",
+  "display": "Ipaumirim, Ceará, Região Nordeste, 63340-000, Brasil"
+ },
+ "-23.259081,-51.204487": {
+  "uf_sigla": "BR-PR",
+  "estado": "Paraná",
+  "municipio": "Londrina",
+  "display": "Londrina, Paraná, Região Sul, Brasil"
+ },
+ "-11.311015,-38.212700": {
+  "uf_sigla": "BR-BA",
+  "estado": "Bahia",
+  "municipio": "Itapicuru",
+  "display": "Itapicuru, Bahia, Região Nordeste, Brasil"
+ },
+ "-23.513188,-47.493063": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Sorocaba",
+  "display": "Sorocaba, São Paulo, Região Sudeste, Brasil"
+ },
+ "-21.801593,-46.564011": {
+  "uf_sigla": "BR-MG",
+  "estado": "Minas Gerais",
+  "municipio": "Poços de Caldas",
+  "display": "Poços de Caldas, Minas Gerais, Região Sudeste, Brasil"
+ },
+ "-30.031134,-52.865449": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-30.030995,-52.912593": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-30.025368,-52.915214": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-29.677130,-53.819603": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-29.685788,-53.795530": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-29.694453,-53.816292": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-19.851046,-44.024957": {
+  "uf_sigla": "BR-MG",
+  "estado": "Minas Gerais",
+  "municipio": "Contagem",
+  "display": "Contagem, Minas Gerais, Região Sudeste, Brasil"
+ },
+ "-22.130067,-51.398084": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Presidente Prudente",
+  "display": "Presidente Prudente, São Paulo, Região Sudeste, Brasil"
+ },
+ "-23.133657,-47.036827": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Itupeva",
+  "display": "Itupeva, São Paulo, Região Sudeste, Brasil"
+ },
+ "-27.089612,-52.574164": {
+  "uf_sigla": "BR-SC",
+  "estado": "Santa Catarina",
+  "municipio": "Chapecó",
+  "display": "Chapecó, Santa Catarina, Região Sul, Brasil"
+ },
+ "-21.977397,-47.419321": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Pirassununga",
+  "display": "Pirassununga, São Paulo, Região Sudeste, Brasil"
+ },
+ "-16.741030,-49.123788": {
+  "uf_sigla": "BR-GO",
+  "estado": "Goiás",
+  "municipio": "Senador Canedo",
+  "display": "Senador Canedo, Goiás, Região Centro-Oeste, Brasil"
+ },
+ "-16.721445,-49.116904": {
+  "uf_sigla": "BR-GO",
+  "estado": "Goiás",
+  "municipio": "Senador Canedo",
+  "display": "Senador Canedo, Goiás, Região Centro-Oeste, Brasil"
+ },
+ "-21.582901,-41.840522": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "São Fidélis",
+  "display": "São Fidélis, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-23.273607,-46.706726": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Francisco Morato",
+  "display": "Francisco Morato, São Paulo, Região Sudeste, Brasil"
+ },
+ "-22.747447,-47.400839": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Santa Bárbara d'Oeste",
+  "display": "Santa Bárbara d'Oeste, São Paulo, Região Sudeste, Brasil"
+ },
+ "-15.843117,-48.113390": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Ceilândia",
+  "display": "Ceilândia, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-1.464214,-48.449289": {
+  "uf_sigla": "BR-PA",
+  "estado": "Pará",
+  "municipio": "Belém",
+  "display": "Belém, Pará, Região Norte, Brasil"
+ },
+ "-2.541298,-44.107461": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "Paço do Lumiar",
+  "display": "Paço do Lumiar, Maranhão, Região Nordeste, Brasil"
+ },
+ "-23.426431,-46.554830": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Guarulhos",
+  "display": "Guarulhos, São Paulo, Região Sudeste, Brasil"
+ },
+ "-7.198811,-39.315766": {
+  "uf_sigla": "BR-CE",
+  "estado": "Ceará",
+  "municipio": "Juazeiro do Norte",
+  "display": "Juazeiro do Norte, Ceará, Região Nordeste, Brasil"
+ },
+ "-2.537908,-44.298729": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "São Luís",
+  "display": "São Luís, Maranhão, Região Nordeste, Brasil"
+ },
+ "-2.543662,-44.322944": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "São Luís",
+  "display": "São Luís, Maranhão, Região Nordeste, Brasil"
+ },
+ "-12.865938,-38.302653": {
+  "uf_sigla": "BR-BA",
+  "estado": "Bahia",
+  "municipio": "Lauro de Freitas",
+  "display": "Lauro de Freitas, Bahia, Região Nordeste, Brasil"
+ },
+ "-2.530065,-44.280521": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "São Luís",
+  "display": "São Luís, Maranhão, Região Nordeste, Brasil"
+ },
+ "-12.558938,-38.697945": {
+  "uf_sigla": "BR-BA",
+  "estado": "Bahia",
+  "municipio": "Santo Amaro",
+  "display": "Santo Amaro, Bahia, Região Nordeste, Brasil"
+ },
+ "-22.995854,-43.643838": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-2.545527,-44.330050": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "São Luís",
+  "display": "São Luís, Maranhão, Região Nordeste, Brasil"
+ },
+ "-2.555501,-44.328098": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "São Luís",
+  "display": "São Luís, Maranhão, Região Nordeste, Brasil"
+ },
+ "-22.651762,-43.252423": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Duque de Caxias",
+  "display": "Duque de Caxias, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-16.024193,-48.015708": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-16.008380,-47.998075": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-16.026063,-48.022705": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Santa Maria",
+  "display": "Santa Maria, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-16.071629,-47.808327": {
+  "uf_sigla": "BR-GO",
+  "estado": "Goiás",
+  "municipio": "Cidade Ocidental",
+  "display": "Cidade Ocidental, Goiás, Região Centro-Oeste, Brasil"
+ },
+ "-25.549819,-54.538471": {
+  "uf_sigla": "BR-PR",
+  "estado": "Paraná",
+  "municipio": "Foz do Iguaçu",
+  "display": "Foz do Iguaçu, Paraná, Região Sul, Brasil"
+ },
+ "-22.808689,-43.431568": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Nilópolis",
+  "display": "Nilópolis, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-15.647381,-47.664957": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Arapoanga",
+  "display": "Arapoanga, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-2.525101,-45.105476": {
+  "uf_sigla": "BR-MA",
+  "estado": "Maranhão",
+  "municipio": "Pinheiro",
+  "display": "Pinheiro, Maranhão, Região Nordeste, 65200-000, Brasil"
+ },
+ "-10.883669,-37.159377": {
+  "uf_sigla": "BR-SE",
+  "estado": "Sergipe",
+  "municipio": "Nossa Senhora do Socorro",
+  "display": "Nossa Senhora do Socorro, Sergipe, Região Nordeste, Brasil"
+ },
+ "-7.823045,-34.922319": {
+  "uf_sigla": "BR-PE",
+  "estado": "Pernambuco",
+  "municipio": "Igarassu",
+  "display": "Igarassu, Pernambuco, Região Nordeste, Brasil"
+ },
+ "-23.511708,-46.783172": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Osasco",
+  "display": "Osasco, São Paulo, Região Sudeste, Brasil"
+ },
+ "-23.379627,-46.325114": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Arujá",
+  "display": "Arujá, São Paulo, Região Sudeste, Brasil"
+ },
+ "-15.677312,-47.653632": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Planaltina",
+  "display": "Planaltina, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-22.741329,-43.694598": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Seropédica",
+  "display": "Seropédica, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-22.790912,-43.314701": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Duque de Caxias",
+  "display": "Duque de Caxias, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-23.736459,-46.703716": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "São Paulo",
+  "display": "São Paulo, Região Sudeste, Brasil"
+ },
+ "-26.921632,-49.066585": {
+  "uf_sigla": "BR-SC",
+  "estado": "Santa Catarina",
+  "municipio": "Blumenau",
+  "display": "Blumenau, Santa Catarina, Região Sul, Brasil"
+ },
+ "-15.800183,-48.107757": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Ceilândia",
+  "display": "Ceilândia, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.876037,-47.977140": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Núcleo Bandeirante",
+  "display": "Núcleo Bandeirante, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-23.749100,-46.615600": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "São Bernardo do Campo",
+  "display": "São Bernardo do Campo, São Paulo, Região Sudeste, Brasil"
+ },
+ "-15.750468,-47.893345": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Plano Piloto",
+  "display": "Plano Piloto, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.755162,-47.896982": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Plano Piloto",
+  "display": "Plano Piloto, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.800918,-48.048406": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Vicente Pires",
+  "display": "Vicente Pires, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-15.814244,-48.041957": {
+  "uf_sigla": "BR-DF",
+  "estado": "Distrito Federal",
+  "municipio": "Vicente Pires",
+  "display": "Vicente Pires, Distrito Federal, Região Centro-Oeste, Brasil"
+ },
+ "-19.005879,-48.379428": {
+  "uf_sigla": "BR-MG",
+  "estado": "Minas Gerais",
+  "municipio": "Uberlândia",
+  "display": "Uberlândia, Minas Gerais, Região Sudeste, Brasil"
+ },
+ "-30.867079,-55.546631": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Sant'Ana do Livramento",
+  "display": "Sant'Ana do Livramento, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-23.402419,-46.480003": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Guarulhos",
+  "display": "Guarulhos, São Paulo, Região Sudeste, Brasil"
+ },
+ "-22.769838,-43.426680": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Mesquita",
+  "display": "Mesquita, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-19.461595,-44.235324": {
+  "uf_sigla": "BR-MG",
+  "estado": "Minas Gerais",
+  "municipio": "Sete Lagoas",
+  "display": "Sete Lagoas, Minas Gerais, Região Sudeste, Brasil"
+ },
+ "-28.164700,-48.714417": {
+  "uf_sigla": "BR-SC",
+  "estado": "Santa Catarina",
+  "municipio": "Imbituba",
+  "display": "Imbituba, Santa Catarina, Região Sul, 88780-000, Brasil"
+ },
+ "-22.690489,-43.612829": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Japeri",
+  "display": "Japeri, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-22.890069,-43.094706": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Niterói",
+  "display": "Niterói, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-11.301453,-38.215307": {
+  "uf_sigla": "BR-BA",
+  "estado": "Bahia",
+  "municipio": "Itapicuru",
+  "display": "Itapicuru, Bahia, Região Nordeste, Brasil"
+ },
+ "-7.214001,-34.815729": {
+  "uf_sigla": "BR-PB",
+  "estado": "Paraíba",
+  "municipio": "João Pessoa",
+  "display": "João Pessoa, Paraíba, Região Nordeste, Brasil"
+ },
+ "-30.023923,-52.891866": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-30.035859,-52.916344": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-30.037954,-52.889020": {
+  "uf_sigla": "BR-RS",
+  "estado": "Rio Grande do Sul",
+  "municipio": "Cachoeira do Sul",
+  "display": "Cachoeira do Sul, Rio Grande do Sul, Região Sul, Brasil"
+ },
+ "-23.660433,-46.636496": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "São Paulo",
+  "display": "São Paulo, Região Sudeste, Brasil"
+ },
+ "-20.436164,-40.341222": {
+  "uf_sigla": "BR-ES",
+  "estado": "Espírito Santo",
+  "municipio": "Vila Velha",
+  "display": "Vila Velha, Espírito Santo, Região Sudeste, Brasil"
+ },
+ "-20.415472,-40.334623": {
+  "uf_sigla": "BR-ES",
+  "estado": "Espírito Santo",
+  "municipio": "Vila Velha",
+  "display": "Vila Velha, Espírito Santo, Região Sudeste, Brasil"
+ },
+ "-18.774026,-44.438824": {
+  "uf_sigla": "BR-MG",
+  "estado": "Minas Gerais",
+  "municipio": "Curvelo",
+  "display": "Curvelo, Minas Gerais, Região Sudeste, Brasil"
+ },
+ "-22.889339,-43.276483": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-4.166315,-38.498359": {
+  "uf_sigla": "BR-CE",
+  "estado": "Ceará",
+  "municipio": "Pacajus",
+  "display": "Pacajus, Ceará, Região Nordeste, 62870-000, Brasil"
+ },
+ "-22.970935,-42.944403": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Maricá",
+  "display": "Maricá, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-22.788546,-43.187732": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-22.874290,-43.646343": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Rio de Janeiro",
+  "display": "Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-10.965217,-37.243822": {
+  "uf_sigla": "BR-SE",
+  "estado": "Sergipe",
+  "municipio": "São Cristóvão",
+  "display": "São Cristóvão, Sergipe, Região Nordeste, Brasil"
+ },
+ "-23.621654,-46.931548": {
+  "uf_sigla": "BR-SP",
+  "estado": "São Paulo",
+  "municipio": "Cotia",
+  "display": "Cotia, São Paulo, Região Sudeste, Brasil"
+ },
+ "-22.664137,-43.026226": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "Magé",
+  "display": "Magé, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-22.876564,-42.992553": {
+  "uf_sigla": "BR-RJ",
+  "estado": "Rio de Janeiro",
+  "municipio": "São Gonçalo",
+  "display": "São Gonçalo, Rio de Janeiro, Região Sudeste, Brasil"
+ },
+ "-26.521651,-49.137466": {
+  "uf_sigla": "BR-SC",
+  "estado": "Santa Catarina",
+  "municipio": "Jaraguá do Sul",
+  "display": "Jaraguá do Sul, Santa Catarina, Região Sul, Brasil"
+ }
+}
