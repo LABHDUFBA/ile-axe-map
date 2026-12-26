@@ -11,7 +11,7 @@
  * Rotas:
  *   GET /api/v5/meta
  *   GET /api/v5/points?bbox=lon1,lat1,lon2,lat2&limit=250&offset=0
- *   GET /api/v5/record/<entity_id>
+ *   GET /api/v5/record/<uid ou entity_id>
  *
  * Nenhuma rota devolve a coleção completa: o recorte máximo é MAX_SPAN_DEG.
  */
@@ -56,11 +56,14 @@ async function loadDataset(env) {
   if (!raw) throw new Error('camada ausente no KV');
   const features = raw.features || [];
   const index = new Map();
+  const porUid = new Map();
   for (const f of features) {
     const id = f.properties && f.properties.entity_id;
     if (id) index.set(id, f);
+    const uid = f.properties && f.properties.uid;
+    if (uid) porUid.set(uid, f);
   }
-  cache = { data: raw, at: now, build: raw.build || null, index };
+  cache = { data: raw, at: now, build: raw.build || null, index, porUid };
   return cache;
 }
 
@@ -179,8 +182,8 @@ export default {
 
       const m = url.pathname.match(/^\/api\/v5\/record\/([A-Za-z0-9_-]+)\/?$/);
       if (m) {
-        const { index, build } = await loadDataset(env);
-        const feat = index.get(m[1]);
+        const { index, porUid, build } = await loadDataset(env);
+        const feat = index.get(m[1]) || porUid.get(m[1]);
         if (!feat) return json({ erro: 'registro não encontrado' }, 404, cors);
         return json({ ...feat, meta: { versao: VERSION_KEY, build } }, 200, cors);
       }
@@ -188,7 +191,11 @@ export default {
       return json(
         {
           erro: 'rota desconhecida',
-          rotas: ['/api/v5/meta', '/api/v5/points?bbox=...', '/api/v5/record/<entity_id>'],
+          rotas: [
+            '/api/v5/meta',
+            '/api/v5/points?bbox=...',
+            '/api/v5/record/<uid ou entity_id>',
+          ],
         },
         404,
         cors,

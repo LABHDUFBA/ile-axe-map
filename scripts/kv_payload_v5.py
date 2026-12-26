@@ -24,7 +24,7 @@ LAYER = os.path.join(REPO, "data", "v5", "terreiros_nacional_v5.geojson")
 OUT = os.path.join(REPO, "data", "v5", "kv_payload.json")
 
 CAMADAS_PUBLICAS = (
-    "nome", "municipio", "uf", "bairro", "localidade", "tradicao", "tradicoes_adicionais",
+    "uid", "nome", "municipio", "uf", "bairro", "localidade", "tradicao", "tradicoes_adicionais",
     "nacoes", "linhas", "raiz", "pratica", "cruzamento", "fonte_label", "fontes",
     "num_fontes", "geo_status", "ano_fundacao", "foto_thumb", "regente", "entity_id",
     "nacao", "categoria", "nome_anterior", "endereco", "ponto_referencia", "instagram",

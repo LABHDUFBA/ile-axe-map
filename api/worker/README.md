@@ -38,7 +38,7 @@ build novo sem tocar no repositório.
 |---|---|
 | `GET /api/v5/meta` | versão, número de entidades, fontes, impressão digital do build, licença |
 | `GET /api/v5/points?bbox=lon1,lat1,lon2,lat2&limit=250&offset=0` | pontos dentro do recorte, paginados |
-| `GET /api/v5/record/<entity_id>` | uma ficha completa |
+| `GET /api/v5/record/<uid ou entity_id>` | uma ficha completa |
 
 Limites: recorte máximo de 4° por eixo (`MAX_SPAN_DEG`), no máximo 500 feições por resposta
 (`MAX_LIMIT`). Não existe rota que devolva a coleção inteira — de propósito.
