@@ -4,7 +4,7 @@
   "recebida_em": "2026-12-05",
   "canal": "e-mail direto da casa com foto da fachada; ficha montada a partir do site, do perfil do local e do CNPJ da própria casa, e endereço indicado pela casa por e-mail em 08/12",
   "relacao": "",
-  "autorizacao": "a casa enviou a foto do portão de entrada identificando-se como 'O Terreiro de Jagun'; em 08/12 respondeu ao pedido de endereço com 'Rua Alana Caldas, 04, Bairro dos Penhas - Franco da Rocha/SP', autorizando esse endereço para a ficha",
+  "autorizacao": "a casa enviou a foto do portão de entrada identificando-se como 'O Terreiro de Jagun'; em 08/12 respondeu ao pedido de endereço com 'Rua Alana Caldas, 04, Bairro dos Penhas - Franco da Rocha/SP', autorizando esse endereço para a ficha; em 17/12/2026 corrigiu o CEP para 07863-495 e explicou que a via tem dois nomes — Estrada Caciricay no registro postal, Rua Alana Caldas nos mapas",
   "itens_nao_publicados": [
     "nome civil de liderança e de quem enviou a mensagem",
     "telefone e e-mail de contato"
@@ -15,7 +15,7 @@
     "ano_fundacao": 2012,
     "municipio": "Franco da Rocha",
     "uf": "SP",
-    "endereco": "Rua Alana Caldas, 04 — Bairro dos Penhas, Franco da Rocha/SP, CEP 07801-000",
+    "endereco": "Estrada Caciricay (Rua Alana Caldas), 04 — Jardim Sinki, Franco da Rocha/SP, CEP 07863-495",
     "instagram": "https://www.instagram.com/terreirodejagun",
     "foto_thumb": "data/contribuicoes/fotos/e_d7bf2c1586ee_SP.jpg",
     "foto_credito": "Foto: Robson Khalaf — imagem enviada pela casa, com a marca do fotógrafo"
@@ -28,11 +28,11 @@
     "geo_status": "fonte_declarada_endereco",
     "confirmada_por": "endereco_cnefe",
     "cod_unico_endereco": "200177800",
-    "observacao": "Ponto da Rua Alana Caldas no CNEFE 2022, município 3516408 (Franco da Rocha), localidade MATO DENTRO, CEP 07801000, nível de geocodificação 1. O CNEFE registra a via apenas com número 0 (início da via), em dois endereços a 7 m um do outro (-23.269401/-46.663587 e -23.269455/-46.663548); não há registro do número 4. A casa escreve 'Bairro dos Penhas', nome que não aparece como localidade do CNEFE nessa via — a diferença entre os dois nomes não foi resolvida e o endereço foi publicado como a casa o enviou, por decisão da coordenação. O ponto anterior (perfil do Google em acesso rural, -23.273632/-46.6641835) foi descartado."
+    "observacao": "Ponto da Rua Alana Caldas no CNEFE 2022, município 3516408 (Franco da Rocha), localidade MATO DENTRO, CEP 07801000, nível de geocodificação 1. O CNEFE registra a via apenas com número 0 (início da via), em dois endereços a 7 m um do outro (-23.269401/-46.663587 e -23.269455/-46.663548); não há registro do número 4. Em 17/12/2026 a casa corrigiu o endereço: o nome postal da via é Estrada Caciricay, bairro Jardim Sinki, CEP 07863-495 — confirmado no cadastro dos Correios (ViaCEP, consulta de 26/12/2026) — e 'Rua Alana Caldas' é o nome pelo qual a mesma via aparece nos mapas. O CNEFE não registra 'Estrada Caciricay' em nenhuma grafia no estado de SP, e o CEP 07801-000 publicado antes é CEP genérico de setor: o ViaCEP o atribui à Rua Doutor Hamilton Prado, no Centro. O endereço publicado passou a ser o da casa, com o nome de mapa entre parênteses; a casa foi convidada a enviar link de localização para corrigir o pino. O ponto anterior (perfil do Google em acesso rural, -23.273632/-46.6641835) foi descartado."
   },
-  "nota": "Identificação da casa: o remetente escreve de um endereço de e-mail da própria casa e assina 'O Terreiro de Jagun'; o Instagram @terreirodejagun é do Terreiro de Candomblé em Franco da Rocha/SP; o site terreirodejagun.com (não publicado na ficha, porque a interface só exibe Instagram) nomeia a casa como Ilé Àiyé Ajagbòrò Igi Aşé Jagun, fundada em 2012; e o CNPJ 44.623.784/0001-80 tem a mesma razão social no município. Quatro fontes independentes apontam a mesma casa. A placa no portão da foto é antiga e desgastada — a leitura é incerta ('TERREIRO DE ...UN'), e a identificação não se apoia nela. A imagem tem marca d'água de fotógrafo (Robson Khalaf) e o crédito foi registrado como está na foto. Nome civil da liderança não é publicado, pela regra do projeto, ainda que apareça no site da casa.",
+  "nota": "Identificação da casa: o remetente escreve de um endereço de e-mail da própria casa e assina 'O Terreiro de Jagun'; o Instagram @terreirodejagun é do Terreiro de Candomblé em Franco da Rocha/SP; o site terreirodejagun.com (não publicado na ficha, porque a interface só exibe Instagram) nomeia a casa como Ilé Àiyé Ajagbòrò Igi Aşé Jagun, fundada em 2012; e o CNPJ 44.623.784/0001-80 tem a mesma razão social no município. Quatro fontes independentes apontam a mesma casa. A placa no portão da foto é antiga e desgastada — a leitura é incerta ('TERREIRO DE ...UN'), e a identificação não se apoia nela. A imagem tem marca d'água de fotógrafo (Robson Khalaf) e o crédito foi registrado como está na foto. Nome civil da liderança não é publicado, pela regra do projeto, ainda que apareça no site da casa. Em 17/12/2026 a casa informou o CEP correto (07863-495) e o conflito de nomes da via; o endereço publicado passou a usar o registro postal, com o nome de mapa entre parênteses.",
   "pendencias": [
-    "confirmar com a casa o nome do bairro e o CEP do número 4 (o CNEFE só tem 'Mato Dentro' e o início da via)",
+    "obter da casa o link de localização para corrigir o pino (o CNEFE não registra a Estrada Caciricay e só tem o início da via)",
     "confirmar se a imagem pode ser publicada com a marca d'água do fotógrafo ou se há versão sem marca"
   ]
 }
