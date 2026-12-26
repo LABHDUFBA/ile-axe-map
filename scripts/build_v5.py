@@ -403,6 +403,43 @@ def aplicar_contribuicoes(base, auditoria):
     return base
 
 
+CORRECOES_INTERNAS = {
+    # Correções feitas pelo projeto por medição (coordenada, CNEFE, Correios, IBGE), não por
+    # declaração da casa: entram aqui, e não como ficha `override`, porque a ficha marca o
+    # registro como `contribuicao_casa` e creditaria à casa um dado que ela não mandou.
+    "e_c645c6847206_BA": {
+        "municipio": "Itabuna",
+        "motivo": "Registro herdado da base v2 (fonte 'google') sem município. A coordenada "
+                  "herdada (-14.7790493 / -39.291839) cai em Itabuna/BA: geocodificação "
+                  "reversa do OpenStreetMap (Nominatim, 26/12/2026) devolve 'Rua C, Nossa "
+                  "Senhora das Graças, Itabuna, Bahia, 45600-430'. Coordenada e geo_status "
+                  "não mudam.",
+        "confirmado_em": "2026-12-26",
+    },
+}
+
+
+def aplicar_correcoes_internas(base, auditoria):
+    indice = {f["properties"].get("entity_id"): f for f in base}
+    feitas = []
+    for eid, corr in CORRECOES_INTERNAS.items():
+        alvo = indice.get(eid)
+        if alvo is None:
+            continue
+        p = alvo["properties"]
+        antes = {k: p.get(k) for k in corr if k not in ("motivo", "confirmado_em")}
+        for k, v in corr.items():
+            if k in ("motivo", "confirmado_em"):
+                continue
+            p[k] = v
+        feitas.append({"entity_id": eid, "antes": antes,
+                       "depois": {k: p.get(k) for k in antes},
+                       "motivo": corr["motivo"], "em": corr["confirmado_em"]})
+    if feitas:
+        auditoria["correcoes_internas"] = feitas
+    return base
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     base = json.load(open(BASE, encoding="utf-8"))["features"]
@@ -410,6 +447,7 @@ def main():
                             "base": {"arquivo": "v4_8", "n": len(base)}, "fontes": {}}
     base = reparar_colapso_mossoro(base, auditoria)
     base = mesclar_manuais(base, auditoria)
+    base = aplicar_correcoes_internas(base, auditoria)
 
     for fonte, path in FONTES.items():
         feats = json.load(open(path, encoding="utf-8"))["features"]
