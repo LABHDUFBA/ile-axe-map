@@ -612,7 +612,7 @@
     function getFonteLabel(p) {
       // GeoJSON unificado: fonte principal da entidade, com prioridade de confiabilidade
       if (Array.isArray(p.fontes) && p.fontes.length) {
-        const rank = ['contribuicao_casa','ceao','google_places','google','ceap','osm','receita_federal_cnpj','mapeando_axe_csv','sefaz','atlas_axe','axes_unb'];
+        const rank = ['contribuicao_casa','contribuicao_frequentador','ceao','google_places','google','ceap','osm','receita_federal_cnpj','mapeando_axe_csv','sefaz','atlas_axe','axes_unb'];
         for (const f of rank) if (p.fontes.includes(f)) return fonteMap[f] || 'Outro';
         // Chave desconhecida antes devolvia a string crua, que não existe em fonteOrder: o
         // registro nascia sem checkbox de fonte e ficava invisível para sempre, sem aviso.

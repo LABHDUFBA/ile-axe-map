@@ -263,6 +263,20 @@ def mesclar_manuais(feats, auditoria):
     return [f for f in feats if f["properties"].get("entity_id") not in remover]
 
 
+def fonte_contribuicao(c):
+    """Fonte a creditar: a casa só responde por dado que veio dela.
+
+    Quem responde pode declarar que não é liderança — frequentador, membro, ou sem relação
+    declarada. Só liderança (ou relação não declarada, que é o caso de contato direto da casa)
+    recebe `contribuicao_casa`; os demais levam `contribuicao_frequentador`. A confirmação
+    posterior da casa (por e-mail) converte o registro de volta para contribuição da casa.
+    """
+    relacao = c.get("relacao") or ""
+    if relacao in ("membro", "outra") and not c.get("confirmacao"):
+        return "contribuicao_frequentador"
+    return "contribuicao_casa"
+
+
 def aplicar_contribuicoes(base, auditoria):
     """Aplica as fichas enviadas pelas casas, em data/contribuicoes/*.json.
 
@@ -316,17 +330,18 @@ def aplicar_contribuicoes(base, auditoria):
             if eid in indice:
                 aplicadas.append(eid)  # já existe: trata como override, para o script ser idempotente
                 continue
+            token_fonte = fonte_contribuicao(meta)
             props = {
                 "entity_id": eid,
                 "nome": campos.get("nome"),
                 "municipio": campos.get("municipio", ""),
                 "uf": campos.get("uf", ""),
-                "fontes": ["contribuicao_casa"],
+                "fontes": [token_fonte],
                 "num_fontes": 1,
                 "coord_origin": "cnefe_endereco",
                 "geo_status": coord.get("geo_status") or "contribuicao_lideranca",
                 "fonte_label": ("Contribuição de frequentador"
-                                if c.get("relacao") in ("membro", "outra") and not c.get("confirmacao")
+                                if token_fonte == "contribuicao_frequentador"
                                 else "Contribuição da casa"),
                 "nacao": campos.get("nacao"),
                 "categoria": "Não informado",
@@ -382,19 +397,17 @@ def aplicar_contribuicoes(base, auditoria):
             p["geo_status"] = c.get("geo_status") or "contribuicao_lideranca"
             p["coord_confirmada_por"] = c.get("confirmada_por") or "lideranca"
         p["contribuicao"] = meta
-        # A ficha da casa é fonte do registro: sem isso a legenda continua mostrando
+        # A ficha é fonte do registro: sem isso a legenda continua mostrando
         # "Google Places"/"CEAP" para um dado que a casa corrigiu.
-        fontes = list(p.get("fontes") or [])
-        if "contribuicao_casa" not in fontes:
-            p["fontes"] = ["contribuicao_casa"] + fontes
         # Quem respondeu pode declarar que não é liderança — frequentador, membro, ou sem
         # relação declarada. Nesse caso o registro não é "Contribuição da casa": o mapa não
-        # pode creditar à casa um dado que veio de fora dela. Só liderança (ou relação não
-        # declarada, que é o caso de contato direto da casa) recebe o rótulo da casa.
-        relacao = meta.get("relacao") or ""
-        confirmada = bool(meta.get("confirmacao"))
+        # pode creditar à casa um dado que veio de fora dela (ver fonte_contribuicao()).
+        token_fonte = fonte_contribuicao(meta)
+        fontes = [f for f in (p.get("fontes") or [])
+                  if f not in ("contribuicao_casa", "contribuicao_frequentador")]
+        p["fontes"] = [token_fonte] + fontes
         p["fonte_label"] = ("Contribuição de frequentador"
-                            if relacao in ("membro", "outra") and not confirmada
+                            if token_fonte == "contribuicao_frequentador"
                             else "Contribuição da casa")
         aplicadas.append(eid)
     if aplicadas or criadas or ausentes:
@@ -770,6 +783,201 @@ def aplicar_uids(features, auditoria):
     return features
 
 
+ROTULO_FONTE = {
+    "ceao": "CEAO/UFBA",
+    "receita_federal_cnpj": "CNPJ/Receita Federal",
+    "mapeando_axe_csv": "Mapeando Axé",
+    "google": "Google Places",
+    "google_places": "Google Places",
+    "osm": "OSM",
+    "sefaz": "SEFAZ/Salvador",
+    "ceap": "CEAP/Mapa do Axé",
+    "atlas_axe": "Atlas do Axé (AM)",
+    "axes_unb": "AXÉS/LHS-UnB (DF)",
+    "contribuicao_casa": "Contribuição da casa",
+    "contribuicao_frequentador": "Contribuição de frequentador",
+    "terreirosdobrasil.com.br": "Terreiros do Brasil",
+}
+
+# Mesma ordem de prioridade da legenda em index.html (fonteOrder): quem creditou primeiro fica.
+ORDEM_FONTE = ["CEAO/UFBA", "CNPJ/Receita Federal", "Mapeando Axé", "Google Places", "OSM",
+               "SEFAZ/Salvador", "CEAP/Mapa do Axé", "Atlas do Axé (AM)", "AXÉS/LHS-UnB (DF)",
+               "Contribuição da casa", "Contribuição de frequentador", "Terreiros do Brasil"]
+
+# Nome que não nomeia uma casa: compartilhar entity_id com outro registro não diz nada.
+NOMES_GENERICOS = {"sem nome", "nao informado", "nao informada", "nao consta", "sem nome",
+                   "candomble", "umbanda", "terreiro", "tenda", "tenda espirita", "centro",
+                   "casa", "ile axe", "sem informacao", "sem denominacao"}
+CAMPO_PESSOAL = {"contribuicao", "contato", "telefone", "email", "e_mail", "responsavel"}
+
+
+def _municipios_ibge():
+    caminho = os.path.join(OUT_DIR, "municipios_ibge.json")
+    if not os.path.exists(caminho):
+        return None
+    with open(caminho, encoding="utf-8") as fh:
+        return {uf: set(nomes) for uf, nomes in json.load(fh)["por_uf"].items()}
+
+
+def _eh_municipio(valor, uf, ibge):
+    if not valor or ibge is None:
+        return False
+    return norm(valor) in ibge.get(uf, set())
+
+
+def _mesclar_props(keeper, outro, municipio=None, fontes=None):
+    """Funde `outro` no registro que fica. Devolve (antes, depois) só dos campos que mudaram."""
+    p = keeper["properties"]
+    antes = {k: json.loads(json.dumps(p.get(k))) for k in
+             ("nome", "municipio", "uf", "fontes", "num_fontes", "fonte_label", "geo_status")}
+    tokens = list(fontes or [])
+    for f in (p.get("fontes") or []) + (outro["properties"].get("fontes") or []):
+        if f not in tokens:
+            tokens.append(f)
+
+    def peso(token):
+        rotulo = ROTULO_FONTE.get(token, token)
+        return ORDEM_FONTE.index(rotulo) if rotulo in ORDEM_FONTE else len(ORDEM_FONTE)
+
+    tokens.sort(key=peso)
+    if tokens:
+        p["fontes"] = tokens
+        p["num_fontes"] = len(tokens)
+        # O rótulo que já estava fica: 1.896 registros trazem rótulos de safras anteriores
+        # ("v2_validado"), e reescrever o crédito deles não é decisão de fusão. Só preenche vazio.
+        if not p.get("fonte_label"):
+            p["fonte_label"] = ROTULO_FONTE.get(tokens[0], tokens[0])
+    if municipio:
+        p["municipio"] = municipio
+    # Cobertura: preenche o que o que fica não tem, sem tocar em dado de pessoa nem no uid.
+    for k, v in (outro["properties"] or {}).items():
+        if k in CAMPO_PESSOAL or k in ("uid", "entity_id", "nome", "municipio", "uf", "fontes",
+                                       "num_fontes", "fonte_label", "geo_status"):
+            continue
+        if v not in (None, "", [], {}) and p.get(k) in (None, "", [], {}):
+            p[k] = v
+    depois = {k: json.loads(json.dumps(p.get(k))) for k in antes}
+    return antes, depois
+
+
+def _aposentar_uid(removido, mantido, motivo, quando):
+    """Tira o uid absorvido do índice e registra o destino, para citação antiga não virar 404 mudo."""
+    with open(REGISTRO_UIDS, encoding="utf-8") as fh:
+        registro = json.load(fh)
+    # A impressão do registro absorvido fica apontando para o uid dele: se a fonte voltar a
+    # entregar esse registro (o CEAP é reimportado a cada safra), ele recupera o uid histórico
+    # e a fusão se repete igual, em vez de o uid do que ficou mudar de dono entre builds.
+    registro.setdefault("aliases", {})[removido] = mantido["properties"]["uid"]
+    registro.setdefault("uids_retirados", {})[removido] = {
+        "em": quando, "para": mantido["properties"]["uid"], "motivo": motivo}
+    with open(REGISTRO_UIDS, "w", encoding="utf-8") as fh:
+        json.dump(registro, fh, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def fundir_duplicatas(features, auditoria):
+    """Funde registros que são a mesma casa.
+
+    Duas portas, as duas com auditoria:
+    1. `data/v5/fusoes_por_uid.json` — fusão conferida e declarada (par manter/remover).
+    2. Regra automática: mesmo `entity_id` (nome+uf idênticos), mesma coordenada ao 5º decimal,
+       `fontes` disjuntas (proveniências diferentes, sinal de reimportação) e nome que nomeia
+       uma casa. Ponto compartilhado por mais de 3 registros é centroide, não casa: fica fora.
+       `entity_id` **não** é id único (188 ids são compartilhados por 1.183 registros, sobretudo
+       nomes genéricos) — por isso a regra exige os outros três sinais.
+    """
+    quando = datetime.now(timezone.utc).date().isoformat()
+    ibge = _municipios_ibge()
+    por_uid = {f["properties"].get("uid"): f for f in features}
+    ponto = collections.Counter()
+    for f in features:
+        t = coords(f)
+        if t:
+            ponto[(round(t[0], 5), round(t[1], 5))] += 1
+
+    pares = []
+    manual = os.path.join(OUT_DIR, "fusoes_por_uid.json")
+    if os.path.exists(manual):
+        with open(manual, encoding="utf-8") as fh:
+            for item in json.load(fh):
+                pares.append((item["manter"], item["remover"], item.get("motivo", ""),
+                              item.get("municipio"), item.get("fontes"), "manual"))
+    ja = {r for _, r, *_ in pares}
+
+    grupos = collections.defaultdict(list)
+    for f in features:
+        grupos[f["properties"].get("entity_id")].append(f)
+    nao_fundidos = []
+    for eid, grupo in grupos.items():
+        if len(grupo) < 2:
+            continue
+        if norm(grupo[0]["properties"].get("nome")) in NOMES_GENERICOS:
+            continue
+        if len(norm(grupo[0]["properties"].get("nome"))) < 8:
+            continue
+        if any(f["properties"].get("contribuicao") for f in grupo):
+            continue
+        pts = {coords(f) and (round(coords(f)[0], 5), round(coords(f)[1], 5)) for f in grupo}
+        if len(pts) != 1:
+            continue
+        p = pts.pop()
+        ordenado = sorted(grupo, key=lambda f: f["properties"]["uid"])
+        motivo_skip = None
+        if ponto[p] > 3:
+            motivo_skip = (f"ponto compartilhado por {ponto[p]} registros (centroide, não casa): "
+                           "coordenada igual não decide")
+        elif set(ordenado[0]["properties"].get("fontes") or []) & \
+                set(ordenado[1]["properties"].get("fontes") or []):
+            motivo_skip = "mesma fonte nos dois registros: decidir exige conferir na origem"
+        if motivo_skip:
+            nao_fundidos.append({
+                "entity_id": eid, "nome": ordenado[0]["properties"].get("nome"),
+                "uids": [f["properties"]["uid"] for f in ordenado],
+                "fontes": [f["properties"].get("fontes") for f in ordenado],
+                "motivo": motivo_skip})
+            continue
+        for outro in ordenado[1:]:
+            a, b = ordenado[0]["properties"], outro["properties"]
+            if outro["properties"]["uid"] in ja:
+                continue
+            pares.append((a["uid"], b["uid"],
+                          "Mesmo nome, mesma UF, mesma coordenada e fontes distintas "
+                          f"({', '.join(a.get('fontes') or [])} × {', '.join(b.get('fontes') or [])}): "
+                          "reimportação da mesma casa.", None, None, "entity_id"))
+
+    removidos = set()
+    registros = []
+    for manter, remover, motivo, municipio, fontes, origem in pares:
+        keeper, outro = por_uid.get(manter), por_uid.get(remover)
+        if not keeper or not outro or remover in removidos:
+            continue
+        if not municipio and ibge is not None:
+            atual = keeper["properties"].get("municipio")
+            if not _eh_municipio(atual, keeper["properties"].get("uf"), ibge):
+                candidato = outro["properties"].get("municipio")
+                if _eh_municipio(candidato, outro["properties"].get("uf"), ibge):
+                    municipio = candidato
+        antes, depois = _mesclar_props(keeper, outro, municipio=municipio, fontes=fontes)
+        registros.append({
+            "mantido": manter, "absorvido": remover,
+            "nome": keeper["properties"].get("nome"),
+            "municipio_antes": antes["municipio"], "municipio_depois": depois["municipio"],
+            "fontes_antes": antes["fontes"], "fontes_depois": depois["fontes"],
+            "fonte_label_depois": depois["fonte_label"],
+            "antes": antes, "depois": depois,
+            "motivo": motivo, "origem": origem, "confirmado_em": quando,
+        })
+        _aposentar_uid(remover, keeper, motivo, quando)
+        removidos.add(remover)
+
+    auditoria["duplicatas"] = {"total_fundidos": len(registros), "registros": registros,
+                               "nao_fundidos": nao_fundidos,
+                               "camada_apos": len(features) - len(removidos)}
+    if registros:
+        print(f"duplicatas fundidas: {len(registros)} "
+              f"({', '.join(r['absorvido'] for r in registros)})")
+    return [f for f in features if f["properties"].get("uid") not in removidos]
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     base = json.load(open(BASE, encoding="utf-8"))["features"]
@@ -874,6 +1082,7 @@ def main():
     reparar_identidade(camada["features"], auditoria)
     sinalizar_defeitos(camada["features"], auditoria)
     aplicar_uids(camada["features"], auditoria)
+    camada["features"] = fundir_duplicatas(camada["features"], auditoria)
     json.dump(camada, open(os.path.join(OUT_DIR, "terreiros_nacional_v5.geojson"), "w",
                            encoding="utf-8"), ensure_ascii=False)
     auditoria["total"] = {

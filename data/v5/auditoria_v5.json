@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-26T15:15:24+00:00",
+ "gerado_em": "2026-12-27T12:23:17+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -2517,10 +2517,160 @@
   "proximo": 8267,
   "arquivo": "data/v5/registro_ids.json"
  },
+ "duplicatas": {
+  "total_fundidos": 1,
+  "registros": [
+   {
+    "mantido": "IAX-000851",
+    "absorvido": "IAX-007642",
+    "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+    "municipio_antes": "Federação",
+    "municipio_depois": "Salvador",
+    "fontes_antes": [
+     "ceao"
+    ],
+    "fontes_depois": [
+     "ceao",
+     "ceap"
+    ],
+    "fonte_label_depois": "v2_validado",
+    "antes": {
+     "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+     "municipio": "Federação",
+     "uf": "BA",
+     "fontes": [
+      "ceao"
+     ],
+     "num_fontes": 1,
+     "fonte_label": "v2_validado",
+     "geo_status": "coordenada_validada_responsavel"
+    },
+    "depois": {
+     "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+     "municipio": "Salvador",
+     "uf": "BA",
+     "fontes": [
+      "ceao",
+      "ceap"
+     ],
+     "num_fontes": 2,
+     "fonte_label": "v2_validado",
+     "geo_status": "coordenada_validada_responsavel"
+    },
+    "motivo": "Mesma casa, dois registros: o CEAO/UFBA gravou o bairro (Federação) no campo município e o CEAP/Mapa do Axé gravou a cidade (Salvador). Nome idêntico, mesma UF, mesma coordenada ao 6º decimal e o mesmo entity_id (e_4614a4d18858_BA) nos dois registros, porque o entity_id é derivado de nome+UF. O CEAP entrou depois sem conferência contra o registro que já estava na camada.",
+    "origem": "manual",
+    "confirmado_em": "2026-12-27"
+   }
+  ],
+  "nao_fundidos": [
+   {
+    "entity_id": "e_afb4b43d0d9d_SP",
+    "nome": "TENDA DE UMBANDA",
+    "uids": [
+     "IAX-002205",
+     "IAX-002993"
+    ],
+    "fontes": [
+     [
+      "receita_federal_cnpj"
+     ],
+     [
+      "receita_federal_cnpj"
+     ]
+    ],
+    "motivo": "mesma fonte nos dois registros: decidir exige conferir na origem"
+   },
+   {
+    "entity_id": "e_bb3efb9c3e44_SP",
+    "nome": "TENDA DE UMBANDA CABOCLO ROMPE MATO",
+    "uids": [
+     "IAX-002553",
+     "IAX-002658"
+    ],
+    "fontes": [
+     [
+      "receita_federal_cnpj"
+     ],
+     [
+      "receita_federal_cnpj"
+     ]
+    ],
+    "motivo": "mesma fonte nos dois registros: decidir exige conferir na origem"
+   },
+   {
+    "entity_id": "e_f6449513715a_BA",
+    "nome": "VIVA DEUS",
+    "uids": [
+     "IAX-003201",
+     "IAX-003531"
+    ],
+    "fontes": [
+     [
+      "receita_federal_cnpj"
+     ],
+     [
+      "receita_federal_cnpj"
+     ]
+    ],
+    "motivo": "mesma fonte nos dois registros: decidir exige conferir na origem"
+   },
+   {
+    "entity_id": "e_a7800ead14ca_PE",
+    "nome": "Centro Africano São João Batista",
+    "uids": [
+     "IAX-004233",
+     "IAX-007663"
+    ],
+    "fontes": [
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "ceap"
+     ]
+    ],
+    "motivo": "ponto compartilhado por 4 registros (centroide, não casa): coordenada igual não decide"
+   },
+   {
+    "entity_id": "e_dca924b6410f_PE",
+    "nome": "Centro Espírita Nossa  Senhora do Carmo",
+    "uids": [
+     "IAX-004906",
+     "IAX-004912",
+     "IAX-004913",
+     "IAX-004914",
+     "IAX-004915",
+     "IAX-004916"
+    ],
+    "fontes": [
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "mapeando_axe_csv"
+     ],
+     [
+      "mapeando_axe_csv"
+     ]
+    ],
+    "motivo": "ponto compartilhado por 8 registros (centroide, não casa): coordenada igual não decide"
+   }
+  ],
+  "camada_apos": 8264
+ },
  "total": {
   "v4_8": 8086,
   "novos": 179,
-  "camada_v5": 8265,
+  "camada_v5": 8264,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,

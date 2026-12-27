@@ -1,5 +1,6 @@
 {
  "aliases": {
+  "IAX-007642": "IAX-000851",
   "e_1805847bf782_BA": [
    "IAX-000397"
   ],
@@ -8285,6 +8286,11 @@
    "em": "2026-12-26",
    "motivo": "registro absorvido em fusão; a identidade passa a pertencer ao uid do registro que ficou",
    "para": "IAX-000397"
+  },
+  "IAX-007642": {
+   "em": "2026-12-27",
+   "motivo": "Mesma casa, dois registros: o CEAO/UFBA gravou o bairro (Federação) no campo município e o CEAP/Mapa do Axé gravou a cidade (Salvador). Nome idêntico, mesma UF, mesma coordenada ao 6º decimal e o mesmo entity_id (e_4614a4d18858_BA) nos dois registros, porque o entity_id é derivado de nome+UF. O CEAP entrou depois sem conferência contra o registro que já estava na camada.",
+   "para": "IAX-000851"
   }
  }
 }
