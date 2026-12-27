@@ -1,5 +1,6 @@
 {
  "aliases": {
+  "IAX-001690": "IAX-000851",
   "IAX-007642": "IAX-000851",
   "e_1805847bf782_BA": [
    "IAX-000397"
@@ -8286,6 +8287,11 @@
    "em": "2026-12-26",
    "motivo": "registro absorvido em fusão; a identidade passa a pertencer ao uid do registro que ficou",
    "para": "IAX-000397"
+  },
+  "IAX-001690": {
+   "em": "2026-12-27",
+   "motivo": "Terceiro registro da mesma casa, que a regra automática não via porque o entity_id é derivado de nome+UF e o nome está em outra grafia: 'ILE IYA OMI ASE IYAMASE - GANTOIS' (SEFAZ/Salvador, cadastro da casa) contra 'Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)' (CEAO/UFBA + CEAP). Os dois pontos estão a 10 m (o registro SEFAZ em -12.9957006,-38.5078481). O registro SEFAZ não traz município; o que fica já tem Salvador/BA conferido no IBGE.",
+   "para": "IAX-000851"
   },
   "IAX-007642": {
    "em": "2026-12-27",

@@ -1,0 +1,20 @@
+[
+ {
+  "manter": "IAX-000851",
+  "remover": "IAX-007642",
+  "municipio": "Salvador",
+  "fontes": ["ceao", "ceap"],
+  "motivo": "Mesma casa, dois registros: o CEAO/UFBA gravou o bairro (Federação) no campo município e o CEAP/Mapa do Axé gravou a cidade (Salvador). Nome idêntico, mesma UF, mesma coordenada ao 6º decimal e o mesmo entity_id (e_4614a4d18858_BA) nos dois registros, porque o entity_id é derivado de nome+UF. O CEAP entrou depois sem conferência contra o registro que já estava na camada.",
+  "confirmado_em": "2026-12-27",
+  "confirmado_por": "coordenação (Leonardo Nascimento)"
+ },
+ {
+  "manter": "IAX-000851",
+  "remover": "IAX-001690",
+  "municipio": null,
+  "fontes": null,
+  "motivo": "Terceiro registro da mesma casa, que a regra automática não via porque o entity_id é derivado de nome+UF e o nome está em outra grafia: 'ILE IYA OMI ASE IYAMASE - GANTOIS' (SEFAZ/Salvador, cadastro da casa) contra 'Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)' (CEAO/UFBA + CEAP). Os dois pontos estão a 10 m (o registro SEFAZ em -12.9957006,-38.5078481). O registro SEFAZ não traz município; o que fica já tem Salvador/BA conferido no IBGE.",
+  "confirmado_em": "2026-12-27",
+  "confirmado_por": "coordenação (Leonardo Nascimento)"
+ }
+]

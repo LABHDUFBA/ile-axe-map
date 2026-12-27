@@ -1,0 +1,12 @@
+{
+ "revisados_sem_fusao": [
+  {
+   "uids": ["IAX-004233", "IAX-007663"],
+   "nome": "Centro Africano São João Batista / Terreiro Áfrico Brasileiro São João Batista",
+   "decisao": "manter os dois",
+   "evidencia": "Parecem duplicata porque dividem a coordenada -7.9642859,-34.8443704, mas os endereços de origem são de cidades diferentes: IAX-004233 (Mapeando Axé) traz 2ª Travessa da Mangueira, 158, Vila Esperança/Bultrins, Olinda, CEP 53320-400, e o geocoder não casou esse endereço; IAX-007663 (CEAP) traz Rua Rita Antônio Félix, Quadra 31 Lote 1, Nova Descoberta, Recife, CEP 52090-240, com coordenada própria em -8.0069,-34.9026. O ponto compartilhado fica a 8,0 km da coordenada do CEAP e a 6,5 km do endereço de Olinda, e nele há 4 registros, todos com 'João Batista' no nome e todos validados por busca de nome (Places) — é ponto de busca, não endereço. A coordenada igual, portanto, não sustenta a fusão; fundir apagaria uma das duas casas.",
+   "confirmado_em": "2026-12-27",
+   "confirmado_por": "coordenação (Leonardo Nascimento)"
+  }
+ ]
+}

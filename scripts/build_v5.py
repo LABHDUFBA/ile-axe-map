@@ -850,7 +850,11 @@ def _mesclar_props(keeper, outro, municipio=None, fontes=None):
     if municipio:
         p["municipio"] = municipio
     # Cobertura: preenche o que o que fica não tem, sem tocar em dado de pessoa nem no uid.
+    # Campos "_anterior" descrevem a história da coordenada do registro absorvido; copiá-los
+    # para o que fica grava o passado de outro registro no registro errado.
     for k, v in (outro["properties"] or {}).items():
+        if k.endswith("_anterior"):
+            continue
         if k in CAMPO_PESSOAL or k in ("uid", "entity_id", "nome", "municipio", "uf", "fontes",
                                        "num_fontes", "fonte_label", "geo_status"):
             continue
@@ -872,6 +876,22 @@ def _aposentar_uid(removido, mantido, motivo, quando):
         "em": quando, "para": mantido["properties"]["uid"], "motivo": motivo}
     with open(REGISTRO_UIDS, "w", encoding="utf-8") as fh:
         json.dump(registro, fh, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def registrar_revisoes(auditoria):
+    """Registra na auditoria os pares conferidos e deliberadamente não fundidos.
+
+    A regra automática só olha `entity_id` (nome+uf). Pares que a conferência humana julgou
+    separados — porque o endereço de origem, o CEP ou a distância desmentem a duplicata — não
+    aparecem em `nao_fundidos` (que é lista de pendência) e sumiriam do registro. Ficam aqui,
+    com a evidência e a data, sem virar pendência outra vez.
+    """
+    caminho = os.path.join(OUT_DIR, "decisoes_duplicatas.json")
+    if not os.path.exists(caminho):
+        return
+    decisao = json.load(open(caminho, encoding="utf-8"))
+    auditoria.setdefault("duplicatas", {})["revisados_sem_fusao"] = decisao.get(
+        "revisados_sem_fusao", [])
 
 
 def fundir_duplicatas(features, auditoria):
@@ -1083,6 +1103,7 @@ def main():
     sinalizar_defeitos(camada["features"], auditoria)
     aplicar_uids(camada["features"], auditoria)
     camada["features"] = fundir_duplicatas(camada["features"], auditoria)
+    registrar_revisoes(auditoria)
     json.dump(camada, open(os.path.join(OUT_DIR, "terreiros_nacional_v5.geojson"), "w",
                            encoding="utf-8"), ensure_ascii=False)
     auditoria["total"] = {

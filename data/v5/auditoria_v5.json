@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-27T12:23:17+00:00",
+ "gerado_em": "2026-12-27T12:40:40+00:00",
  "base": {
   "arquivo": "v4_8",
   "n": 8036
@@ -2518,7 +2518,7 @@
   "arquivo": "data/v5/registro_ids.json"
  },
  "duplicatas": {
-  "total_fundidos": 1,
+  "total_fundidos": 2,
   "registros": [
    {
     "mantido": "IAX-000851",
@@ -2558,6 +2558,51 @@
      "geo_status": "coordenada_validada_responsavel"
     },
     "motivo": "Mesma casa, dois registros: o CEAO/UFBA gravou o bairro (Federação) no campo município e o CEAP/Mapa do Axé gravou a cidade (Salvador). Nome idêntico, mesma UF, mesma coordenada ao 6º decimal e o mesmo entity_id (e_4614a4d18858_BA) nos dois registros, porque o entity_id é derivado de nome+UF. O CEAP entrou depois sem conferência contra o registro que já estava na camada.",
+    "origem": "manual",
+    "confirmado_em": "2026-12-27"
+   },
+   {
+    "mantido": "IAX-000851",
+    "absorvido": "IAX-001690",
+    "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+    "municipio_antes": "Salvador",
+    "municipio_depois": "Salvador",
+    "fontes_antes": [
+     "ceao",
+     "ceap"
+    ],
+    "fontes_depois": [
+     "ceao",
+     "sefaz",
+     "ceap"
+    ],
+    "fonte_label_depois": "v2_validado",
+    "antes": {
+     "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+     "municipio": "Salvador",
+     "uf": "BA",
+     "fontes": [
+      "ceao",
+      "ceap"
+     ],
+     "num_fontes": 2,
+     "fonte_label": "v2_validado",
+     "geo_status": "coordenada_validada_responsavel"
+    },
+    "depois": {
+     "nome": "Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)",
+     "municipio": "Salvador",
+     "uf": "BA",
+     "fontes": [
+      "ceao",
+      "sefaz",
+      "ceap"
+     ],
+     "num_fontes": 3,
+     "fonte_label": "v2_validado",
+     "geo_status": "coordenada_validada_responsavel"
+    },
+    "motivo": "Terceiro registro da mesma casa, que a regra automática não via porque o entity_id é derivado de nome+UF e o nome está em outra grafia: 'ILE IYA OMI ASE IYAMASE - GANTOIS' (SEFAZ/Salvador, cadastro da casa) contra 'Ilê Iyá Omi Axé Iyamassê (Terreiro do Gantois)' (CEAO/UFBA + CEAP). Os dois pontos estão a 10 m (o registro SEFAZ em -12.9957006,-38.5078481). O registro SEFAZ não traz município; o que fica já tem Salvador/BA conferido no IBGE.",
     "origem": "manual",
     "confirmado_em": "2026-12-27"
    }
@@ -2665,12 +2710,25 @@
     "motivo": "ponto compartilhado por 8 registros (centroide, não casa): coordenada igual não decide"
    }
   ],
-  "camada_apos": 8264
+  "camada_apos": 8263,
+  "revisados_sem_fusao": [
+   {
+    "uids": [
+     "IAX-004233",
+     "IAX-007663"
+    ],
+    "nome": "Centro Africano São João Batista / Terreiro Áfrico Brasileiro São João Batista",
+    "decisao": "manter os dois",
+    "evidencia": "Parecem duplicata porque dividem a coordenada -7.9642859,-34.8443704, mas os endereços de origem são de cidades diferentes: IAX-004233 (Mapeando Axé) traz 2ª Travessa da Mangueira, 158, Vila Esperança/Bultrins, Olinda, CEP 53320-400, e o geocoder não casou esse endereço; IAX-007663 (CEAP) traz Rua Rita Antônio Félix, Quadra 31 Lote 1, Nova Descoberta, Recife, CEP 52090-240, com coordenada própria em -8.0069,-34.9026. O ponto compartilhado fica a 8,0 km da coordenada do CEAP e a 6,5 km do endereço de Olinda, e nele há 4 registros, todos com 'João Batista' no nome e todos validados por busca de nome (Places) — é ponto de busca, não endereço. A coordenada igual, portanto, não sustenta a fusão; fundir apagaria uma das duas casas.",
+    "confirmado_em": "2026-12-27",
+    "confirmado_por": "coordenação (Leonardo Nascimento)"
+   }
+  ]
  },
  "total": {
   "v4_8": 8086,
   "novos": 179,
-  "camada_v5": 8264,
+  "camada_v5": 8263,
   "sem_geometria": [],
   "por_uf_novos": {
    "AM": 172,
