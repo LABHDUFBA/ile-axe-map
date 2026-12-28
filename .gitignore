@@ -57,3 +57,7 @@ data/cnefe/progresso.json
 # repositório é público. Ver POLITICA_DE_CONTRIBUICOES.md.
 data/contribuicoes/_privado/
 !data/contribuicoes/_privado/.gitkeep
+
+# Malha municipal do IBGE (insumo da correção de município/UF): grande e
+# derivável — baixar de novo, não versionar. Ver scripts/corrigir_municipio_malha.py.
+data/ibge/

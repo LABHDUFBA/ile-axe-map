@@ -2923,5 +2923,72 @@
    "aviso": "payload com allowlist antiga: `versao_registro` não entra até o próximo build (scripts/kv_payload_v5.py)"
   },
   "nao_alterado": "valores de `versao_registro` e a ordem de `fontes` ficaram como estavam; rótulo canônico não foi reescrito"
+ },
+ "municipio": {
+  "regra": "municipio/uf vindos do polígono municipal do IBGE 2022 (ponto-em-polígono) quando o valor atual estava vazio ou não era município da UF; em feição oculta (coordenada-centroide) o bairro sai e o município fica vazio",
+  "fonte": "IBGE, malha municipal 2022 (qualidade intermediária) + localidades/municipios (nomes e UF)",
+  "conferencia_externa": {
+   "servico": "Google Geocoding reverso (result_type=administrative_area_level_2)",
+   "uso": "apenas conferência; nenhuma resposta do Google gravada na camada",
+   "amostra": 40,
+   "concordantes": 40,
+   "divergentes": 0,
+   "sem_resposta": 0,
+   "data": "2026-12-28"
+  },
+  "confirmado_em": "2026-12-28",
+  "total_corrigido": 2040,
+  "era_bairro": 1222,
+  "estava_vazio": 818,
+  "bairro_retirado_de_oculto": 10,
+  "sem_poligono": 1,
+  "por_geo_status": {
+   "herdado_v2_validado": 1717,
+   "contribuicao_lideranca": 1,
+   "places_v44_validado": 33,
+   "places_v46_validado": 3,
+   "geocode_cnpj_v46_validado": 8,
+   "fonte_propria_receita_federal_cnpj": 52,
+   "fonte_propria_mapeando_axe_csv": 109,
+   "fonte_propria_ceap": 5,
+   "fonte_osm_alta_confianca": 112
+  },
+  "exemplos": [
+   {
+    "uid": "IAX-000001",
+    "antes_municipio": "bairro (guardado fora do repositório)",
+    "antes_uf": "BA",
+    "depois_municipio": "Salvador",
+    "depois_uf": "BA"
+   },
+   {
+    "uid": "IAX-000002",
+    "antes_municipio": "bairro (guardado fora do repositório)",
+    "antes_uf": "BA",
+    "depois_municipio": "Salvador",
+    "depois_uf": "BA"
+   },
+   {
+    "uid": "IAX-000003",
+    "antes_municipio": "bairro (guardado fora do repositório)",
+    "antes_uf": "BA",
+    "depois_municipio": "Salvador",
+    "depois_uf": "BA"
+   },
+   {
+    "uid": "IAX-000004",
+    "antes_municipio": "bairro (guardado fora do repositório)",
+    "antes_uf": "BA",
+    "depois_municipio": "Salvador",
+    "depois_uf": "BA"
+   },
+   {
+    "uid": "IAX-000005",
+    "antes_municipio": "bairro (guardado fora do repositório)",
+    "antes_uf": "BA",
+    "depois_municipio": "Salvador",
+    "depois_uf": "BA"
+   }
+  ]
  }
 }

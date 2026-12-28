@@ -349,6 +349,35 @@ do estado correto, não à casa correta. O mesmo defeito aparece em menor escala
 identificadores repetidos somam 468 registros excedentes, e outros 163 registros não têm identificador
 nenhum. Ambos permanecem no mapa e estão listados para auditoria.
 
+### 6.5. Correção de dezembro de 2026: município e UF decididos pela malha do IBGE
+
+A base herdada do v2 usa o campo `municipio` para coisas diferentes: às vezes o município, às vezes o
+**bairro** (Liberdade, Paripe, Plataforma, em Salvador). Na camada v5 havia 2.040 registros visíveis
+com município vazio ou com nome que não é município da UF declarada, e outros 102 sem UF.
+
+**Procedimento.** Para cada registro visível com município vazio ou inválido, `municipio` e `uf` passam
+a ser os do polígono municipal do IBGE (malha 2022, qualidade intermediária) que contém a coordenada —
+ponto-em-polígono executado localmente, sem enviar nada a serviço externo. A lista de nomes e siglas
+vem das localidades do IBGE. A conferência externa foi feita depois, por amostra: 40 feições
+comparadas ao Geocoding reverso do Google, 40 concordantes (28/12/2026). O Google serviu apenas de
+conferência — nenhuma coordenada, nome ou endereço do Google foi gravado na camada.
+
+**Bairro não fica no arquivo.** Quando o valor anterior era bairro, ele sai da camada e vai para
+`~/.hermes/cofre/ileaxe-privado/bairros_v2_2026-12-28.json`, fora do repositório: o mapa publica
+município e UF, e bairro é localização fina. O campo `municipio_anterior`, que guardava bairro em
+alguns registros, foi removido da camada (751 registros tinham a chave, 4 com valor).
+
+**Registros ocultos.** Em feição oculta a coordenada é centroide, não ponto da casa: não serve para
+decidir município. Nesses casos o bairro sai do campo e o município fica vazio — melhor sem dado do
+que com dado errado. Registros ocultos cujo `municipio` é nome de município de outra UF (por exemplo
+`Belém` declarado em `PI`) foram mantidos como estão: são divergência de UF, não bairro, e seguem
+ocultos.
+
+**Resultado.** Município vazio entre os visíveis: 818 → 1 (uma coordenada em área de baía, sem
+polígono). Sem UF: 102 → 0. Município inválido para a UF: 1.222 → 0. A operação é reproduzida por
+`scripts/corrigir_municipio_malha.py` (`--seco` por padrão, `--aplicar` grava) e o registro fica em
+`data/v5/auditoria_v5.json`, bloco `municipio`, sem nomes de bairro.
+
 ## 7. Categorias de navegação
 
 A interface produz uma categoria derivada para permitir filtros e diferenciação visual. Essa classificação é calculada no navegador e não substitui os campos originais das fontes.
