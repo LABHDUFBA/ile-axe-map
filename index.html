@@ -940,7 +940,12 @@
       else if (p.geo_status && String(p.geo_status).indexOf('fonte_declarada_aproximada') !== -1) displayProps.geo_status = 'Localização aproximada pelo endereço — em validação';
       else if (p.geo_status && String(p.geo_status).indexOf('centroide_municipio') !== -1) displayProps.geo_status = 'Localização aproximada (centro do município) — em validação';
       else if (p.geo_status) displayProps.geo_status = 'Localização em validação';
-      const [lng, lat] = feature.geometry.coordinates;
+      // Coordenada chega de fonte de terceiro e de contribuição, não é numérica por construção:
+      // um valor em texto iria direto para o href do OpenStreetMap, que é innerHTML, e quebraria
+      // o atributo. Aqui ela vira número ou o registro fica sem link e sem voo de câmera.
+      const coords = (feature.geometry && Array.isArray(feature.geometry.coordinates)) ? feature.geometry.coordinates : [];
+      const lng = Number(coords[0]), lat = Number(coords[1]);
+      const temCoordenada = Number.isFinite(lat) && Number.isFinite(lng);
       $('detail-nacao').textContent = rotuloTrad(p) + ' · ' + rotuloNacao(p);
       $('detail-title').textContent = getName(p);
       let html = '';
@@ -1012,10 +1017,11 @@
       } else {
         html += '<a class="detail__link" href="' + formLink(p, 'corrigir') + '">Corrigir alguma informação ↗</a>';
       }
-      html += '<a class="detail__link" href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng + '" target="_blank" rel="noopener">Ver no OpenStreetMap ↗</a>';
+      if (temCoordenada) html += '<a class="detail__link" href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng + '" target="_blank" rel="noopener noreferrer">Ver no OpenStreetMap ↗</a>';
       html += '<a class="detail__link detail__link--warm" href="contribuir.html?registro=' + encodeURIComponent(String(p.entity_id || '')) + '&acao=retirar">Solicitar retirada deste registro ↗</a>';
       $('detail-body').innerHTML = html;
       $('detail').classList.add('open'); $('detail').setAttribute('aria-hidden', 'false'); $('detail-close').focus();
+      if (!temCoordenada) return;
       if (!reduceMotion) map.flyTo([lat, lng], Math.max(map.getZoom(), 13), { duration: .6 });
       else map.setView([lat, lng], Math.max(map.getZoom(), 13), { animate: false });
     }
