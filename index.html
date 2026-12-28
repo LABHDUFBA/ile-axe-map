@@ -901,6 +901,12 @@
       return (p.fontes || []).indexOf('contribuicao_casa') !== -1;
     }
 
+    // Endereço que a busca pode indexar: só o autorizado. A trava da ficha não serve
+    // para a busca, que monta o texto de cada registro sem passar pela ficha.
+    function enderecoBuscavel(p) {
+      return (p.endereco && temAutorizacaoEndereco(p)) ? p.endereco : '';
+    }
+
     function showDetail(feature, trigger) {
       if (popup) { popup.remove(); popup = null; }
       if (pickerPopup) { pickerPopup.remove(); pickerPopup = null; }
@@ -1060,7 +1066,7 @@
           // O placeholder promete estado e tradição: incluir os rótulos e o nome do estado
           // por extenso. Sem isso, "Bahia" não achava nada (só existia "BA").
           const haystack = fold([getName(p), p.nome_anterior, p.nacao, (p._nacoes || []).join(' '),
-                                 rotuloTrad(p), p.municipio, p.endereco, p.uf, nomeUF(p.uf)].join(' '));
+                                 rotuloTrad(p), p.municipio, enderecoBuscavel(p), p.uf, nomeUF(p.uf)].join(' '));
           if (!haystack.includes(q)) return false;
         }
         return activeTrad.has(f.properties._tradicao) && passaNacao(f.properties) && activeFonte.has(getFonteLabel(f.properties));
@@ -1106,7 +1112,7 @@
           var qb = fold(searchQuery);
           ocultosBusca = features.filter(function(f) {
             var p = f.properties;
-            return isAproximado(p) && fold((getName(p) || '') + ' ' + (p.nome_anterior || '') + ' ' + (p.nacao || '') + ' ' + (p.municipio || '') + ' ' + (p.endereco || '') + ' ' + (p.uf || '')).indexOf(qb) !== -1;
+            return isAproximado(p) && fold((getName(p) || '') + ' ' + (p.nome_anterior || '') + ' ' + (p.nacao || '') + ' ' + (p.municipio || '') + ' ' + enderecoBuscavel(p) + ' ' + (p.uf || '')).indexOf(qb) !== -1;
           }).length;
         }
         if (ocultosBusca) {

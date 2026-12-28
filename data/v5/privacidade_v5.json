@@ -1,0 +1,712 @@
+{
+ "aplicado_em": "2026-12-28T07:48:10+00:00",
+ "camada": "terreiros_nacional_v5.geojson",
+ "registros": 8263,
+ "resumo": {
+  "geo_cnefe.cod_unico_endereco": 58,
+  "ponto_referencia": 17,
+  "contribuicao.itens_nao_publicados": 6,
+  "contribuicao.representacao": 2,
+  "endereco": 1
+ },
+ "mudancas": [
+  {
+   "uid": "IAX-000011",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-000397",
+   "campo": "endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "sem autorização da casa"
+  },
+  {
+   "uid": "IAX-000397",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-001583",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-003458",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-003458",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil de quem respondeu",
+    "e-mail e telefone de contato",
+    "ponto de referência"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-007525",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-007525",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-007564",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-007564",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil de quem respondeu",
+    "e-mail de contato",
+    "ponto de referência declarado"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-007601",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008036",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008036",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008037",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008037",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008038",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008038",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008039",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008040",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008040",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008041",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008042",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008043",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008043",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008044",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008044",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008045",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008045",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008046",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008047",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008048",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008049",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008050",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008050",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008051",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008052",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008053",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008054",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008054",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008055",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008055",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008056",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008057",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008057",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008058",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008058",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008059",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008059",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008060",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008061",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008062",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008062",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008063",
+   "campo": "ponto_referencia",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "referência de acesso nunca é publicada"
+  },
+  {
+   "uid": "IAX-008063",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008064",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008065",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008066",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008067",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008068",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008069",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008070",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008070",
+   "campo": "contribuicao.representacao",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": "sim — liderança identificada na mensagem",
+   "motivo": "parênteses citavam nome de pessoa"
+  },
+  {
+   "uid": "IAX-008071",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008071",
+   "campo": "contribuicao.representacao",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": "sim — liderança em cópia na mensagem",
+   "motivo": "parênteses citavam nome de pessoa"
+  },
+  {
+   "uid": "IAX-008072",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008073",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008073",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil de quem respondeu",
+    "telefone e e-mail de contato",
+    "número do endereço"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-008074",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008075",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008076",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008077",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008077",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil e nome de santo de quem respondeu",
+    "telefone de contato",
+    "e-mail de contato",
+    "nomes de pessoas citados na genealogia da casa (o dirigente e seus ascendentes de santo)"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-008078",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008079",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008080",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008081",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008082",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008082",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil de quem respondeu",
+    "e-mail e telefone de contato",
+    "ponto de referência"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-008083",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008083",
+   "campo": "contribuicao.itens_nao_publicados",
+   "acao": "editado",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": [
+    "nome civil de quem respondeu",
+    "e-mail e telefone de contato",
+    "número do imóvel, a pedido da casa"
+   ],
+   "motivo": "parênteses citavam nome de pessoa ou ponto de referência"
+  },
+  {
+   "uid": "IAX-008084",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008085",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008086",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": null,
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  },
+  {
+   "uid": "IAX-008087",
+   "campo": "geo_cnefe.cod_unico_endereco",
+   "acao": "removido",
+   "antes": "[retido — valor removido da camada, guardado fora do repositório]",
+   "depois": null,
+   "motivo": "identificador de endereço exato no CNEFE"
+  }
+ ],
+ "nota": "Antes/depois por registro, com os valores retidos fora do repositório (cofre privado), porque o próprio valor é o dado que não pode ser publicado."
+}

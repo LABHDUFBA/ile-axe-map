@@ -2738,5 +2738,18 @@
    "atlas_axe": 172,
    "axes_unb": 7
   }
+ },
+ "privacidade": {
+  "confirmado_em": "2026-12-28T07:48:10+00:00",
+  "regra": "scripts/privacidade.py (aplicada no build e no payload)",
+  "resumo": {
+   "geo_cnefe.cod_unico_endereco": 58,
+   "ponto_referencia": 17,
+   "contribuicao.itens_nao_publicados": 6,
+   "contribuicao.representacao": 2,
+   "endereco": 1
+  },
+  "detalhe_por_registro": "data/v5/privacidade_v5.json",
+  "valores_retidos": "guardados fora do repositório (cofre privado), por serem o dado que não se publica"
  }
 }

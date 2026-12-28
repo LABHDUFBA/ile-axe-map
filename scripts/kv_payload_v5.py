@@ -17,9 +17,13 @@ import collections
 import hashlib
 import json
 import os
+import sys
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import privacidade  # noqa: E402  (regra de publicação de campos sensíveis)
+
 LAYER = os.path.join(REPO, "data", "v5", "terreiros_nacional_v5.geojson")
 OUT = os.path.join(REPO, "data", "v5", "kv_payload.json")
 
@@ -27,7 +31,7 @@ CAMADAS_PUBLICAS = (
     "uid", "nome", "municipio", "uf", "bairro", "localidade", "tradicao", "tradicoes_adicionais",
     "nacoes", "linhas", "raiz", "pratica", "cruzamento", "fonte_label", "fontes",
     "num_fontes", "geo_status", "ano_fundacao", "foto_thumb", "regente", "entity_id",
-    "nacao", "categoria", "nome_anterior", "endereco", "ponto_referencia", "instagram",
+    "nacao", "categoria", "nome_anterior", "endereco", "instagram",
     "contribuicao", "coord_confirmada_por", "geo_cnefe",
 )
 
@@ -42,7 +46,9 @@ def main():
     saida = []
     removidos = collections.Counter()
     for f in feats:
-        props = f.get("properties") or {}
+        # Mesmo que a camada em disco esteja velha, o payload nunca sai com campo
+        # que a regra de privacidade proíbe (scripts/privacidade.py).
+        props, _ = privacidade.sanitizar(f.get("properties") or {})
         novos = {}
         for k, v in props.items():
             if k in CAMADAS_PUBLICAS:

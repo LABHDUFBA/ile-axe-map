@@ -376,6 +376,18 @@ A governança responsável do atlas deve compreender:
 
 Solicitações de correção, atualização ou retirada podem ser encaminhadas a **ileaxemap@gmail.com**. Uma política pública de governança, com prazos, critérios e modalidades de resposta, deverá acompanhar as próximas versões.
 
+### 8.1 Campos publicados e campos retidos
+
+A camada publicada e o payload da API obedecem à mesma regra, aplicada automaticamente no build (`scripts/privacidade.py`, chamado por `scripts/build_v5.py` e por `scripts/kv_payload_v5.py`), e não a uma limpeza manual que se perde na próxima reconstrução:
+
+- **endereço** só é publicado quando a própria casa o enviou e autorizou o uso (`contribuicao.autorizacao`, ou a fonte `contribuicao_casa`). São 56 registros entre 8.263. Sem autorização, o campo não é publicado ainda que conste da submissão.
+- **ponto de referência**, o texto que descreve o caminho até a casa, nunca é publicado: identifica a entrada e não acrescenta informação ao mapa, que já tem coordenada.
+- **código de endereço do CNEFE** (`geo_cnefe.cod_unico_endereco`) não é publicado, porque é a chave que devolve rua e número na base do IBGE. A fonte e o nível de precisão permanecem.
+- **dados de quem respondeu** (nome civil, telefone, e-mail) não são publicados. A ficha guarda o tipo de contribuição, a data, o canal, a relação com a casa e o teor da autorização.
+- **nome de terceiro**, liderança ou ancestral citado na genealogia, só é publicado com consentimento registrado.
+
+Cada retirada fica registrada em `data/v5/privacidade_v5.json`, com `uid`, campo, motivo e data — sem o valor retirado, que é exatamente o dado que não deve ser publicado. A versão 5 aplicou a regra a 84 ocorrências em 59 registros (17 pontos de referência, 58 códigos de endereço, 1 endereço sem autorização, 8 descrições de contribuição com nome de terceiro entre parênteses).
+
 ---
 
 ## 9. Reprodutibilidade e artefatos públicos
@@ -457,6 +469,10 @@ O conjunto de dados deve adotar versionamento explícito. Cada nova publicação
 - alterações na granularidade espacial;
 - testes de consistência executados;
 - responsável pela revisão.
+
+### Histórico público do repositório
+
+Os arquivos GeoJSON versionados guardam o estado de cada momento: versões anteriores da camada continuam acessíveis no histórico do Git e podem conter campos que a versão atual deixou de publicar. Corrigir o histórico exigiria reescrever todos os commits, o que invalidaria os identificadores citados em publicações. Por isso a política é não reescrever: o estado publicado é o da versão vigente, e a regra de publicação passa a ser aplicada no próprio build, de modo que o campo removido não volte nas próximas versões. Quem precisar do estado histórico deve lê-lo como registro de processo, não como versão publicada.
 
 ### Prioridades para a próxima versão
 

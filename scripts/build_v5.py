@@ -35,6 +35,8 @@ import unicodedata
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import privacidade  # noqa: E402  (regra de publicação de campos sensíveis)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from taxonomia_v48 import convert_token, norm, tokens_of  # noqa: E402
 
@@ -1104,6 +1106,15 @@ def main():
     aplicar_uids(camada["features"], auditoria)
     camada["features"] = fundir_duplicatas(camada["features"], auditoria)
     registrar_revisoes(auditoria)
+    # A regra de privacidade é aplicada aqui, no último passo antes de gravar, para que
+    # nenhum caminho do build publique ponto de referência, código de endereço ou
+    # endereço sem autorização. Ver scripts/privacidade.py.
+    retirados = 0
+    for feat in camada["features"]:
+        props, mudancas = privacidade.sanitizar(feat.get("properties") or {})
+        feat["properties"] = props
+        retirados += len(mudancas)
+    auditoria["privacidade"] = {"campos_ajustados": retirados}
     json.dump(camada, open(os.path.join(OUT_DIR, "terreiros_nacional_v5.geojson"), "w",
                            encoding="utf-8"), ensure_ascii=False)
     auditoria["total"] = {
