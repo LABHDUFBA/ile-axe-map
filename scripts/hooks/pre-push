@@ -1,0 +1,25 @@
+#!/bin/sh
+# Hook de pré-push: a camada publicável passa pela barreira antes de subir.
+# O site é servido direto do branch main pelo GitHub Pages; um push publica.
+# Instalado por scripts/instalar_hooks.sh (não é copiado pelo git clone).
+
+topo=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$topo" || exit 0
+
+if [ ! -f scripts/checar_camada.py ]; then
+    echo "pre-push: scripts/checar_camada.py ausente; conferência não executada." >&2
+    exit 1
+fi
+
+echo "pre-push: conferindo a camada publicável..."
+if ! python3 scripts/checar_camada.py --sem-payload; then
+    cat >&2 <<'FIM'
+
+Push abortado: a camada em disco não passou na conferência de privacidade.
+Corrija o dado ou a lista data/v5/enderecos_autorizados.json e tente de novo.
+Para publicar mesmo assim (não faça sem decisão registrada):
+    git push --no-verify
+FIM
+    exit 1
+fi
+exit 0

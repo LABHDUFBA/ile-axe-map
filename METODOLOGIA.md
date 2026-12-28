@@ -388,6 +388,27 @@ A camada publicada e o payload da API obedecem à mesma regra, aplicada automati
 
 Cada retirada fica registrada em `data/v5/privacidade_v5.json`, com `uid`, campo, motivo e data — sem o valor retirado, que é exatamente o dado que não deve ser publicado. A versão 5 aplicou a regra a 84 ocorrências em 59 registros (17 pontos de referência, 58 códigos de endereço, 1 endereço sem autorização, 8 descrições de contribuição com nome de terceiro entre parênteses).
 
+### 8.2 Barreira automática de publicação
+
+A regra da seção 8.1 vale para o que o build produz. Para valer também para o arquivo que o mundo baixa — inclusive quando alguém reconstrói à mão, roda um script avulso ou edita o GeoJSON direto —, a camada e o payload passam por uma conferência própria:
+
+```text
+python3 scripts/checar_camada.py
+```
+
+O verificador (`scripts/checar_camada.py`) lê o arquivo, não o código do build, e reprova com status 1 quando encontra:
+
+- campo proibido em qualquer profundidade — `ponto_referencia`, `cod_unico_endereco`, `telefone`, `email`, `contato`, `responsavel`, `cpf`, entre outros;
+- e-mail, telefone ou CPF em qualquer valor textual, inclusive dentro de `contribuicao` e `geo_cnefe`;
+- endereço publicado cujo `uid` não conste de `data/v5/enderecos_autorizados.json` — a lista nominal dos 56 registros com autorização registrada. Endereço novo exige entrada explícita nessa lista, com a autorização correspondente;
+- coordenada ausente, não numérica, infinita ou fora da caixa do Brasil;
+- `uid` ausente, repetido ou fora do padrão `IAX-000000`;
+- divergência entre camada e payload da API (número de feições ou conjunto de `uid`).
+
+A barreira é acionada em três pontos. O hook `scripts/hooks/pre-push` (instalado por `scripts/instalar_hooks.sh`) roda a conferência antes de qualquer `git push` e aborta o envio em caso de erro — é o ponto que age **antes** da publicação, porque o site é servido direto do branch `main`. O workflow `.github/workflows/verificacao.yml` roda a mesma conferência a cada push e a cada pull request, e registra o `sha256` e o número de feições do arquivo publicado no log da execução. E o build do payload (`scripts/kv_payload_v5.py`) já aplica `scripts/privacidade.py` antes de gravar, de modo que a API não herda defeito da camada em disco.
+
+A conferência é de contrato, não de verdade: ela garante que nenhum campo proibido, dado pessoal ou endereço sem autorização atravesse a publicação, e não que a coordenada esteja correta, que o nome seja o da casa ou que a categoria esteja certa. Esses erros continuam dependendo de verificação humana e de conferência com as comunidades.
+
 ---
 
 ## 9. Reprodutibilidade e artefatos públicos

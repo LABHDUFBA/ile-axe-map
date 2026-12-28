@@ -1,0 +1,35 @@
+# Barreira de privacidade no GitHub Actions.
+# Não está ativa: o token de publicação da organização não tem o escopo
+# `workflow`, que o GitHub exige para criar arquivos em .github/workflows/.
+# Para ativar, copiar para .github/workflows/verificacao.yml com um token
+# com esse escopo (ou pela interface do GitHub). O gate que vale hoje é o
+# hook local .git/hooks/pre-push (scripts/hooks/pre-push).
+name: verificação da camada
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  privacidade:
+    name: privacidade e integridade da camada v5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir camada publicável
+        run: python3 scripts/checar_camada.py --sem-payload
+      - name: Resumo do arquivo publicado
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          p = "data/v5/terreiros_nacional_v5.geojson"
+          b = open(p, "rb").read()
+          print(f"{p}: {len(b):,} bytes | sha256 {hashlib.sha256(b).hexdigest()[:12]}")
+          print(f"feições: {len(json.loads(b)['features'])}")
+          PY
