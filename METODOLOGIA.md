@@ -495,6 +495,14 @@ O conjunto de dados deve adotar versionamento explícito. Cada nova publicação
 
 Os arquivos GeoJSON versionados guardam o estado de cada momento: versões anteriores da camada continuam acessíveis no histórico do Git e podem conter campos que a versão atual deixou de publicar. Corrigir o histórico exigiria reescrever todos os commits, o que invalidaria os identificadores citados em publicações. Por isso a política é não reescrever: o estado publicado é o da versão vigente, e a regra de publicação passa a ser aplicada no próprio build, de modo que o campo removido não volte nas próximas versões. Quem precisar do estado histórico deve lê-lo como registro de processo, não como versão publicada.
 
+### Procedência declarada no próprio arquivo
+
+Até a v5, o campo `versao` dizia em que safra o registro passou — "v4" em 7.869 registros, "v5" em 231 e "v4.1_candidata" em 163 —, mas o nome se confundia com a versão da camada, e quem citava o atlas podia creditar a camada errada. O campo passa a se chamar `versao_registro`; a versão da camada fica onde não se confunde: no nome do arquivo e no bloco `metadata` da raiz do GeoJSON.
+
+O `fonte_label` é o crédito da fonte principal e passa a usar vocabulário fechado: CEAO/UFBA, CNPJ/Receita Federal, Mapeando Axé, Google Places, OSM, SEFAZ/Salvador, CEAP/Mapa do Axé, Atlas do Axé (AM), AXÉS/LHS-UnB (DF), Contribuição da casa, Contribuição de frequentador e Terreiros do Brasil. Na migração, 5.819 registros traziam rótulo de processo no lugar do crédito: "v2_validado" (1.896 registros, que escondiam CEAO/UFBA em 1.109, Google Places em 546, SEFAZ/Salvador em 222 e OSM em 19), "Mapeando Axé (CSV)" (3.803), "OpenStreetMap" (113) e "AXÉS / LHS-UnB (DF)" (7). Rótulo fora do vocabulário é derivado de `fontes[0]`; rótulo já canônico não é reescrito, porque a ordem de `fontes` expressa prioridade de merge, não crédito.
+
+A raiz do arquivo passa a trazer `metadata` com o significado de cada campo de procedência, a licença e o DOI, para que o GeoJSON baixado se explique sem depender do site. A conferência (`scripts/checar_camada.py`) reprova `versao` residual e rótulo fora do vocabulário; `scripts/corrigir_procedencia_v5.py` aplica a correção a arquivos já gravados e é idempotente.
+
 ### Prioridades para a próxima versão
 
 1. documentar e testar automaticamente a regra territorial para evitar a reintrodução de registros externos ao recorte operacional;

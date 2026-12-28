@@ -2751,5 +2751,177 @@
   },
   "detalhe_por_registro": "data/v5/privacidade_v5.json",
   "valores_retidos": "guardados fora do repositório (cofre privado), por serem o dado que não se publica"
+ },
+ "procedencia": {
+  "confirmado_em": "2026-12-28",
+  "regra": "`versao` -> `versao_registro`; `fonte_label` fora do vocabulário derivado de fontes[0] (scripts/procedencia.py)",
+  "registros_ajustados": 8263,
+  "mudancas": [
+   {
+    "campo": "versao",
+    "antes": "v4",
+    "depois": "v4",
+    "registros": 7869,
+    "exemplos_uid": [
+     "IAX-000001",
+     "IAX-000002",
+     "IAX-000003"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "Mapeando Axé (CSV)",
+    "depois": "Mapeando Axé",
+    "registros": 3803,
+    "exemplos_uid": [
+     "IAX-003789",
+     "IAX-003790",
+     "IAX-003791"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "v2_validado",
+    "depois": "CEAO/UFBA",
+    "registros": 1109,
+    "exemplos_uid": [
+     "IAX-000001",
+     "IAX-000002",
+     "IAX-000003"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "v2_validado",
+    "depois": "Google Places",
+    "registros": 546,
+    "exemplos_uid": [
+     "IAX-001125",
+     "IAX-001131",
+     "IAX-001133"
+    ]
+   },
+   {
+    "campo": "versao",
+    "antes": "v5",
+    "depois": "v5",
+    "registros": 231,
+    "exemplos_uid": [
+     "IAX-008036",
+     "IAX-008037",
+     "IAX-008038"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "v2_validado",
+    "depois": "SEFAZ/Salvador",
+    "registros": 222,
+    "exemplos_uid": [
+     "IAX-001681",
+     "IAX-001682",
+     "IAX-001683"
+    ]
+   },
+   {
+    "campo": "versao",
+    "antes": "v4.1_candidata",
+    "depois": "v4.1_candidata",
+    "registros": 163,
+    "exemplos_uid": [
+     "IAX-007873",
+     "IAX-007874",
+     "IAX-007875"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "OpenStreetMap",
+    "depois": "OSM",
+    "registros": 113,
+    "exemplos_uid": [
+     "IAX-007873",
+     "IAX-007874",
+     "IAX-007875"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "v2_validado",
+    "depois": "OSM",
+    "registros": 19,
+    "exemplos_uid": [
+     "IAX-001112",
+     "IAX-001113",
+     "IAX-001114"
+    ]
+   },
+   {
+    "campo": "fonte_label",
+    "antes": "AXÉS / LHS-UnB (DF)",
+    "depois": "AXÉS/LHS-UnB (DF)",
+    "registros": 7,
+    "exemplos_uid": [
+     "IAX-008260",
+     "IAX-008261",
+     "IAX-008262"
+    ]
+   }
+  ],
+  "versoes_registro": {
+   "v4": 7869,
+   "v4.1_candidata": 163,
+   "v5": 231
+  },
+  "metadata_raiz": "adicionado",
+  "payload": {
+   "registros": 5819,
+   "pares": [
+    {
+     "campo": "fonte_label",
+     "antes": "Mapeando Axé (CSV)",
+     "depois": "Mapeando Axé",
+     "registros": 3803
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "v2_validado",
+     "depois": "CEAO/UFBA",
+     "registros": 1109
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "v2_validado",
+     "depois": "Google Places",
+     "registros": 546
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "v2_validado",
+     "depois": "SEFAZ/Salvador",
+     "registros": 222
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "OpenStreetMap",
+     "depois": "OSM",
+     "registros": 113
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "v2_validado",
+     "depois": "OSM",
+     "registros": 19
+    },
+    {
+     "campo": "fonte_label",
+     "antes": "AXÉS / LHS-UnB (DF)",
+     "depois": "AXÉS/LHS-UnB (DF)",
+     "registros": 7
+    }
+   ],
+   "aviso": "payload com allowlist antiga: `versao_registro` não entra até o próximo build (scripts/kv_payload_v5.py)"
+  },
+  "nao_alterado": "valores de `versao_registro` e a ordem de `fontes` ficaram como estavam; rótulo canônico não foi reescrito"
  }
 }

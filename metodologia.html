@@ -585,6 +585,10 @@ latitude:  -18,4 a  -8,5
 <li>testes de consistência executados;</li>
 <li>responsável pela revisão.</li>
 </ul>
+<h3 id="procedencia-declarada-no-proprio-arquivo">Procedência declarada no próprio arquivo</h3>
+<p>Até a v5, o campo <code>versao</code> dizia em que safra o registro passou — "v4" em 7.869 registros, "v5" em 231 e "v4.1_candidata" em 163 —, mas o nome se confundia com a versão da camada, e quem citava o atlas podia creditar a camada errada. O campo passa a se chamar <code>versao_registro</code>; a versão da camada fica onde não se confunde: no nome do arquivo e no bloco <code>metadata</code> da raiz do GeoJSON.</p>
+<p>O <code>fonte_label</code> é o crédito da fonte principal e passa a usar vocabulário fechado: CEAO/UFBA, CNPJ/Receita Federal, Mapeando Axé, Google Places, OSM, SEFAZ/Salvador, CEAP/Mapa do Axé, Atlas do Axé (AM), AXÉS/LHS-UnB (DF), Contribuição da casa, Contribuição de frequentador e Terreiros do Brasil. Na migração, 5.819 registros traziam rótulo de processo no lugar do crédito: "v2_validado" (1.896 registros, que escondiam CEAO/UFBA em 1.109, Google Places em 546, SEFAZ/Salvador em 222 e OSM em 19), "Mapeando Axé (CSV)" (3.803), "OpenStreetMap" (113) e "AXÉS / LHS-UnB (DF)" (7). Rótulo fora do vocabulário é derivado de <code>fontes[0]</code>; rótulo já canônico não é reescrito, porque a ordem de <code>fontes</code> expressa prioridade de merge, não crédito.</p>
+<p>A raiz do arquivo passa a trazer <code>metadata</code> com o significado de cada campo de procedência, a licença e o DOI, para que o GeoJSON baixado se explique sem depender do site. A conferência (<code>scripts/checar_camada.py</code>) reprova <code>versao</code> residual e rótulo fora do vocabulário; <code>scripts/corrigir_procedencia_v5.py</code> aplica a correção a arquivos já gravados e é idempotente.</p>
 <h3 id="prioridades-para-a-proxima-versao">Prioridades para a próxima versão</h3>
 <ol>
 <li>documentar e testar automaticamente a regra territorial para evitar a reintrodução de registros externos ao recorte operacional;</li>

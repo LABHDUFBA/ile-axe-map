@@ -22,6 +22,8 @@ import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import procedencia  # noqa: E402  (vocabulário de procedência)
 CAMADA = os.path.join(REPO, "data", "v5", "terreiros_nacional_v5.geojson")
 PAYLOAD = os.path.join(REPO, "data", "v5", "kv_payload.json")
 AUTORIZADOS = os.path.join(REPO, "data", "v5", "enderecos_autorizados.json")
@@ -45,20 +47,37 @@ UID_OK = re.compile(r"IAX-\d{6}")
 
 
 class Relatorio:
+    """Erros repetidos não inundam a saída: cada tipo aparece até 3 vezes e o resto é contado."""
+
+    TETO = 3
+
     def __init__(self):
         self.erros = []
         self.avisos = []
+        self._por_tipo = {}
+
+    @staticmethod
+    def _tipo(texto):
+        return re.sub(r"^(camada|payload) \S+: ", "", texto)
 
     def ok(self, texto):
         print("[ok]    " + texto)
 
     def erro(self, texto):
         self.erros.append(texto)
-        print("[ERRO]  " + texto)
+        tipo = self._tipo(texto)
+        self._por_tipo[tipo] = self._por_tipo.get(tipo, 0) + 1
+        if self._por_tipo[tipo] <= self.TETO:
+            print("[ERRO]  " + texto)
 
     def aviso(self, texto):
         self.avisos.append(texto)
         print("[aviso] " + texto)
+
+    def repetidos(self):
+        for tipo, n in sorted(self._por_tipo.items(), key=lambda kv: -kv[1]):
+            if n > self.TETO:
+                print(f"[ERRO]  … e mais {n - self.TETO} registro(s) com: {tipo}")
 
 
 def carregar(caminho):
@@ -122,6 +141,9 @@ def checar_features(features, origem, rel, autorizados):
                     sem_coord += 1
 
         varrer_strings(props, "properties", uid, rel, None)
+
+        for problema in procedencia.conferir(props):
+            rel.erro(f"{origem} {uid}: {problema}")
 
         end = str(props.get("endereco") or "").strip()
         if end:
@@ -188,7 +210,10 @@ def main():
 
     if sem_coord:
         rel.erro(f"{sem_coord} feição(ões) sem coordenada válida")
+    if camada.get("metadata") != procedencia.METADATA:
+        rel.aviso("camada sem bloco `metadata` de procedência (ou desatualizado) na raiz")
 
+    rel.repetidos()
     print("-" * 60)
     if rel.erros:
         print(f"REPROVADO: {len(rel.erros)} erro(s), {len(rel.avisos)} aviso(s)")

@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import privacidade  # noqa: E402  (regra de publicação de campos sensíveis)
+import procedencia  # noqa: E402  (versao_registro / vocabulário de fonte_label)
 
 LAYER = os.path.join(REPO, "data", "v5", "terreiros_nacional_v5.geojson")
 OUT = os.path.join(REPO, "data", "v5", "kv_payload.json")
@@ -30,6 +31,7 @@ OUT = os.path.join(REPO, "data", "v5", "kv_payload.json")
 CAMADAS_PUBLICAS = (
     "uid", "nome", "municipio", "uf", "bairro", "localidade", "tradicao", "tradicoes_adicionais",
     "nacoes", "linhas", "raiz", "pratica", "cruzamento", "fonte_label", "fontes",
+             "versao_registro",
     "num_fontes", "geo_status", "ano_fundacao", "foto_thumb", "regente", "entity_id",
     "nacao", "categoria", "nome_anterior", "endereco", "instagram",
     "contribuicao", "coord_confirmada_por", "geo_cnefe",
@@ -49,6 +51,7 @@ def main():
         # Mesmo que a camada em disco esteja velha, o payload nunca sai com campo
         # que a regra de privacidade proíbe (scripts/privacidade.py).
         props, _ = privacidade.sanitizar(f.get("properties") or {})
+        props, _ = procedencia.normalizar(props)
         novos = {}
         for k, v in props.items():
             if k in CAMADAS_PUBLICAS:

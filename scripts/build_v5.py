@@ -37,6 +37,7 @@ from datetime import datetime, timezone
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import privacidade  # noqa: E402  (regra de publicação de campos sensíveis)
+import procedencia  # noqa: E402  (vocabulário de procedência: versao_registro / fonte_label)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from taxonomia_v48 import convert_token, norm, tokens_of  # noqa: E402
 
@@ -349,7 +350,7 @@ def aplicar_contribuicoes(base, auditoria):
                 "categoria": "Não informado",
                 "linha_religiosa": campos.get("linha_religiosa"),
                 "match_axecloud": "nao_encontrado",
-                "versao": "v5",
+                "versao_registro": "v5",
                 "tradicao": campos.get("tradicao"),
                 "tradicoes_adicionais": campos.get("tradicoes_adicionais", []),
                 "nacoes": campos.get("nacoes", []),
@@ -1057,7 +1058,7 @@ def main():
                 "categoria": p.get("categoria"),
                 "linha_religiosa": p.get("tradicao"),
                 "match_axecloud": "nao_avaliado",
-                "versao": "v5",
+                "versao_registro": "v5",
                 "foto_thumb": None,
                 "ano_fundacao": (str(p.get("ano_fundacao")) if p.get("ano_fundacao") else None),
                 "regente": None,
@@ -1110,11 +1111,21 @@ def main():
     # nenhum caminho do build publique ponto de referência, código de endereço ou
     # endereço sem autorização. Ver scripts/privacidade.py.
     retirados = 0
+    procedencia_ajustes = 0
     for feat in camada["features"]:
         props, mudancas = privacidade.sanitizar(feat.get("properties") or {})
+        # Procedência: `versao` vira `versao_registro` e `fonte_label` volta ao vocabulário
+        # fechado de fontes. Ver scripts/procedencia.py.
+        props, mud_proc = procedencia.normalizar(props)
         feat["properties"] = props
         retirados += len(mudancas)
+        procedencia_ajustes += len(mud_proc)
     auditoria["privacidade"] = {"campos_ajustados": retirados}
+    auditoria["procedencia"] = {"campos_ajustados": procedencia_ajustes,
+                               "regra": "versao -> versao_registro; fonte_label derivado de fontes[0]"}
+    # O arquivo baixado se explica sozinho: a raiz declara o vocabulário de procedência.
+    camada = {"type": camada["type"], "metadata": procedencia.METADATA,
+              "features": camada["features"]}
     json.dump(camada, open(os.path.join(OUT_DIR, "terreiros_nacional_v5.geojson"), "w",
                            encoding="utf-8"), ensure_ascii=False)
     auditoria["total"] = {
