@@ -2990,5 +2990,72 @@
     "depois_uf": "BA"
    }
   ]
+ },
+ "uf_impossivel": {
+  "regra": "par município/UF em que o município não existe na UF declarada. UF decidida pela fonte do registro, pela UF única possível ou pela malha do IBGE; a coordenada não é alterada",
+  "fonte": "IBGE, localidades/municipios (nomes e UF) + malha municipal 2022 + mapeando_axe (city/state)",
+  "confirmado_em": "2026-12-28",
+  "total_corrigido": 712,
+  "por_motivo": {
+   "fonte": 712
+  },
+  "por_geo_status": {
+   "centroide_suspeito": 711,
+   "uf_divergente": 1
+  },
+  "nao_resolvidos": {},
+  "municipio_por_vizinho": [
+   {
+    "uid": "IAX-007979",
+    "municipio": "Rio de Janeiro",
+    "uf": "RJ",
+    "distancia_m": 68,
+    "motivo": "coordenada dentro da Baía de Guanabara; município pelo polígono municipal mais próximo (malha IBGE 2022)"
+   }
+  ],
+  "exemplos": [
+   {
+    "uid": "IAX-002473",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   },
+   {
+    "uid": "IAX-003791",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   },
+   {
+    "uid": "IAX-003792",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   },
+   {
+    "uid": "IAX-003793",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   },
+   {
+    "uid": "IAX-003795",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   },
+   {
+    "uid": "IAX-003797",
+    "antes_municipio": "Belém",
+    "antes_uf": "PI",
+    "depois_uf": "PA",
+    "motivo": "fonte"
+   }
+  ]
  }
 }

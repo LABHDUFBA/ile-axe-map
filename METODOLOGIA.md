@@ -370,13 +370,33 @@ alguns registros, foi removido da camada (751 registros tinham a chave, 4 com va
 **Registros ocultos.** Em feição oculta a coordenada é centroide, não ponto da casa: não serve para
 decidir município. Nesses casos o bairro sai do campo e o município fica vazio — melhor sem dado do
 que com dado errado. Registros ocultos cujo `municipio` é nome de município de outra UF (por exemplo
-`Belém` declarado em `PI`) foram mantidos como estão: são divergência de UF, não bairro, e seguem
-ocultos.
+`Belém` declarado em `PI`) não são bairro, são divergência de UF: seguem ocultos e a UF é tratada na
+§6.6.
 
-**Resultado.** Município vazio entre os visíveis: 818 → 1 (uma coordenada em área de baía, sem
-polígono). Sem UF: 102 → 0. Município inválido para a UF: 1.222 → 0. A operação é reproduzida por
+**Resultado.** Município vazio entre os visíveis: 818 → 1 — a que restou é resolvida na §6.6. Sem UF: 102 → 0. Município inválido para a UF: 1.222 → 0. A operação é reproduzida por
 `scripts/corrigir_municipio_malha.py` (`--seco` por padrão, `--aplicar` grava) e o registro fica em
 `data/v5/auditoria_v5.json`, bloco `municipio`, sem nomes de bairro.
+
+### 6.6. Correção de dezembro de 2026: UF impossível e o último visível sem município
+
+Depois da §6.5 restaram 712 registros com par município/UF impossível — município que não existe na
+UF declarada: `Belém` em `PI` (692), `Benevides` em `AC` (11), `Ananindeua` em `PI` e em `AC` (6),
+`Recife` em `RJ`, `Camaragibe` em `RN`, `Igarassu` em `RS`. Todos são feições ocultas vindas do
+Mapeando Axé, e a UF certa está na própria fonte: Belém, Benevides e Ananindeua ficam no Pará; Recife,
+Camaragibe e Igarassu, em Pernambuco. A UF é decidida nesta ordem: UF declarada pela fonte, se o
+município existe nela; UF única possível; polígono do IBGE sobre a coordenada. **Nenhuma coordenada foi
+alterada** — a correção é de rótulo, e o `entity_id` herdado mantém o sufixo antigo. Reproduzido por
+`scripts/corrigir_uf_impossivel.py` (`--seco` por padrão, `--aplicar` grava); antes/depois/motivo ficam
+em `data/v5/auditoria_v5.json`, bloco `uf_impossivel`.
+
+O último visível sem município era `IAX-007979`: a coordenada do way do OSM (1321467699) cai dentro da
+Baía de Guanabara, a 68 m do polígono municipal mais próximo. Município e UF vieram do polígono mais
+próximo da malha do IBGE — Rio de Janeiro, RJ —, e a coordenada ficou como está.
+
+**Resultado.** Visíveis 5.726, nenhum sem município, nenhum sem UF, nenhum par impossível. O número de
+838 ocultos com UF divergente, medido na §6.5 por nome de município, estava inflado por homônimos
+(municípios que existem em mais de uma UF, como Alvorada e Bom Jesus): o total exato de pares
+impossíveis é 712.
 
 ## 7. Categorias de navegação
 
